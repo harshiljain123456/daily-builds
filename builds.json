@@ -1,1 +1,7 @@
-[]
+[
+  {"date":"2026-12-21","slug":"hisaab","name":"Hisaab","type":"web-app",
+   "tagline":"Split group expenses and settle with the fewest UPI payments — offline, no signup.",
+   "audience":"Friends on trips, flatmates and anyone splitting bills (UPI-first, works in any currency)",
+   "path":"apps/2026-12-21-hisaab/",
+   "inspiration":"Show HN / Product Hunt trend of local-first, privacy-first money apps (Finsight, Budgetist, Fungible); everyday Indian pain of settling trip and flat costs over UPI after manual maths in WhatsApp"}
+]

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hisaab — split group expenses, settle with UPI</title>
+<meta name="description" content="Split trip, flat and dinner expenses with friends. Fewest payments to settle up, one-tap UPI links and QR codes. No signup, works offline, data stays on your phone.">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="icon-btn" id="backBtn" aria-label="Back to all groups" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="brand" id="brand">
+    <span class="logo" aria-hidden="true">₹</span>
+    <div>
+      <h1 id="title">Hisaab</h1>
+      <p id="subtitle">Split it. Settle it. Stay friends.</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+  </button>
+  <div class="menu" id="menu" role="menu" hidden></div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<button class="fab" id="fab" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  <span id="fabLabel">Add expense</span>
+</button>
+
+<!-- Group editor -->
+<dialog id="groupDlg" aria-labelledby="groupDlgTitle">
+  <form method="dialog" id="groupForm" class="sheet">
+    <h2 id="groupDlgTitle">New group</h2>
+    <div class="row">
+      <label class="field emoji-field"><span>Icon</span>
+        <select name="emoji" aria-label="Group icon">
+          <option>🏖️</option><option>🏠</option><option>🍕</option><option>✈️</option><option>🎉</option><option>🚗</option><option>🏕️</option><option>💼</option><option>🎓</option><option>💍</option>
+        </select>
+      </label>
+      <label class="field grow"><span>Group name</span>
+        <input name="name" required maxlength="40" placeholder="Goa trip, Flat 302, Friday dinner…" autocomplete="off">
+      </label>
+    </div>
+    <label class="field"><span>Currency</span>
+      <select name="currency">
+        <option value="INR">₹ Indian Rupee (UPI links on)</option>
+        <option value="USD">$ US Dollar</option>
+        <option value="EUR">€ Euro</option>
+        <option value="GBP">£ British Pound</option>
+        <option value="AED">AED UAE Dirham</option>
+        <option value="SGD">S$ Singapore Dollar</option>
+        <option value="THB">฿ Thai Baht</option>
+      </select>
+    </label>
+    <fieldset class="field" id="memberFieldset">
+      <legend>People <small>(name + optional UPI ID, so others can pay them in one tap)</small></legend>
+      <div id="memberRows"></div>
+      <button type="button" class="btn ghost small" id="addMemberRow">+ Add person</button>
+    </fieldset>
+    <p class="err" id="groupErr" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" value="cancel" data-close>Cancel</button>
+      <button class="btn primary" value="save">Save group</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Expense editor -->
+<dialog id="expDlg" aria-labelledby="expDlgTitle">
+  <form method="dialog" id="expForm" class="sheet">
+    <h2 id="expDlgTitle">Add expense</h2>
+    <div class="row">
+      <label class="field emoji-field"><span>Type</span>
+        <select name="cat" aria-label="Category">
+          <option value="🍽️">🍽️</option><option value="🛒">🛒</option><option value="🚕">🚕</option><option value="🏨">🏨</option><option value="🎟️">🎟️</option><option value="⛽">⛽</option><option value="🍻">🍻</option><option value="💡">💡</option><option value="🧾">🧾</option>
+        </select>
+      </label>
+      <label class="field grow"><span>What was it?</span>
+        <input name="desc" required maxlength="60" placeholder="Dinner at the shack" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <label class="field grow"><span>Amount</span>
+        <input name="amount" required inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="amtHint">
+        <small id="amtHint" class="hint">Tip: you can type sums like 450+120+80</small>
+      </label>
+      <label class="field"><span>Date</span>
+        <input name="date" type="date" required>
+      </label>
+    </div>
+    <label class="field"><span>Paid by</span>
+      <select name="paidBy" id="paidBy"></select>
+    </label>
+    <fieldset class="field">
+      <legend>Split</legend>
+      <div class="seg" role="radiogroup" aria-label="Split mode">
+        <label><input type="radio" name="mode" value="equal" checked><span>Equally</span></label>
+        <label><input type="radio" name="mode" value="shares"><span>By shares</span></label>
+        <label><input type="radio" name="mode" value="exact"><span>Exact amounts</span></label>
+      </div>
+      <div id="splitRows" class="split-rows"></div>
+      <p class="split-status" id="splitStatus" aria-live="polite"></p>
+    </fieldset>
+    <p class="err" id="expErr" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn danger ghost" id="delExp" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button class="btn primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Pay / settle dialog -->
+<dialog id="payDlg" aria-labelledby="payDlgTitle">
+  <div class="sheet">
+    <h2 id="payDlgTitle">Settle up</h2>
+    <div id="payBody"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Close</button>
+      <button type="button" class="btn primary" id="markPaid">Mark as paid</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Import confirm -->
+<dialog id="importDlg" aria-labelledby="importDlgTitle">
+  <div class="sheet">
+    <h2 id="importDlgTitle">Import shared group?</h2>
+    <p id="importBody"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close>Not now</button>
+      <button type="button" class="btn primary" id="importYes">Import</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
