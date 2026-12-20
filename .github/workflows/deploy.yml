@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Send a test Telegram/Discord message"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +48,8 @@ jobs:
       - name: Did a new build land?
         id: changed
         run: |
-          if git diff --quiet HEAD~1 HEAD -- builds.json 2>/dev/null; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ inputs.test_notify }}" = "true" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; echo "test=true" >> "$GITHUB_OUTPUT";
+          elif git diff --quiet HEAD~1 HEAD -- builds.json 2>/dev/null; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
       - name: Wait for Pages to serve the new files
         if: steps.changed.outputs.new == 'true'
         run: sleep 45
@@ -51,6 +57,7 @@ jobs:
         if: steps.changed.outputs.new == 'true'
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
+          TEST_NOTIFY: ${{ steps.changed.outputs.test }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
