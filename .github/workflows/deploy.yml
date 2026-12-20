@@ -48,7 +48,7 @@ jobs:
       - name: Did a new build land?
         id: changed
         run: |
-          if [ "${{ inputs.test_notify }}" = "true" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; echo "test=true" >> "$GITHUB_OUTPUT";
+          if [ "${{ inputs.test_notify }}" = "true" ] || git log -1 --pretty=%B | grep -q '\[notify-test\]'; then echo "new=true" >> "$GITHUB_OUTPUT"; echo "test=true" >> "$GITHUB_OUTPUT";
           elif git diff --quiet HEAD~1 HEAD -- builds.json 2>/dev/null; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
       - name: Wait for Pages to serve the new files
         if: steps.changed.outputs.new == 'true'

@@ -36,4 +36,10 @@ if (dc) {
   });
   console.log('Discord:', r.status); if (r.ok) sent++;
 }
-if (!sent) console.log('No notifier configured (set TELEGRAM_* or DISCORD_WEBHOOK_URL repo secrets).');
+if (!sent) {
+  const configured = (tg && chat) || dc;
+  console.log(configured ? 'Notifier configured but sending failed (check token / chat id).'
+                         : 'No notifier configured (set TELEGRAM_* or DISCORD_WEBHOOK_URL repo secrets).');
+  // In test mode, fail loudly so a missing/wrong secret shows up as a red run.
+  if (isTest) process.exit(configured ? 2 : 1);
+}
