@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Builds — a new useful tool every day</title>
+<meta name="description" content="Every night at 1 AM IST a new everyday tool is researched, built and shipped.">
+<style>
+  :root {
+    --bg: #0d0f12; --panel: #15181d; --line: #252a31; --text: #e9ecef; --muted: #8b939c;
+    --accent: #7cf0b5; --accent-2: #8ab4ff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f6f5f1; --panel: #ffffff; --line: #e3e1da; --text: #16181b; --muted: #6a6f76; --accent: #0f8a57; --accent-2: #2f5fd0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 20px 80px; }
+  header h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em; margin: 0 0 8px; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); max-width: 620px; margin: 0; }
+  .stats { display: flex; gap: 28px; margin: 28px 0 8px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 20px; }
+  .controls input { flex: 1 1 240px; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 14px; font: inherit; }
+  .chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 8px 14px; cursor: pointer; font: inherit; font-size: .9rem; }
+  .chip[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .82rem; }
+  .type { color: var(--accent-2); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .card h2 { margin: 0; font-size: 1.2rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .aud { font-size: .82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
+  .empty { color: var(--muted); padding: 40px 0; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 60px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Daily <span>Builds</span></h1>
+    <p>Every night at 1:00 AM IST, an agent studies what people use every day and what's launching on BetaList, TrustMRR and Product Hunt, then builds and ships one new tool — ready to use by morning.</p>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><small>tools shipped</small></div>
+      <div class="stat"><b id="s-streak">0</b><small>day streak</small></div>
+      <div class="stat"><b id="s-latest">—</b><small>latest</small></div>
+    </div>
+  </header>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search tools, audiences, problems…" aria-label="Search">
+    <button class="chip" data-type="all" aria-pressed="true">All</button>
+    <button class="chip" data-type="web-app" aria-pressed="false">Web apps</button>
+    <button class="chip" data-type="ai-tool" aria-pressed="false">AI tools</button>
+    <button class="chip" data-type="chrome-extension" aria-pressed="false">Extensions</button>
+    <button class="chip" data-type="micro-saas" aria-pressed="false">Micro-SaaS</button>
+  </div>
+  <main id="grid" class="grid"></main>
+  <footer>Each tool lives in <code>apps/</code> with its own README, audience notes and launch kit.</footer>
+</div>
+<script>
+const grid = document.getElementById('grid');
+let builds = [], filter = 'all', query = '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render() {
+  const list = builds.filter(b => (filter === 'all' || b.type === filter) &&
+    (!query || JSON.stringify(b).toLowerCase().includes(query)));
+  grid.innerHTML = list.length ? list.map(b => `
+    <a class="card" href="${esc(b.path)}">
+      <div class="meta"><span class="type">${esc(b.type)}</span><span>${esc(b.date)}</span></div>
+      <h2>${esc(b.name)}</h2>
+      <p>${esc(b.tagline)}</p>
+      <div class="aud">For: ${esc(b.audience)}</div>
+    </a>`).join('') : '<p class="empty">No tools yet — the first one ships tonight at 1:00 AM IST.</p>';
+}
+function streak(dates) {
+  const set = new Set(dates); let n = 0; const d = new Date();
+  for (;;) { const k = d.toISOString().slice(0,10); if (set.has(k)) { n++; d.setDate(d.getDate()-1); } else if (n === 0 && k === new Date().toISOString().slice(0,10)) { d.setDate(d.getDate()-1); } else break; }
+  return n;
+}
+fetch('builds.json', {cache: 'no-store'}).then(r => r.json()).then(data => {
+  builds = data.sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('s-total').textContent = builds.length;
+  document.getElementById('s-streak').textContent = streak(builds.map(b => b.date));
+  document.getElementById('s-latest').textContent = builds[0]?.name ?? '—';
+  render();
+}).catch(render);
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.toLowerCase(); render(); });
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  c.setAttribute('aria-pressed', 'true'); filter = c.dataset.type; render();
+}));
+</script>
+</body>
+</html>
