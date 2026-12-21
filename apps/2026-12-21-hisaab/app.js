@@ -68,7 +68,7 @@
     const out = {};
     const parts = exp.split.parts;
     const ids = Object.keys(parts).filter(id => parts[id] > 0);
-    if (exp.split.mode === 'exact') { ids.forEach(id => out[id] = parts[id]); return out; }
+    if (exp.split.mode === 'exact' || exp.split.mode === 'items') { ids.forEach(id => out[id] = parts[id]); return out; }
     const W = ids.reduce((a, id) => a + parts[id], 0);
     if (!W) return out;
     let given = 0;
@@ -115,6 +115,33 @@
   }
   const total = g => g.expenses.filter(e => e.kind !== 'payment').reduce((a, e) => a + e.amount, 0);
 
+  // Itemised bill: each item is split equally among the people who had it; service charge, GST and tip
+  // are shared in proportion to what each person ordered; discount reduces everyone proportionally.
+  // In India GST is charged on food + service charge, so tax is applied after service.
+  // Everything is in paise and the final parts always sum exactly to the bill total.
+  function itemsCalc(d, memberIds) {
+    const base = {}, problems = [];
+    let sub = 0;
+    d.items.forEach((it, i) => {
+      const label = it.n || `item ${i + 1}`;
+      if (it.bad) { problems.push(`Check the price of “${label}”`); return; }
+      if (!(it.p > 0)) return;
+      sub += it.p;
+      const w = it.w.filter(id => memberIds.includes(id));
+      if (!w.length) { problems.push(`Tap who had “${label}”`); return; }
+      const sh = shares({ amount: it.p, split: { mode: 'equal', parts: Object.fromEntries(w.map(id => [id, 1])) } });
+      for (const id in sh) base[id] = (base[id] || 0) + sh[id];
+    });
+    const svc = Math.round(sub * (d.svc || 0) / 100);
+    const tax = Math.round((sub + svc) * (d.tax || 0) / 100);
+    const tip = d.tip || 0, disc = d.disc || 0;
+    const tot = sub + svc + tax + tip - disc;
+    if (!sub && !problems.length) problems.push('Add at least one item with a price');
+    if (sub && tot <= 0) problems.push('Discount is larger than the bill');
+    const parts = !problems.length && tot > 0 ? shares({ amount: tot, split: { mode: 'shares', parts: base } }) : {};
+    return { sub, svc, tax, tip, disc, total: tot, base, parts, problems };
+  }
+
   // ---------- utils ----------
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function hue(str) { let h = 0; for (const ch of str) h = (h * 31 + ch.codePointAt(0)) % 360; return h; }
@@ -158,9 +185,10 @@
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'group';
   const validUpi = s => /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/.test(s);
 
+  // Keep "@" in the UPI ID unencoded: several UPI apps reject "pa=name%40bank".
   function upiLink(to, amount, note) {
-    const p = new URLSearchParams({ pa: to.upi, pn: to.name, am: (amount / 100).toFixed(2), cu: 'INR', tn: note.slice(0, 50) });
-    return 'upi://pay?' + p.toString().replace(/\+/g, '%20');
+    const enc = s => encodeURIComponent(s).replace(/%40/g, '@');
+    return `upi://pay?pa=${enc(to.upi)}&pn=${enc(to.name)}&am=${(amount / 100).toFixed(2)}&cu=INR&tn=${enc(note.slice(0, 50))}`;
   }
   function qrSvg(text) {
     if (typeof qrcode !== 'function') return '';
@@ -214,7 +242,7 @@
           <p>Log shared spends on a trip, in a flat or after dinner. Hisaab works out the <b>fewest payments</b> to settle everyone — with one‑tap UPI links and QR codes.</p>
           <ol class="steps">
             <li>Make a group and add friends (their UPI IDs are optional).</li>
-            <li>Add expenses as they happen — split equally, by %, by shares or exact amounts.</li>
+            <li>Add expenses as they happen — split equally, by %, by shares, exact amounts, or <b>item by item</b> for restaurant bills (with service charge, GST and tip shared fairly).</li>
             <li>Hit <b>Settle up</b>: pay or request through any UPI app.</li>
           </ol>
           <div class="btns">
@@ -254,7 +282,7 @@
     main.innerHTML = `
       <section class="card summary" aria-label="Summary">
         <div><small>Group spend</small><b class="num">${fmt(tot, g.currency)}</b></div>
-        <div><small>Per person</small><b class="num">${fmt(perHead, g.currency)}</b></div>
+        <div><small>Avg / person</small><b class="num">${fmt(perHead, g.currency)}</b></div>
         <div><small>To settle</small><b class="num ${st.length ? 'neg' : 'pos'}">${st.length ? fmt(st.reduce((a, s) => a + s.amount, 0), g.currency) : 'All square'}</b></div>
       </section>
       <div class="tabs" role="tablist" aria-label="Group sections">${tabs}</div>
@@ -287,7 +315,7 @@
       const n = Object.keys(sh).length;
       html += `<button class="item" data-exp="${e.id}">
         <span class="cat" aria-hidden="true">${esc(e.cat || '🧾')}</span>
-        <span class="mid"><b>${esc(e.desc)}</b><small>${esc(member(g, e.paidBy).name)} paid · split ${n === g.members.length && e.split.mode === 'equal' ? 'equally' : `between ${n}`}</small></span>
+        <span class="mid"><b>${esc(e.desc)}</b><small>${esc(member(g, e.paidBy).name)} paid · ${e.split.mode === 'items' ? `itemised · ${e.split.items.length} item${e.split.items.length === 1 ? '' : 's'} · ${n} people` : `split ${n === g.members.length && e.split.mode === 'equal' ? 'equally' : `between ${n}`}`}</small></span>
         <span class="amt"><b class="num">${fmt(e.amount, g.currency)}</b></span></button>`;
     }
     if (open) html += '</div>';
@@ -511,8 +539,117 @@
     f.desc.focus();
   }
   function splitMode() { return $('#expForm').querySelector('[name=mode]:checked').value; }
+  // ---------- itemised bill editor ----------
+  let itemsDraft = null;
+  const newItem = (w = []) => ({ n: '', p: 0, w, raw: '' });
+  function initItems(g, e) {
+    const f = $('#expForm');
+    if (e && e.split.mode === 'items') {
+      itemsDraft = JSON.parse(JSON.stringify({ items: e.split.items, svc: e.split.svc, tax: e.split.tax, tip: e.split.tip, disc: e.split.disc }));
+      itemsDraft.items.forEach(it => it.raw = it.p ? toInput(it.p) : '');
+    } else {
+      // Start from whatever amount was already typed, as one shared item.
+      const a = parseAmount(f.amount.value);
+      const first = newItem(g.members.map(m => m.id));
+      if (Number.isFinite(a) && a > 0) { first.p = a; first.raw = toInput(a); first.n = f.desc.value.trim(); }
+      itemsDraft = { items: [first, newItem()], svc: 0, tax: 0, tip: 0, disc: 0 };
+    }
+  }
+  function renderItems(g) {
+    const d = itemsDraft, cur = SYM[g.currency] || g.currency + ' ';
+    const chips = (it, i) => g.members.map(m => {
+      const on = it.w.includes(m.id);
+      return `<button type="button" class="chip-m${on ? ' on' : ''}" data-item="${i}" data-who="${m.id}" aria-pressed="${on}">${esc(m.name)}</button>`;
+    }).join('');
+    $('#splitRows').innerHTML = `<div class="items">
+      ${d.items.map((it, i) => `<div class="item-row">
+        <div class="item-top">
+          <input class="it-name" data-i="${i}" placeholder="Item ${i + 1}, e.g. Paneer tikka" maxlength="40" value="${esc(it.n)}" aria-label="Item ${i + 1} name" autocomplete="off">
+          <input class="it-price num" data-i="${i}" inputmode="decimal" placeholder="${esc(cur.trim())} 0" value="${esc(it.raw)}" aria-label="Item ${i + 1} price">
+          <button type="button" class="icon-btn" data-delitem="${i}" aria-label="Remove item ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="chips" role="group" aria-label="Who had item ${i + 1}">
+          <button type="button" class="chip-m all" data-allitem="${i}">${it.w.length === g.members.length ? 'Clear' : 'Everyone'}</button>${chips(it, i)}
+          <span class="each num" data-each="${i}"></span>
+        </div></div>`).join('')}
+      <button type="button" class="btn small" data-additem>+ Add item</button>
+      <div class="extras">
+        <label>Service charge<span><input class="ex" data-ex="svc" inputmode="decimal" placeholder="0" value="${d.svc || ''}">%</span></label>
+        <label>GST / tax<span><input class="ex" data-ex="tax" inputmode="decimal" placeholder="0" value="${d.tax || ''}">%</span></label>
+        <label>Tip<span>${esc(cur.trim())}<input class="ex" data-ex="tip" inputmode="decimal" placeholder="0" value="${d.tip ? toInput(d.tip) : ''}"></span></label>
+        <label>Discount<span>${esc(cur.trim())}<input class="ex" data-ex="disc" inputmode="decimal" placeholder="0" value="${d.disc ? toInput(d.disc) : ''}"></span></label>
+      </div>
+      <div class="bill" id="billSum" aria-live="polite"></div>
+    </div>`;
+    updateItems();
+  }
+  function readItemInputs() {
+    const d = itemsDraft;
+    document.querySelectorAll('#splitRows .it-name').forEach(i => { d.items[+i.dataset.i].n = i.value.trim(); });
+    document.querySelectorAll('#splitRows .it-price').forEach(i => {
+      const it = d.items[+i.dataset.i], v = parseAmount(i.value);
+      it.raw = i.value; it.bad = i.value.trim() !== '' && !(Number.isFinite(v) && v >= 0); it.p = Number.isFinite(v) && v > 0 ? v : 0;
+    });
+    document.querySelectorAll('#splitRows .ex').forEach(i => {
+      const k = i.dataset.ex;
+      if (k === 'svc' || k === 'tax') { const v = parseFloat(i.value); d[k] = Number.isFinite(v) && v > 0 ? Math.min(v, 100) : 0; }
+      else { const v = parseAmount(i.value); d[k] = Number.isFinite(v) && v > 0 ? v : 0; }
+    });
+  }
+  function updateItems() {
+    const g = group(), d = itemsDraft, f = $('#expForm');
+    const c = itemsCalc(d, g.members.map(m => m.id));
+    f.amount.value = c.total > 0 ? toInput(c.total) : '';
+    d.items.forEach((it, i) => {
+      const s = document.querySelector(`#splitRows [data-each="${i}"]`);
+      if (s) s.textContent = it.p > 0 && it.w.length > 1 ? `${fmt(Math.round(it.p / it.w.length), g.currency)} each` : '';
+    });
+    const line = (l, v, cls = '') => `<div class="${cls}"><span>${l}</span><b class="num">${v}</b></div>`;
+    let html = line('Items subtotal', fmt(c.sub, g.currency));
+    if (c.svc) html += line(`Service charge ${d.svc}%`, fmt(c.svc, g.currency));
+    if (c.tax) html += line(`GST / tax ${d.tax}%`, fmt(c.tax, g.currency));
+    if (c.tip) html += line('Tip', fmt(c.tip, g.currency));
+    if (c.disc) html += line('Discount', '−' + fmt(c.disc, g.currency));
+    html += line('Bill total', fmt(Math.max(c.total, 0), g.currency), 'tot');
+    if (!c.problems.length) {
+      html += '<div class="per"><span>Each person pays</span></div>' + g.members.filter(m => c.parts[m.id]).map(m =>
+        `<div class="pp">${avatar(m.name)}<span>${esc(m.name)}</span><small class="dim num">items ${fmt(c.base[m.id] || 0, g.currency)}</small><b class="num">${fmt(c.parts[m.id], g.currency)}</b></div>`).join('');
+    }
+    $('#billSum').innerHTML = html;
+    const st = $('#splitStatus');
+    st.classList.toggle('bad', !!c.problems.length);
+    st.textContent = c.problems.length ? c.problems[0] : `✓ Bill adds up — ${fmt(c.total, g.currency)} across ${Object.keys(c.parts).length} people`;
+    return c;
+  }
+  $('#splitRows').addEventListener('click', ev => {
+    if (splitMode() !== 'items') return;
+    const t = ev.target.closest('[data-who],[data-allitem],[data-delitem],[data-additem]');
+    if (!t) return;
+    readItemInputs();
+    const d = itemsDraft, g = group();
+    if (t.dataset.who) {
+      const it = d.items[+t.dataset.item], id = t.dataset.who;
+      it.w = it.w.includes(id) ? it.w.filter(x => x !== id) : [...it.w, id];
+    } else if (t.dataset.allitem !== undefined) {
+      const it = d.items[+t.dataset.allitem];
+      it.w = it.w.length === g.members.length ? [] : g.members.map(m => m.id);
+    } else if (t.dataset.delitem !== undefined) {
+      d.items.splice(+t.dataset.delitem, 1);
+      if (!d.items.length) d.items.push(newItem());
+    } else if (t.dataset.additem !== undefined) {
+      d.items.push(newItem());
+    }
+    renderItems(g);
+    if (t.dataset.additem !== undefined) { const ins = document.querySelectorAll('#splitRows .it-name'); ins[ins.length - 1].focus(); }
+  });
+
   function buildSplitRows(g, e) {
     const mode = splitMode();
+    const f = $('#expForm');
+    f.amount.readOnly = mode === 'items';
+    f.amount.classList.toggle('locked', mode === 'items');
+    $('#expDlg').classList.toggle('wide', mode === 'items');
+    if (mode === 'items') { initItems(g, e); renderItems(g); return; }
     const parts = e && e.split.mode === mode ? e.split.parts : null;
     // Default % split: equal, with the rounding remainder on the last person so it totals exactly 100.
     const n = g.members.length, base = Math.floor(10000 / n) / 100;
@@ -538,6 +675,12 @@
   }
   function readSplit() {
     const mode = splitMode();
+    if (mode === 'items') {
+      readItemInputs();
+      const d = itemsDraft, c = itemsCalc(d, group().members.map(m => m.id));
+      return { mode, parts: c.parts, items: d.items.filter(it => it.p > 0 || it.n).map(it => ({ n: it.n, p: it.p, w: it.w.slice() })),
+        svc: d.svc, tax: d.tax, tip: d.tip, disc: d.disc, calc: c };
+    }
     const parts = {};
     for (const r of $('#splitRows').children) {
       const id = r.dataset.id;
@@ -552,6 +695,7 @@
     return { mode, parts };
   }
   function updateSplit() {
+    if (splitMode() === 'items') { readItemInputs(); updateItems(); return; }
     const g = group();
     const amount = parseAmount($('#expForm').amount.value);
     const split = readSplit();
@@ -604,12 +748,19 @@
     if (ev.submitter && ev.submitter.value !== 'save') return;
     ev.preventDefault();
     const g = group(), f = ev.target, err = $('#expErr');
-    const amount = parseAmount(f.amount.value);
+    let amount = parseAmount(f.amount.value);
     const desc = f.desc.value.trim();
     if (!desc) { err.textContent = 'Add a short description.'; return; }
+    let itemSplit = null;
+    if (splitMode() === 'items') {
+      itemSplit = readSplit();
+      if (itemSplit.calc.problems.length) { err.textContent = itemSplit.calc.problems[0] + '.'; return; }
+      amount = itemSplit.calc.total;
+      delete itemSplit.calc;
+    }
     if (!Number.isFinite(amount) || amount <= 0) { err.textContent = 'Enter an amount greater than zero.'; return; }
     if (amount > 1e12) { err.textContent = 'That amount is too large.'; return; }
-    const split = readSplit();
+    const split = itemSplit || readSplit();
     const n = Object.values(split.parts).filter(v => v > 0).length;
     if (!n) { err.textContent = 'Pick at least one person to split with.'; return; }
     if (split.mode === 'exact' && Object.values(split.parts).reduce((a, v) => a + v, 0) !== amount) {
@@ -692,7 +843,8 @@
     }
     return lines.join('\n');
   }
-  function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+  // Prefix cells that a spreadsheet would run as a formula (=, +, -, @) so exports are safe to open.
+  function csvCell(v) { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
   function toCsv(g) {
     const head = ['Date', 'Description', 'Category', 'Type', 'Paid by', 'Paid to', 'Amount', ...g.members.map(m => `${m.name} share`)];
     const rows = g.expenses.slice().sort((a, b) => a.date.localeCompare(b.date)).map(e => {
@@ -747,12 +899,21 @@
         date: /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? e.date : today(), created: +e.created || Date.now(), desc: String(e.desc || '').slice(0, 60), cat: String(e.cat || '🧾').slice(0, 8) };
       if (out.kind === 'payment') { if (!ids.has(String(e.to))) return null; out.to = String(e.to); }
       else {
-        const mode = ['equal', 'percent', 'shares', 'exact'].includes(e.split && e.split.mode) ? e.split.mode : 'equal';
+        const mode = ['equal', 'percent', 'shares', 'exact', 'items'].includes(e.split && e.split.mode) ? e.split.mode : 'equal';
+        const minorMode = mode === 'exact' || mode === 'items';
         const parts = {};
-        for (const k in (e.split && e.split.parts) || {}) if (ids.has(k) && +e.split.parts[k] > 0) parts[k] = mode === 'exact' ? Math.round(+e.split.parts[k]) : +e.split.parts[k];
+        for (const k in (e.split && e.split.parts) || {}) if (ids.has(k) && +e.split.parts[k] > 0) parts[k] = minorMode ? Math.round(+e.split.parts[k]) : +e.split.parts[k];
         if (!Object.keys(parts).length) return null;
-        if (mode === 'exact' && Object.values(parts).reduce((a, v) => a + v, 0) !== out.amount) return null;
+        if (minorMode && Object.values(parts).reduce((a, v) => a + v, 0) !== out.amount) return null;
         out.split = { mode, parts };
+        if (mode === 'items') {
+          const s = e.split, num = (v, max) => Math.min(max, Math.max(0, +v || 0));
+          out.split.items = (Array.isArray(s.items) ? s.items : []).slice(0, 100).map(it => ({
+            n: String((it && it.n) || '').slice(0, 40), p: Math.round(num(it && it.p, 1e12)),
+            w: (Array.isArray(it && it.w) ? it.w : []).map(String).filter(id => ids.has(id)) }));
+          out.split.svc = num(s.svc, 100); out.split.tax = num(s.tax, 100);
+          out.split.tip = Math.round(num(s.tip, 1e12)); out.split.disc = Math.round(num(s.disc, 1e12));
+        }
       }
       return out;
     }).filter(Boolean);
@@ -797,6 +958,14 @@
         ex('Fuel', '⛽', 600, c, eq(a, c), 0),
       ],
     };
+    // An itemised seafood dinner, to show the bill splitter.
+    const bill = { items: [
+      { n: 'Prawn curry', p: 65000, w: [a, b] }, { n: 'Fish thali', p: 42000, w: [c] },
+      { n: 'Veg thali', p: 32000, w: [d] }, { n: 'Fresh lime sodas ×4', p: 36000, w: [a, b, c, d] }],
+      svc: 5, tax: 5, tip: 10000, disc: 0 };
+    const bc = itemsCalc(bill, ids);
+    g.expenses.push(ex('Seafood dinner (itemised)', '🍽️', 0, a, { mode: 'items', parts: bc.parts, ...bill }, 0));
+    g.expenses[g.expenses.length - 1].amount = bc.total;
     state.groups.push(g); save(); go('group', g.id, 'settle'); toast('Sample trip added — delete it anytime from the menu');
   }
 
@@ -806,5 +975,5 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   // expose pure helpers for tests
-  window.__hisaab = { parseAmount, shares, balances, settlements };
+  window.__hisaab = { parseAmount, shares, balances, settlements, itemsCalc, upiLink, csvCell };
 })();

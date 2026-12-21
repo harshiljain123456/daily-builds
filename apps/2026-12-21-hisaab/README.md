@@ -15,6 +15,10 @@ happens in a WhatsApp thread.
 1. **Create a group** — add people, and optionally their UPI IDs (e.g. `priya@okaxis`).
 2. **Add expenses** as they happen. Split **equally**, **by %** (must total 100%), **by shares** (e.g. 2 shares for someone who
    rode twice), or by **exact amounts**. The amount box does maths: `450+120+80`, `3*80`.
+   - **🧾 Items** — for restaurant bills: add each dish and its price, tap who had it (or *Everyone*),
+     then add service charge %, GST %, tip and discount. Each person pays for exactly what they had,
+     plus a fair, proportional share of service, GST and tip. GST is applied on food + service charge,
+     as on Indian bills. Everything is calculated in paise and always adds up exactly to the bill.
 3. Open **Settle up**: Hisaab shows the minimum set of payments (never more than people − 1).
    - **Pay via UPI** opens any UPI app (GPay, PhonePe, Paytm, BHIM…) with payee, amount and note pre-filled.
    - Or show the **QR** so the payer scans it from their own phone.

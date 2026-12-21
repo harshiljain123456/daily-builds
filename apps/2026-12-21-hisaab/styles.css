@@ -265,3 +265,29 @@ dialog::backdrop { background: rgba(10, 12, 20, .5); backdrop-filter: blur(2px);
 
 /* Make the hidden attribute win over component display rules (e.g. Delete on a new expense). */
 [hidden] { display: none !important; }
+
+/* ---------- itemised bill ---------- */
+.items { display: grid; gap: 10px; }
+.item-row { border: 1px solid var(--rule-2); border-radius: 12px; padding: 10px; background: var(--card); display: grid; gap: 8px; }
+.item-top { display: grid; grid-template-columns: 1fr 96px auto; gap: 8px; align-items: center; }
+.item-top input { width: 100%; min-width: 0; }
+.it-price { text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-m { border: 1px solid var(--rule-2); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 5px 11px; font: inherit; font-size: .82rem; cursor: pointer; }
+.chip-m.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip-m.all { border-style: dashed; color: var(--muted); }
+.chip-m:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.each { margin-left: auto; color: var(--muted); font-size: .78rem; }
+.items > .btn.small { justify-self: start; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.extras label { display: grid; gap: 4px; font-size: .78rem; color: var(--muted); font-weight: 600; }
+.extras span { display: flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.extras input { width: 100%; min-width: 0; }
+.bill { border-top: 1px dashed var(--rule-2); padding-top: 8px; display: grid; gap: 4px; font-size: .9rem; }
+.bill > div { display: flex; justify-content: space-between; gap: 10px; }
+.bill .tot { font-weight: 700; border-top: 1px solid var(--rule-2); padding-top: 6px; margin-top: 2px; }
+.bill .per { color: var(--muted); font-size: .78rem; margin-top: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.bill .pp { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; }
+.bill .pp .avatar { width: 24px; height: 24px; font-size: .7rem; }
+input.locked { opacity: .75; cursor: not-allowed; }
+@media (max-width: 380px) { .item-top { grid-template-columns: 1fr 80px auto; } .seg span { font-size: .78rem; padding: 8px 2px; } }
