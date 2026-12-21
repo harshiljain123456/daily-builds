@@ -13,7 +13,7 @@ happens in a WhatsApp thread.
 
 ## How to use
 1. **Create a group** — add people, and optionally their UPI IDs (e.g. `priya@okaxis`).
-2. **Add expenses** as they happen. Split **equally**, **by shares** (e.g. 2 shares for someone who
+2. **Add expenses** as they happen. Split **equally**, **by %** (must total 100%), **by shares** (e.g. 2 shares for someone who
    rode twice), or by **exact amounts**. The amount box does maths: `450+120+80`, `3*80`.
 3. Open **Settle up**: Hisaab shows the minimum set of payments (never more than people − 1).
    - **Pay via UPI** opens any UPI app (GPay, PhonePe, Paytm, BHIM…) with payee, amount and note pre-filled.

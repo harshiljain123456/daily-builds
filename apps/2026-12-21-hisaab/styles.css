@@ -262,3 +262,6 @@ dialog::backdrop { background: rgba(10, 12, 20, .5); backdrop-filter: blur(2px);
   .top, .fab, .tabs, .btn, .btn-row { display: none !important; }
 }
 .settle .btn { margin-left: auto; }
+
+/* Make the hidden attribute win over component display rules (e.g. Delete on a new expense). */
+[hidden] { display: none !important; }

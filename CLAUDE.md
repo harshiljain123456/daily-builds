@@ -53,6 +53,12 @@ Every app also gets `LAUNCH.md` with: one-line pitch, audience, 3 places to shar
 - Open the page headlessly if a browser is available (`npx playwright` or similar) and check there are
   no console errors and the main flow works. Otherwise at least lint the JS with `node --check` on
   extracted scripts and validate JSON files.
+- **Think like a non-technical user, not the developer.** For every input, ask "what would a normal
+  person type here, and what do they expect to see?" Inputs whose meaning is ambiguous (ratios vs %,
+  units, currency, time zones) must be labelled explicitly and validated with a live, plain-language
+  status (e.g. "65.5% over — must total 100%"). Totals shown to the user must visibly add up.
+  (Lesson from Hisaab: users typed percentages into a "shares" field and thought the maths was wrong.)
+- Click through every button in both "new" and "edit" states; check `hidden` elements are actually hidden.
 - Check every link and asset path is relative and works under `https://<user>.github.io/daily-builds/`.
 
 ## 4. Publish (≈10% of effort)

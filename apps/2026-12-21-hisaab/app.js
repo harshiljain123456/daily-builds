@@ -214,7 +214,7 @@
           <p>Log shared spends on a trip, in a flat or after dinner. Hisaab works out the <b>fewest payments</b> to settle everyone — with one‑tap UPI links and QR codes.</p>
           <ol class="steps">
             <li>Make a group and add friends (their UPI IDs are optional).</li>
-            <li>Add expenses as they happen — split equally, by shares or exact amounts.</li>
+            <li>Add expenses as they happen — split equally, by %, by shares or exact amounts.</li>
             <li>Hit <b>Settle up</b>: pay or request through any UPI app.</li>
           </ol>
           <div class="btns">
@@ -514,9 +514,18 @@
   function buildSplitRows(g, e) {
     const mode = splitMode();
     const parts = e && e.split.mode === mode ? e.split.parts : null;
-    $('#splitRows').innerHTML = g.members.map(m => {
+    // Default % split: equal, with the rounding remainder on the last person so it totals exactly 100.
+    const n = g.members.length, base = Math.floor(10000 / n) / 100;
+    const defPct = i => i === n - 1 ? +(100 - base * (n - 1)).toFixed(2) : base;
+    $('#splitRows').innerHTML = g.members.map((m, i) => {
       const p = parts ? (parts[m.id] || 0) : null;
       const on = parts ? p > 0 : true;
+      if (mode === 'percent') {
+        const v = parts ? (p ? +p.toFixed(2) : '') : defPct(i);
+        return `<div class="split-row" data-id="${m.id}"><label class="who" for="p-${m.id}">${avatar(m.name)}<span>${esc(m.name)}</span></label>
+          <span style="display:flex;align-items:center;gap:4px"><input class="val" id="p-${m.id}" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0" value="${v}" aria-label="${esc(m.name)}'s percentage" style="width:78px">%</span>
+          <span class="share num" data-share></span></div>`;
+      }
       if (mode === 'exact') {
         return `<div class="split-row" data-id="${m.id}"><label class="who" for="x-${m.id}">${avatar(m.name)}<span>${esc(m.name)}</span></label>
           <input class="val" id="x-${m.id}" inputmode="decimal" placeholder="0" value="${p ? toInput(p) : ''}" aria-label="${esc(m.name)}'s amount"></div>`;
@@ -533,6 +542,7 @@
     for (const r of $('#splitRows').children) {
       const id = r.dataset.id;
       if (mode === 'exact') { const v = parseAmount(r.querySelector('.val').value); parts[id] = Number.isFinite(v) && v > 0 ? v : 0; }
+      else if (mode === 'percent') { const v = parseFloat(r.querySelector('.val').value); parts[id] = Number.isFinite(v) && v > 0 ? v : 0; }
       else {
         const on = r.querySelector('input[type=checkbox]').checked;
         const val = mode === 'shares' ? parseFloat(r.querySelector('.val').value) || 0 : 1;
@@ -563,9 +573,24 @@
       const s = r.querySelector('[data-share]');
       s.textContent = sh[r.dataset.id] ? fmt(sh[r.dataset.id], g.currency) : '—';
     }
-    st.textContent = n ? `Split between ${n} ${n === 1 ? 'person' : 'people'}` : 'Pick at least one person';
-    if (!n) st.classList.add('bad');
+    if (!n) { st.textContent = 'Pick at least one person'; st.classList.add('bad'); return; }
+    if (split.mode === 'percent') {
+      const total = pctTotal(split);
+      const left = +(100 - total).toFixed(2);
+      if (Math.abs(left) < 0.005) st.textContent = '✓ Adds up to 100%';
+      else { st.textContent = left > 0 ? `${left}% left to assign (total ${+total.toFixed(2)}%)` : `${-left}% over — total is ${+total.toFixed(2)}%, must be 100%`; st.classList.add('bad'); }
+      return;
+    }
+    if (split.mode === 'shares') {
+      const W = Object.values(split.parts).reduce((a, v) => a + v, 0);
+      st.textContent = `${n} ${n === 1 ? 'person' : 'people'} · ${+W.toFixed(2)} shares total` +
+        (Number.isFinite(amount) && amount > 0 ? ` · 1 share = ${fmt(Math.round(amount / W), g.currency)}` : '') +
+        ' — shares are ratios, not %. Use "By %" for percentages.';
+      return;
+    }
+    st.textContent = `Split between ${n} ${n === 1 ? 'person' : 'people'}`;
   }
+  const pctTotal = split => Object.values(split.parts).reduce((a, v) => a + v, 0);
   $('#expForm').addEventListener('input', e => {
     if (e.target.name === 'mode') return;
     updateSplit();
@@ -589,6 +614,9 @@
     if (!n) { err.textContent = 'Pick at least one person to split with.'; return; }
     if (split.mode === 'exact' && Object.values(split.parts).reduce((a, v) => a + v, 0) !== amount) {
       err.textContent = 'Exact amounts must add up to the total.'; return;
+    }
+    if (split.mode === 'percent' && Math.abs(pctTotal(split) - 100) >= 0.005) {
+      err.textContent = `Percentages must add up to 100% (now ${+pctTotal(split).toFixed(2)}%).`; return;
     }
     const data = { desc, amount, date: f.date.value || today(), cat: f.cat.value, paidBy: f.paidBy.value, split, kind: 'expense' };
     if (editingExp) Object.assign(editingExp, data);
@@ -719,7 +747,7 @@
         date: /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? e.date : today(), created: +e.created || Date.now(), desc: String(e.desc || '').slice(0, 60), cat: String(e.cat || '🧾').slice(0, 8) };
       if (out.kind === 'payment') { if (!ids.has(String(e.to))) return null; out.to = String(e.to); }
       else {
-        const mode = ['equal', 'shares', 'exact'].includes(e.split && e.split.mode) ? e.split.mode : 'equal';
+        const mode = ['equal', 'percent', 'shares', 'exact'].includes(e.split && e.split.mode) ? e.split.mode : 'equal';
         const parts = {};
         for (const k in (e.split && e.split.parts) || {}) if (ids.has(k) && +e.split.parts[k] > 0) parts[k] = mode === 'exact' ? Math.round(+e.split.parts[k]) : +e.split.parts[k];
         if (!Object.keys(parts).length) return null;
