@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortlist — match your resume to any job, privately</title>
+<meta name="description" content="Paste a job description and your resume. See your keyword match score, the must-have skills you're missing and resume fixes — free, offline, nothing uploaded. Optional AI rewrites with your own API key.">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#check" aria-label="Shortlist home">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="26" rx="3"/><path d="M10 11h12M10 16h8M10 21h6"/><path class="tick" d="M18 22l3 3 6-7"/></svg></span>
+    <span><strong>Shortlist</strong><small>Resume ↔ job match, on your device</small></span>
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#check" data-tab="check">Check</a>
+    <a href="#saved" data-tab="saved">Tracker <span class="count" id="savedCount" hidden></span></a>
+    <a href="#ai" data-tab="ai">AI key</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme" title="Theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= CHECK ================= -->
+<section id="view-check" class="view" aria-labelledby="checkTitle">
+  <div class="intro">
+    <h1 id="checkTitle">Will your resume get past the first look?</h1>
+    <p>Paste a job post and your resume. Shortlist shows which of the job's key skills your resume mentions, which it's missing, and what to fix — in seconds. Everything runs in your browser; nothing is uploaded.</p>
+  </div>
+
+  <form id="checkForm" class="inputs" novalidate>
+    <div class="field card">
+      <div class="field-head">
+        <label for="jd"><span class="step">1</span> Job description</label>
+        <span class="meta" id="jdMeta" aria-live="polite">0 words</span>
+      </div>
+      <textarea id="jd" rows="12" placeholder="Paste the full job post here — title, responsibilities, requirements and nice-to-haves. The more complete, the better the keywords." spellcheck="false"></textarea>
+      <div class="row2">
+        <label class="mini">Company <input id="company" type="text" autocomplete="organization" placeholder="e.g. Razorpay"></label>
+        <label class="mini">Role <input id="role" type="text" placeholder="Auto-filled from the post"></label>
+      </div>
+    </div>
+
+    <div class="field card">
+      <div class="field-head">
+        <label for="cv"><span class="step">2</span> Your resume</label>
+        <span class="meta" id="cvMeta" aria-live="polite">0 words</span>
+      </div>
+      <textarea id="cv" rows="12" placeholder="Paste your resume text here, or upload a PDF / .txt file below." spellcheck="false"></textarea>
+      <div class="row2 between">
+        <label class="btn ghost file">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+          Upload PDF or .txt
+          <input type="file" id="cvFile" accept=".pdf,.txt,.md,application/pdf,text/plain" class="sr-only">
+        </label>
+        <label class="check"><input type="checkbox" id="remember" checked> Remember my resume on this device</label>
+      </div>
+      <p class="status" id="fileStatus" role="status" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary big" type="submit" id="checkBtn">Check my match</button>
+      <button class="btn ghost" type="button" id="sampleBtn">Try an example</button>
+      <button class="btn link" type="button" id="clearJdBtn">Clear job post</button>
+    </div>
+    <p class="status error" id="formError" role="alert" hidden></p>
+  </form>
+
+  <div id="results" class="results" hidden tabindex="-1" aria-live="polite"></div>
+</section>
+
+<!-- ================= SAVED ================= -->
+<section id="view-saved" class="view" aria-labelledby="savedTitle" hidden>
+  <div class="intro">
+    <h1 id="savedTitle">Application tracker</h1>
+    <p>Every job you save keeps its match score and job post, so you can tailor, apply and follow up. Stored only on this device — export a backup any time.</p>
+  </div>
+  <div class="toolbar">
+    <label class="mini grow">Filter
+      <select id="filterStatus">
+        <option value="">All statuses</option>
+      </select>
+    </label>
+    <div class="toolbar-btns">
+      <button class="btn ghost" id="exportJson" type="button">Export JSON</button>
+      <button class="btn ghost" id="exportCsv" type="button">Export CSV</button>
+      <label class="btn ghost file">Import JSON<input type="file" id="importFile" accept=".json,application/json" class="sr-only"></label>
+    </div>
+  </div>
+  <p class="status" id="savedStatus" role="status" hidden></p>
+  <div id="savedList" class="saved-list"></div>
+</section>
+
+<!-- ================= AI KEY ================= -->
+<section id="view-ai" class="view" aria-labelledby="aiTitle" hidden>
+  <div class="intro">
+    <h1 id="aiTitle">AI rewrites (optional)</h1>
+    <p>The match score, missing skills and resume checks are free and work offline. If you add your own Anthropic API key, Shortlist can also write a tailored summary, sharper bullet points, a cover letter and interview prep for each job.</p>
+  </div>
+  <form id="keyForm" class="card keycard" novalidate>
+    <label for="apiKey">Anthropic API key</label>
+    <div class="keyrow">
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      <button class="btn ghost" type="button" id="showKey" aria-pressed="false">Show</button>
+    </div>
+    <label for="model">Model</label>
+    <select id="model">
+      <option value="claude-haiku-5-5">Claude Haiku 5.5 — fast, cheapest (recommended)</option>
+      <option value="claude-sonnet-5-6">Claude Sonnet 5.6 — stronger writing, costs more</option>
+    </select>
+    <div class="actions">
+      <button class="btn primary" type="submit">Save key</button>
+      <button class="btn ghost" type="button" id="testKey">Test key</button>
+      <button class="btn link danger" type="button" id="forgetKey">Remove key</button>
+    </div>
+    <p class="status" id="keyStatus" role="status" hidden></p>
+  </form>
+  <div class="card prose">
+    <h2>How your key is used</h2>
+    <ul>
+      <li>It's saved in this browser's local storage only — never sent anywhere except directly to <code>api.anthropic.com</code> when you press an AI button.</li>
+      <li>Each AI action sends that job post and your resume to Anthropic and costs roughly ₹0.50–₹2 (under $0.02) with Haiku.</li>
+      <li>Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Set a small monthly spend limit there for peace of mind.</li>
+      <li>On a shared or office computer, press <em>Remove key</em> when you're done.</li>
+    </ul>
+    <p>No key? The <em>Write it for me</em> buttons still give you good templates built from your match results.</p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="saveDialog" aria-labelledby="saveDlgTitle">
+  <form method="dialog" id="saveForm">
+    <h2 id="saveDlgTitle">Save to tracker</h2>
+    <label class="mini">Company <input id="sCompany" required placeholder="e.g. Razorpay"></label>
+    <label class="mini">Role <input id="sRole" required placeholder="e.g. Data Analyst"></label>
+    <label class="mini">Status <select id="sStatus"></select></label>
+    <label class="mini">Job link (optional) <input id="sLink" type="url" inputmode="url" placeholder="https://…"></label>
+    <label class="mini">Notes (optional) <textarea id="sNotes" rows="2" placeholder="Referral from Ankit, apply by Friday…"></textarea></label>
+    <p class="status error" id="saveError" hidden></p>
+    <div class="actions end">
+      <button class="btn ghost" value="cancel" formnovalidate type="submit">Cancel</button>
+      <button class="btn primary" value="save" id="saveConfirm" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <p>Shortlist is free and private: no account, no tracking, no upload. Keyword match is a guide, not a guarantee — always write honestly. <a href="../../">More Daily Builds</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

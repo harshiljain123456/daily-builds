@@ -18,3 +18,21 @@ Signal: a run of Show HN / Product Hunt launches for local-first, privacy-first 
 
 **Pick: Hisaab (web-app).** Splitwise-style apps now push paywalls and signups; nothing free does
 "fewest payments + one-tap UPI + no account" in one place. Type: web-app (first build).
+
+## 2026-12-22
+
+Research: web search (Product Hunt daily/weekly leaderboards Dec 2026, Show HN productivity launches). Direct fetches of
+betalist/HN/jsdelivr are blocked by the sandbox network policy.
+Signal: Product Hunt's Dec 2026 leaders are AI tools that *complete work* (marketing agents, finance agents) rather than chat;
+meanwhile the best-known resume/ATS scanners are paywalled and need you to upload your resume. Last night was a web-app for
+friend groups, so tonight rotates to `ai-tool` and a different audience (job seekers).
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Shortlist** — resume ↔ job-post keyword match + resume checks + BYO-key tailored rewrites + tracker | 5 | 5 | 4 | 5 | 4 | **23** |
+| Meeting notes → action items & follow-up email (BYO key) | 4 | 5 | 5 | 4 | 2 | 20 |
+| "Explain this bill/notice" — paste a confusing letter, get plain-language summary + deadlines | 4 | 5 | 4 | 4 | 3 | 20 |
+| Fridge-to-meal planner with Indian pantry staples (BYO key) | 3 | 5 | 4 | 4 | 3 | 19 |
+
+**Pick: Shortlist (ai-tool).** Useful every time someone applies for a job, and the non-AI part (keyword match + checks)
+is genuinely valuable on its own, so it works fully without a key. Privacy angle (no upload) beats paid scanners.
