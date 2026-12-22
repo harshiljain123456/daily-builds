@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Hourbridge — times in your time zone",
+  "short_name": "Hourbridge",
+  "version": "1.0.0",
+  "description": "Select “3pm PST” on any page and see it in your time. World clocks and a meeting planner that shows who's awake. Works offline.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hourbridge",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["<all_urls>"],
+  "commands": {
+    "convert-selection": {
+      "suggested_key": { "default": "Alt+Shift+H", "mac": "Alt+Shift+H" },
+      "description": "Convert the selected time to my time"
+    },
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+J", "mac": "Alt+Shift+J" },
+      "description": "Open Hourbridge clocks"
+    }
+  }
+}

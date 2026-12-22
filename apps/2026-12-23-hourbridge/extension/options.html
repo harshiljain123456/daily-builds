@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hourbridge settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { min-width: 0; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 24px; margin: 6px 0 4px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); margin: 0 0 20px; }
+    fieldset { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 14px 16px 16px; margin: 0 0 14px; }
+    legend { font-weight: 750; padding: 0 6px; }
+    .field { margin-top: 12px; }
+    .field:first-of-type { margin-top: 4px; }
+    .field > label, .field > .lbl { display: block; font-weight: 650; margin-bottom: 5px; }
+    select, input[type="number"] { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px; min-height: 42px; max-width: 100%; }
+    select:focus, input[type="number"]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+    .inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .inline input[type="number"] { width: 84px; }
+    .check, .field > label.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+    .check span small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .status-line { font-size: 13px; margin-top: 6px; min-height: 1em; }
+    .ok { color: var(--work-ink); } .bad { color: var(--err-ink); }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btns .ghost { font-size: 13.5px; padding: 8px 14px; min-height: 40px; }
+    .saved { position: sticky; bottom: 12px; text-align: center; }
+    .privacy { font-size: 13px; color: var(--muted); }
+    .privacy b { color: var(--ink); }
+    #homeLabel { max-width: 260px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><img src="icons/icon-48.png" alt="" width="30" height="30"><span>Hourbridge</span></div>
+    <h1>Settings</h1>
+    <p class="lead">Changes save automatically and sync to your other Chrome browsers if you use Chrome sync.</p>
+
+    <fieldset>
+      <legend>Your time</legend>
+      <div class="field">
+        <label for="home">Your time zone</label>
+        <select id="home"></select>
+        <p class="help" id="homeNow"></p>
+      </div>
+      <div class="field">
+        <label for="homeLabel">Name for your clock</label>
+        <input type="text" id="homeLabel" maxlength="40" placeholder="e.g. Bengaluru, Home, Me">
+      </div>
+      <div class="field">
+        <span class="lbl">Time format</span>
+        <label class="check"><input type="checkbox" id="h24"><span>Use 24-hour clock <small>Shows 21:30 instead of 9:30 PM.</small></span></label>
+      </div>
+      <div class="field">
+        <span class="lbl" id="workLbl">Working hours (used to colour the clocks)</span>
+        <div class="inline" role="group" aria-labelledby="workLbl">
+          <label for="workStart">From</label><input type="number" id="workStart" min="0" max="23" step="1" inputmode="numeric">
+          <label for="workEnd">to</label><input type="number" id="workEnd" min="1" max="24" step="1" inputmode="numeric">
+          <span class="help" style="margin:0">(24-hour, e.g. 9 to 18 = 9 AM–6 PM)</span>
+        </div>
+        <p class="status-line" id="workStatus" aria-live="polite"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>How to read ambiguous abbreviations</legend>
+      <div class="field">
+        <label for="ist">“IST” means</label>
+        <select id="ist">
+          <option value="IN">India Standard Time (UTC+5:30)</option>
+          <option value="IL">Israel Time (UTC+2 / +3)</option>
+          <option value="IE">Irish Standard Time (UTC+1, summer)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cst">“CST” means</label>
+        <select id="cst">
+          <option value="US">US Central Time (Chicago, UTC−6 / −5)</option>
+          <option value="CN">China Standard Time (Beijing, UTC+8)</option>
+        </select>
+      </div>
+      <p class="help">When a page says “PST” in summer (when it’s really PDT), Hourbridge uses the time people actually mean and tells you.</p>
+    </fieldset>
+
+    <fieldset id="autoSet">
+      <legend>On web pages</legend>
+      <p class="help" style="margin-top:0">Always available: select a time → right-click → <b>Convert to my time</b>, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>. This only touches the page you’re on, when you ask.</p>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="auto"><span>Convert as soon as I select a time
+          <small>A small card appears when your selection contains a time with a zone (e.g. “10am ET”). Chrome will ask for permission to run on all sites — Hourbridge only reads text you select and never sends anything anywhere.</small></span></label>
+        <p class="status-line" id="autoStatus" aria-live="polite"></p>
+      </div>
+      <p class="help" id="shortcutHelp">Change keyboard shortcuts at <b>chrome://extensions/shortcuts</b>.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Backup</legend>
+      <p class="help" style="margin-top:0">Save your clocks and settings as a file, or restore them on another computer.</p>
+      <div class="btns">
+        <button type="button" class="ghost" id="exportBtn">Export settings (.json)</button>
+        <button type="button" class="ghost" id="importBtn">Import settings…</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button type="button" class="ghost" id="resetBtn">Reset to defaults</button>
+      </div>
+      <p class="status-line" id="backupStatus" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Privacy</legend>
+      <p class="privacy"><b>No account, no tracking, no network requests.</b> All conversion happens inside your browser using its built-in time zone database. Your clocks are stored in Chrome’s extension storage.</p>
+    </fieldset>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="parse.js"></script>
+  <script src="store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

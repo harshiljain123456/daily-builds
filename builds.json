@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-23", "slug": "hourbridge", "name": "Hourbridge", "type": "chrome-extension", "tagline": "Select “3pm PST” on any page and see it in your time — plus world clocks and a who’s-awake meeting planner. Private, offline.", "audience": "Remote workers, freelancers and teams in India (or anywhere) working with clients and colleagues in other time zones", "path": "apps/2026-12-23-hourbridge/", "inspiration": "Show HN Dec 2026 browser-extension launches (HN Power Tools) and Product Hunt's evergreen productivity-extension category; everyday pain of Indian remote workers mis-converting US/UK meeting times across day boundaries and DST"},
   {"date":"2026-12-22","slug":"shortlist","name":"Shortlist","type":"ai-tool",
    "tagline":"See how your resume matches any job post — missing must-have skills, fixes and tailored drafts, privately on your device.",
    "audience":"Job seekers, freshers and career switchers tailoring resumes for many applications (India-first, works anywhere)",

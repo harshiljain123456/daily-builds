@@ -36,3 +36,21 @@ friend groups, so tonight rotates to `ai-tool` and a different audience (job see
 
 **Pick: Shortlist (ai-tool).** Useful every time someone applies for a job, and the non-AI part (keyword match + checks)
 is genuinely valuable on its own, so it works fully without a key. Privacy angle (no upload) beats paid scanners.
+
+## 2026-12-23
+
+Research: web search (Show HN Dec 2026 extension launches — e.g. HN Power Tools; Product Hunt chrome-extension category —
+focus/tab/meeting tools dominate). Direct fetches of HN/betalist are blocked by the sandbox network policy.
+Signal: browser extensions that remove a small, repeated annoyance where you already are keep launching and getting upvoted.
+Last two nights were web-app (friend groups) and ai-tool (job seekers), so tonight rotates to `chrome-extension` and a new
+audience: remote workers/freelancers dealing with other time zones.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Hourbridge** — select a time on any page → your time (DST-honest), popup world clocks + who's-awake planner | 5 | 5 | 5 | 5 | 4 | **24** |
+| Clean-link copier (strips utm/fbclid/si= tracking from copied URLs) | 4 | 5 | 5 | 3 | 2 | 19 |
+| Mindful site gate — pause screen + daily minute budget for distracting sites | 4 | 5 | 4 | 4 | 2 | 19 |
+| “Worth it?” — shows prices on shopping sites as hours of your work | 3 | 5 | 4 | 4 | 3 | 19 |
+
+**Pick: Hourbridge (chrome-extension).** Daily pain for anyone with overseas clients; search-engine converters mean leaving
+the page and miss DST labels, ranges and day flips. Needs no permissions to read sites by default (activeTab), no network at all.

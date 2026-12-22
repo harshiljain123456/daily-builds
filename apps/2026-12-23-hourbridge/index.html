@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hourbridge — see any time in your time</title>
+  <meta name="description" content="A free Chrome extension: select “3pm PST” on any page and instantly see it in your own time. World clocks and a meeting planner that shows who’s awake. No signup, works offline.">
+  <meta property="og:title" content="Hourbridge — see any time in your time">
+  <meta property="og:description" content="Select “3pm PST” on any web page and see it in IST (or wherever you are). Free, private, offline.">
+  <meta property="og:image" content="screenshots/chip.png">
+  <link rel="icon" href="extension/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip" href="#try">Skip to the live demo</a>
+  <header class="nav">
+    <a class="logo" href="./"><img src="extension/icons/icon-48.png" alt="" width="30" height="30">Hourbridge</a>
+    <nav aria-label="Page">
+      <a href="#try">Try it</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Free Chrome extension · no signup · works offline</p>
+        <h1>“The call is at <span class="hl">3pm PST</span>.”<br>Hourbridge tells you what that means <em>for you</em>.</h1>
+        <p class="lead">Select any time on any web page — an email, a job post, a webinar invite, a Slack thread in the browser — and see it in your own time zone, with the date. Plus world clocks and a meeting planner that shows at a glance who’s at work and who’s asleep.</p>
+        <div class="cta">
+          <a class="btn primary" href="extension.zip" download>Download for Chrome (55 KB)</a>
+          <a class="btn" href="#try">Try it right here</a>
+        </div>
+        <p class="small">Works in Chrome, Edge, Brave and Arc. Install takes about a minute — <a href="#install">steps below</a>.</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="screenshots/chip.png" alt="A web page with “Thursday at 10:00 AM PT” selected and a Hourbridge card showing 11:30 PM IST on Thursday, plus New York and London times" width="760" height="420">
+      </figure>
+    </section>
+
+    <section class="pains" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Why you’d want this</h2>
+      <div class="grid3">
+        <article><h3>You do the maths every day</h3><p>Client in New York, manager in London, webinar in “PT”. Every invite is a mental sum — and the day flips, so “Thursday 10am PT” is <b>Thursday night</b> in India, but “Thursday 9pm ET” is <b>Friday morning</b>.</p></article>
+        <article><h3>Daylight saving trips everyone up</h3><p>Is it PST or PDT right now? People write “PST” all summer. Hourbridge uses the real rules for that exact date and tells you when the label on the page is off.</p></article>
+        <article><h3>Search-engine converters are slow</h3><p>Copy, open a new tab, search, scroll past ads, squint. Hourbridge is one right-click, right where you’re reading — and it never sends anything anywhere.</p></article>
+      </div>
+    </section>
+
+    <section id="try" class="try" aria-labelledby="tryTitle">
+      <div class="try-text">
+        <h2 id="tryTitle">Try it now — this is the real thing</h2>
+        <p>The panel on the right is the extension’s actual popup, running in this page. Type a time the way people write them:</p>
+        <ul class="examples" aria-label="Examples you can try">
+          <li><button type="button" data-q="Webinar Thursday 10–11am PT">Webinar Thursday 10–11am PT</button></li>
+          <li><button type="button" data-q="Standup at 9:30 AM ET tomorrow">Standup at 9:30 AM ET tomorrow</button></li>
+          <li><button type="button" data-q="Deadline: Jan 5, 5pm CET">Deadline: Jan 5, 5pm CET</button></li>
+          <li><button type="button" data-q="Doors open 19:00 London time">Doors open 19:00 London time</button></li>
+          <li><button type="button" data-q="Sale ends midnight EST Dec 31">Sale ends midnight EST Dec 31</button></li>
+          <li><button type="button" data-q="Call at 3pm UTC+4">Call at 3pm UTC+4</button></li>
+        </ul>
+        <p class="small">Then drag the slider under <b>Your clocks</b> to plan a meeting, or tap an hour on any strip. Green = working hours, light = early/evening, dark = night. Your clocks here are saved only in this browser.</p>
+      </div>
+      <div class="try-frame">
+        <iframe id="demo" src="extension/popup.html" title="Hourbridge popup — live demo" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="features" aria-labelledby="featTitle">
+      <h2 id="featTitle">What it does</h2>
+      <div class="grid2">
+        <figure><img src="screenshots/popup.png" alt="The Hourbridge popup: a converter box and four clocks (India, New York, London, San Francisco) with 24-hour day strips" width="380" height="720" loading="lazy"><figcaption>Popup: quick converter, your clocks, and a planner slider.</figcaption></figure>
+        <ul class="feat-list">
+          <li><b>Right-click → Convert to my time.</b> Or select and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>. A small card shows your time, the date, and “next day” when it flips.</li>
+          <li><b>Understands how people actually write times.</b> 3pm, 3:30 p.m., 15:00, 1400 hrs, noon, ranges like 9–11am, dates like “Jan 5”, “Friday”, “tomorrow”, and 60+ zones and cities (PT, ET, CET, IST, SGT, AEDT, GMT+4, “London time”…).</li>
+          <li><b>Honest about ambiguity.</b> “IST” could be India, Israel or Ireland; “CST” could be Chicago or China. You choose once in Settings, and every card says how it read the text.</li>
+          <li><b>Meeting planner.</b> Drag one slider and all your clocks move together. Each city gets a 24-hour strip coloured by work hours / evening / night.</li>
+          <li><b>One-click copy for invites.</b> “Thu 24 Dec, 11:30 PM IST (India) · 1:00 PM EST (New York) · 6:00 PM GMT (London)”.</li>
+          <li><b>Optional auto mode.</b> Turn on “convert as soon as I select a time” if you want zero clicks. Off by default, so the extension doesn’t ask to read every site.</li>
+          <li><b>Private by design.</b> No account, no analytics, no network requests at all. Settings sync through Chrome and can be exported as JSON.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="instTitle">
+      <h2 id="instTitle">Install in about a minute</h2>
+      <p>Hourbridge isn’t on the Chrome Web Store yet, so you add it in developer mode. It’s safe and reversible — you can remove it any time from the same page.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Download</b> <a href="extension.zip" download>extension.zip</a> and unzip it. You’ll get a folder called <code>extension</code> — keep it somewhere permanent (like Documents), because Chrome loads it from there.</div></li>
+        <li><span class="n">2</span><div><b>Open the extensions page:</b> type <code>chrome://extensions</code> in the address bar and press Enter. (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>.)</div></li>
+        <li><span class="n">3</span><div><b>Turn on “Developer mode”</b> — the switch at the top-right of that page.</div></li>
+        <li><span class="n">4</span><div><b>Click “Load unpacked”</b> and choose the unzipped <code>extension</code> folder (the one that contains <code>manifest.json</code>).</div></li>
+        <li><span class="n">5</span><div><b>Pin it:</b> click the puzzle-piece icon in the toolbar and pin <b>Hourbridge</b>. A settings tab opens once so you can confirm your time zone.</div></li>
+        <li><span class="n">6</span><div><b>Use it:</b> select a time on any page → right-click → <b>Convert “…” to my time</b>. Or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>.</div></li>
+      </ol>
+      <figure class="opt-shot"><img src="screenshots/options.png" alt="Hourbridge settings: your time zone, 24-hour clock, working hours, how to read IST and CST, auto-convert, and backup" width="760" height="560" loading="lazy"><figcaption>Settings: your zone, working hours, how to read IST/CST, backup.</figcaption></figure>
+    </section>
+
+    <section id="faq" class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Questions</h2>
+      <details><summary>What permissions does it need, and why?</summary><p><b>contextMenus</b> for the right-click item, <b>activeTab + scripting</b> to show the card on the page you’re on — only when you ask — and <b>storage</b> for your clocks. Access to all sites is optional and only requested if you switch on auto-convert. It makes no network requests.</p></details>
+      <details><summary>A page says “PST” but it’s summer. Which does it use?</summary><p>Almost everyone who writes “PST” in July means “whatever time it is in California”. Hourbridge converts it as Pacific Time for that date (PDT) and shows a note saying so, so you’re never silently wrong.</p></details>
+      <details><summary>No date is written — which day does it assume?</summary><p>Today’s date <i>in the zone that was written</i>. So at 1 AM in India, “3pm PT” means this afternoon in California — which is early tomorrow morning for you. The card always shows the full date and flags “next day”.</p></details>
+      <details><summary>No zone is written (just “9:30”)?</summary><p>It’s treated as your own time and shown in your other clocks. The card says so.</p></details>
+      <details><summary>Why not just use a search engine?</summary><p>You can — but it means leaving the page, and it won’t catch daylight-saving labels or ranges like “9–11am ET Fri”. Hourbridge also keeps your team’s cities one click away.</p></details>
+      <details><summary>Does it work on phones?</summary><p>Chrome on Android and iOS doesn’t support extensions, but the converter and clocks above work on any phone browser — bookmark this page.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Hourbridge · part of <a href="../../">Daily Builds</a> — a new useful tool every night. Made to be private: no tracking, no servers.</p>
+  </footer>
+
+  <script>
+    // Example chips fill the live demo.
+    const frame = document.getElementById('demo');
+    document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+      try {
+        const doc = frame.contentDocument, input = doc && doc.getElementById('convInput');
+        if (input) { input.value = b.dataset.q; input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); return; }
+      } catch (e) { /* fall through */ }
+      frame.src = 'extension/popup.html?q=' + encodeURIComponent(b.dataset.q);
+    }));
+  </script>
+</body>
+</html>
