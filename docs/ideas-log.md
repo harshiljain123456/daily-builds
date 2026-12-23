@@ -54,3 +54,20 @@ audience: remote workers/freelancers dealing with other time zones.
 
 **Pick: Hourbridge (chrome-extension).** Daily pain for anyone with overseas clients; search-engine converters mean leaving
 the page and miss DST labels, ranges and day flips. Needs no permissions to read sites by default (activeTab), no network at all.
+
+## 2026-12-24
+
+Research: web search (TrustMRR listings and micro-SaaS idea roundups; Show HN / Indie Hackers small-business launches like TaliiVue's
+single-file freelancer revenue dashboard, BUS Core local-first shop ops). Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: idea lists price tutor-management tools at $15–39/month (people pay for this). Meanwhile local-first, no-login small-business tools
+keep launching. The last three nights were web-app, ai-tool and chrome-extension, so tonight is `micro-saas`, for a new audience: tutors and small class owners.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Feeroll**: tuition fee + attendance book, WhatsApp/UPI reminders, receipts, per-class billing | 5 | 5 | 5 | 5 | 4 | **24** |
+| GST invoice & quotation maker for small businesses (CGST/SGST/IGST, UPI QR, PDF) | 4 | 5 | 4 | 4 | 3 | 20 |
+| Subscription & renewal tracker with ₹ monthly burn + cancel-reminder calendar | 4 | 5 | 5 | 3 | 3 | 20 |
+| Kirana udhaar (credit) ledger with WhatsApp nudges | 4 | 5 | 5 | 4 | 2 | 20 |
+
+**Pick: Feeroll (micro-saas).** Recurring monthly pain for a huge, under-served Indian audience. Institute apps are heavy, paid and need
+logins, and udhaar apps don't understand months, part-payments, per-class billing or attendance. Clear free/pro story for launch.

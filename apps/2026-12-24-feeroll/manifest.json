@@ -1,0 +1,17 @@
+{
+  "name": "Feeroll — tuition fee & attendance book",
+  "short_name": "Feeroll",
+  "description": "See who has paid tuition fees this month, mark attendance, send WhatsApp reminders with UPI and give receipts. Offline, no signup.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ee",
+  "theme_color": "#1f2b5c",
+  "categories": ["education", "finance", "productivity"],
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feeroll — tuition fee & attendance book</title>
+<meta name="description" content="A fee and attendance book for home tutors and small coaching classes. See who has paid this month, send polite WhatsApp reminders with your UPI ID, and give receipts. No signup, works offline.">
+<meta name="theme-color" content="#1f2b5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131b18" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="22" height="26" rx="3" fill="currentColor"/><path d="M9 3v26" stroke="var(--margin)" stroke-width="2"/><path d="M12 11h10M12 16h10M12 21h6" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="var(--marigold)"/><path d="M21.5 24l1.8 1.8 3.2-3.6" stroke="#1f2b5c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <div>
+      <b>Feeroll</b>
+      <small id="tutorName">Fee &amp; attendance book</small>
+    </div>
+  </div>
+  <a class="toplink" href="launch.html">About</a>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-view="fees" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 9h12M9 4c4 0 5 2 5 5s-2 5-6 5l7 6"/></svg><span>Fees</span></button>
+  <button type="button" data-view="students"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 5.2a3.2 3.2 0 010 5.9M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg><span>Students</span></button>
+  <button type="button" data-view="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2.2 4.8-4.7"/></svg><span>Attendance</span></button>
+  <button type="button" data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span></button>
+</nav>
+
+<main id="main" tabindex="-1"></main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Student form -->
+<dialog id="dlgStudent" aria-labelledby="dlgStudentTitle">
+  <form method="dialog" id="formStudent" novalidate>
+    <header class="dlg-head"><h2 id="dlgStudentTitle">Add student</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-body">
+      <label>Student name <input name="name" required autocomplete="off" maxlength="60" placeholder="e.g. Aarav Sharma"></label>
+      <div class="row2">
+        <label>Parent / guardian <span class="opt">optional</span><input name="guardian" autocomplete="off" maxlength="60" placeholder="e.g. Neha Sharma"></label>
+        <label>WhatsApp number <span class="opt">optional</span><input name="phone" type="tel" inputmode="tel" maxlength="18" placeholder="98765 43210"></label>
+      </div>
+      <p class="hint" id="phoneHint"></p>
+      <label>Batch <select name="batchId"></select></label>
+      <fieldset class="seg">
+        <legend>How do they pay?</legend>
+        <label><input type="radio" name="feeType" value="monthly" checked> A fixed fee every month</label>
+        <label><input type="radio" name="feeType" value="perclass"> Per class attended</label>
+      </fieldset>
+      <div class="row2">
+        <label><span id="feeLabel">Monthly fee (₹ per month)</span><input name="fee" type="text" inputmode="decimal" required placeholder="e.g. 1500"></label>
+        <label>Fees start from (month)<input name="start" type="month" required></label>
+      </div>
+      <p class="hint" id="feeHint"></p>
+      <fieldset class="seg">
+        <legend>Status</legend>
+        <label><input type="radio" name="status" value="active" checked> Studying now</label>
+        <label><input type="radio" name="status" value="stopped"> Stopped coming</label>
+      </fieldset>
+      <label id="leftWrap" hidden>No fees from (month)<input name="leftFrom" type="month"></label>
+      <label>Notes <span class="opt">optional</span><textarea name="notes" rows="2" maxlength="300" placeholder="Class 8 · Maths & Science"></textarea></label>
+      <p class="err" id="studentErr" role="alert"></p>
+    </div>
+    <footer class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary" id="studentSave">Save student</button></footer>
+  </form>
+</dialog>
+
+<!-- Payment form -->
+<dialog id="dlgPay" aria-labelledby="dlgPayTitle">
+  <form method="dialog" id="formPay" novalidate>
+    <header class="dlg-head"><h2 id="dlgPayTitle">Record payment</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-body">
+      <label>Student <select name="studentId" required></select></label>
+      <div class="row2">
+        <label>Fee for which month?<select name="month" required></select></label>
+        <label>Amount received (₹)<input name="amount" type="text" inputmode="decimal" required placeholder="e.g. 1500"></label>
+      </div>
+      <div class="paystatus" id="payStatus" aria-live="polite"></div>
+      <div class="row2">
+        <label>Date received<input name="date" type="date" required></label>
+        <label>Paid by<select name="method">
+          <option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Cheque</option>
+          <option value="Waived">Waived / discount (no money)</option>
+        </select></label>
+      </div>
+      <label>Note <span class="opt">optional</span><input name="note" maxlength="80" placeholder="e.g. UPI ref 4321, or half month"></label>
+      <p class="err" id="payErr" role="alert"></p>
+    </div>
+    <footer class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary">Save payment</button></footer>
+  </form>
+</dialog>
+
+<!-- Generic sheet (detail / reminder / receipt / batch) -->
+<dialog id="dlgSheet" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <header class="dlg-head"><h2 id="sheetTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-body" id="sheetBody"></div>
+    <footer class="dlg-foot" id="sheetFoot"></footer>
+  </div>
+</dialog>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

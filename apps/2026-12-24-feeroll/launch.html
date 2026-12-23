@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeroll — stop chasing tuition fees</title>
+<meta name="description" content="Feeroll is a fee and attendance book for home tutors, music and dance teachers and small coaching classes. Know who has paid, send polite WhatsApp reminders with your UPI ID, and give receipts. Free, offline, no signup.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { padding-bottom: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .hero { display: grid; gap: 30px; align-items: center; padding: 30px 0 50px; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr .9fr; padding-top: 50px; } }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 14px; letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--marigold) 70%, transparent) 62%); }
+  .hero p.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 560px; margin: 0 0 22px; }
+  .hero .small { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+  .mock { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; max-width: 380px; justify-self: center; width: 100%; }
+  .mock .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .mock .row:last-child { border-bottom: 0; }
+  .mock h3 { margin: 0 0 6px; text-align: center; }
+  section.band { padding: 50px 0; border-top: 1px solid var(--line); }
+  section.band h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 12px; }
+  .grid3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 20px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+  .f h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .f p { margin: 0; color: var(--ink-soft); }
+  .problem { font-size: 1.1rem; color: var(--ink-soft); max-width: 720px; }
+  .price { display: flex; flex-direction: column; gap: 8px; }
+  .price .amt { font-family: var(--serif); font-size: 2rem; }
+  .price ul { margin: 6px 0 12px; padding-left: 18px; color: var(--ink-soft); }
+  .price.hl { border: 2px solid var(--ink); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 650; }
+  details p { color: var(--ink-soft); margin: 8px 0 0; }
+  footer.foot { padding: 30px 0 50px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <div class="brand"><img src="icons/icon.svg" width="34" height="34" alt=""><div><b>Feeroll</b><small>for tutors &amp; small classes</small></div></div>
+    <a class="btn primary sm" href="index.html">Open the app</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Stop chasing tuition fees <em>in your head.</em></h1>
+      <p class="lead">Feeroll is a fee &amp; attendance book for home tutors, music and dance teachers and small coaching classes. See who has paid this month, send a polite WhatsApp reminder with your UPI ID in one tap, and hand out receipts.</p>
+      <div class="btnrow"><a class="btn gold" href="index.html">Start free — no signup</a><a class="btn" href="index.html?sample=1">See it with sample data</a></div>
+      <p class="small">Works offline on any phone · Add to home screen · Your students' data never leaves your device</p>
+    </div>
+    <div class="mock" aria-label="Example of the December fee screen">
+      <h3>December</h3>
+      <div class="row"><span>Expected</span><b>₹9,400</b></div>
+      <div class="row"><span>Collected</span><b style="color:var(--paid)">₹4,000</b></div>
+      <div class="row"><span>Diya Patel</span><span class="pill due">₹1,500 due</span></div>
+      <div class="row"><span>Ananya Iyer</span><span class="pill part">₹1,000 left</span></div>
+      <div class="row"><span>Aarav Sharma</span><span class="pill paid">✓ Paid</span></div>
+    </div>
+  </header>
+
+  <section class="band" aria-labelledby="p">
+    <h2 id="p">The problem</h2>
+    <p class="problem">Most tutors keep fees in a notebook, a WhatsApp chat or just memory. By the 10th of the month it's a blur: <i>did Rohan's dad pay for November or only October? Who paid half? How do I ask without sounding rude?</i> Big school-management apps are built for institutes — logins, staff accounts, monthly bills. A tutor with 15–60 students just needs a clear register that fits in a pocket.</p>
+  </section>
+
+  <section class="band" aria-labelledby="feat">
+    <h2 id="feat">What it does</h2>
+    <div class="grid3">
+      <div class="f"><h3>This month at a glance</h3><p>Expected, collected and pending — and the numbers always add up. Paid, part-paid and due, one tap each.</p></div>
+      <div class="f"><h3>Reminders that don't feel awkward</h3><p>A polite WhatsApp message in English or Hindi with the exact amount, the month and your UPI ID. Edit before sending.</p></div>
+      <div class="f"><h3>UPI QR on the spot</h3><p>Parent at the door? Show a QR with the amount filled in. Any UPI app works.</p></div>
+      <div class="f"><h3>Receipts in a tap</h3><p>Numbered receipts to print, save as PDF or send on WhatsApp — part payments show what's still due.</p></div>
+      <div class="f"><h3>Attendance that bills itself</h3><p>Tick who came per batch. Students paying per class are billed automatically from attendance.</p></div>
+      <div class="f"><h3>Old dues never slip</h3><p>Pending amounts from earlier months follow each student; advances are kept on their balance.</p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="price">
+    <h2 id="price">Pricing</h2>
+    <p class="problem">Everything you see today is free and stays free. Pro is a plan for later, for classes that grow.</p>
+    <div class="grid3">
+      <div class="f price"><h3>Free</h3><div class="amt">₹0 <small style="font-size:1rem">/ $0</small></div>
+        <ul><li>Unlimited students &amp; batches</li><li>Fees, attendance, receipts</li><li>WhatsApp reminders + UPI QR</li><li>Backup &amp; CSV export</li><li>Works offline, no account</li></ul>
+        <a class="btn" href="index.html">Use it now</a></div>
+      <div class="f price hl"><h3>Pro <span class="tag">planned</span></h3><div class="amt">₹149<small style="font-size:1rem">/month</small> <small style="font-size:1rem">· $3</small></div>
+        <ul><li>Encrypted sync across phone &amp; laptop</li><li>Parent view link: fees &amp; attendance</li><li>Scheduled reminder lists on the 5th</li><li>Branded PDF receipts &amp; yearly statements</li><li>Multiple teachers per class</li></ul>
+        <span class="fine">₹1,199/year · $29/year</span></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <details><summary>Where is my data stored?</summary><p>Only in your phone or laptop's browser storage. There is no server and no account. Use <b>Settings → Export backup</b> regularly, and import it on a new phone.</p></details>
+    <details><summary>Does Feeroll collect money?</summary><p>No. Parents pay you directly by UPI, cash or bank transfer. Feeroll just builds the UPI link/QR with your UPI ID and records what you received.</p></details>
+    <details><summary>Does it send WhatsApp messages by itself?</summary><p>No — it opens WhatsApp with the message ready, and you press send. Nothing goes out without you.</p></details>
+    <details><summary>Some of my students pay per class. Does that work?</summary><p>Yes. Choose "Per class attended" for them and mark attendance; their monthly fee is classes × your per-class rate.</p></details>
+    <details><summary>I gave a discount / a student skipped a month.</summary><p>Record a payment with "Waived / discount (no money)". The month is settled but it won't count as collected. If a student stops coming, edit them and pick "Stopped coming" so their history stays.</p></details>
+    <details><summary>Can I use it in other currencies?</summary><p>The app is built for India (₹, UPI, +91), but you can change the WhatsApp country code in Settings. Amounts are shown in rupees.</p></details>
+  </section>
+
+  <footer class="foot">Feeroll · a Daily Builds tool · <a href="index.html">Open the app</a> · <a href="../../">More daily builds</a></footer>
+</div>
+</body>
+</html>
