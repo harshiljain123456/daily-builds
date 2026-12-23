@@ -11,10 +11,13 @@ const builds = JSON.parse(readFileSync('builds.json', 'utf8'));
 const b = [...builds].sort((x, y) => y.date.localeCompare(x.date))[0];
 const site = clean(process.env.SITE_URL).replace(/\/$/, '');
 const isTest = process.env.TEST_NOTIFY === 'true';
-if (!b && !isTest) { console.log('No builds yet; nothing to send.'); process.exit(0); }
+const isFail = process.env.FAIL_NOTICE === 'true';
+if (!b && !isTest && !isFail) { console.log('No builds yet; nothing to send.'); process.exit(0); }
 
 const url = b ? `${site}/${b.path}`.replace(/([^:])\/\//g, '$1/') : '';
-const text = isTest
+const text = isFail
+  ? `⚠️ Daily Builds: publishing failed${b ? ` for "${b.name}" (${b.date})` : ''}.\n\nThe app was built and saved in the repo but isn't live yet. Details: ${process.env.RUN_URL || ''}`
+  : isTest
   ? `✅ Daily Builds is connected!\n\nYou'll get a message here every morning after the 1:00 AM IST build ships.\n📚 Gallery: ${site}/` +
     (b ? `\n🆕 Latest: ${b.name} — ${url}` : '')
   : `🛠️ New daily build — ${b.date}\n\n` +
