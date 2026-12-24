@@ -1,0 +1,17 @@
+{
+  "name": "Dosebook — family medicine tracker",
+  "short_name": "Dosebook",
+  "description": "Tick off medicines for the whole family, see when each strip runs out, and send the chemist a refill list. Offline, no signup.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#1f4d45",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

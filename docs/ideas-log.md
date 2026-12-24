@@ -71,3 +71,22 @@ keep launching. The last three nights were web-app, ai-tool and chrome-extension
 
 **Pick: Feeroll (micro-saas).** Recurring monthly pain for a huge, under-served Indian audience. Institute apps are heavy, paid and need
 logins, and udhaar apps don't understand months, part-payments, per-class billing or attendance. Clear free/pro story for launch.
+
+## 2026-12-25
+
+Research: web search (Product Hunt Dec 2026 daily leaderboards; health launches like PlanEat AI, PeakRoutine and Vora Health; Show HN /
+Indie Hackers local-first PWAs like Plika and LOCAMO single-file apps). Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: health apps keep launching, but they are AI- and wearable-heavy, need accounts and target fitness. The everyday family job of
+"did Papa take his BP tablet, and when do we need to buy more strips?" is still handled on paper and in WhatsApp. The last four nights were
+web-app, ai-tool, chrome-extension and micro-saas, so the cycle restarts with `web-app`, for a new audience: people caring for parents and family.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Dosebook**: family medicine schedule, tick-off doses, stock countdown ("runs out Thu"), chemist refill list, calendar reminders, printable chart | 5 | 5 | 5 | 5 | 4 | **24** |
+| Document expiry tracker (insurance, PUC, passport, licence, warranty) with .ics reminders | 4 | 5 | 5 | 4 | 3 | 21 |
+| Electricity bill slab estimator by state + appliance usage | 3 | 5 | 3 | 4 | 3 | 18 |
+| Shared grocery list with pantry "running low" memory | 4 | 4 | 4 | 4 | 2 | 18 |
+
+**Pick: Dosebook (web-app).** It is used every day, several times a day. Pill-reminder apps need signups, show ads or are built for one
+person. None of them handles a family's mix of strips (10/15), half tablets, "after food" timing and refills from the chemist in one place.
+The days-left maths and the WhatsApp refill list are the differentiators.

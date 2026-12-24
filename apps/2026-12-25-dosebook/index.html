@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosebook — family medicine schedule & refill tracker</title>
+<meta name="description" content="Tick off today's medicines for everyone you care for, see when each strip runs out, and send the chemist a refill list. Offline, no signup.">
+<meta name="theme-color" content="#1f4d45" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1716" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor"/><rect x="19" y="27" width="26" height="10" rx="5" fill="var(--paper)"/><rect x="27" y="19" width="10" height="26" rx="5" fill="var(--paper)" opacity=".55"/></svg>
+    <div>
+      <h1>Dosebook</h1>
+      <p class="sub">Medicines for the whole family</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="btnMenu" aria-label="Backup and settings" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+  </button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-today" aria-controls="view-today" aria-selected="true" data-view="today">Today</button>
+  <button role="tab" id="tab-meds" aria-controls="view-meds" aria-selected="false" data-view="meds">Medicines</button>
+  <button role="tab" id="tab-stock" aria-controls="view-stock" aria-selected="false" data-view="stock">Stock <span class="badge" id="lowBadge" hidden></span></button>
+  <button role="tab" id="tab-chart" aria-controls="view-chart" aria-selected="false" data-view="chart">Chart</button>
+</nav>
+
+<div class="people" id="peopleBar" role="group" aria-label="Show medicines for" hidden></div>
+
+<main id="main">
+  <!-- TODAY -->
+  <section id="view-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="daynav">
+      <button class="icon-btn" id="dayPrev" aria-label="Previous day">‹</button>
+      <div class="daylabel">
+        <strong id="dayTitle">Today</strong>
+        <span id="dayDate"></span>
+      </div>
+      <button class="icon-btn" id="dayNext" aria-label="Next day">›</button>
+    </div>
+    <button class="link-btn" id="dayToday" hidden>Back to today</button>
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><span id="progressFill"></span></div>
+      <p id="progressText" aria-live="polite"></p>
+    </div>
+    <div id="todayList"></div>
+  </section>
+
+  <!-- MEDICINES -->
+  <section id="view-meds" role="tabpanel" aria-labelledby="tab-meds" hidden>
+    <div class="section-head">
+      <h2>Medicines</h2>
+      <button class="btn primary" id="btnAdd2">+ Add medicine</button>
+    </div>
+    <div id="medList"></div>
+  </section>
+
+  <!-- STOCK -->
+  <section id="view-stock" role="tabpanel" aria-labelledby="tab-stock" hidden>
+    <div class="section-head">
+      <h2>Stock &amp; refills</h2>
+    </div>
+    <p class="hint">Days left counts every scheduled dose from now, including weekly and course end dates. Ticking a dose as <b>Taken</b> takes it off the count.</p>
+    <div id="stockList"></div>
+    <div class="card refill" id="refillCard" hidden>
+      <h3>Refill list for the chemist</h3>
+      <label class="inline">Buy enough for
+        <select id="refillDays">
+          <option value="15">15 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="60">60 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </label>
+      <pre id="refillText" class="refill-text"></pre>
+      <div class="row">
+        <button class="btn primary" id="refillShare">Send on WhatsApp</button>
+        <button class="btn" id="refillCopy">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section id="view-chart" role="tabpanel" aria-labelledby="tab-chart" hidden>
+    <div class="section-head">
+      <h2>Weekly chart</h2>
+      <button class="btn" id="btnPrint">Print / Save PDF</button>
+    </div>
+    <p class="hint no-print">Print this for the fridge, a helper or a nurse. Cells marked — mean no dose that day. Ticks you made here are filled in.</p>
+    <div class="weeknav no-print">
+      <button class="icon-btn" id="weekPrev" aria-label="Previous week">‹</button>
+      <strong id="weekTitle"></strong>
+      <button class="icon-btn" id="weekNext" aria-label="Next week">›</button>
+    </div>
+    <div id="chartWrap" class="chart-wrap"></div>
+  </section>
+</main>
+
+<button class="fab" id="btnAdd" aria-label="Add medicine">+ <span>Add medicine</span></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button id="toastUndo" class="link-btn" hidden>Undo</button></div>
+
+<!-- MED FORM -->
+<dialog id="medDialog" aria-labelledby="medDialogTitle">
+  <form id="medForm" method="dialog" novalidate>
+    <header class="dlg-head">
+      <h2 id="medDialogTitle">Add medicine</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </header>
+    <div class="dlg-body">
+      <div class="grid2">
+        <label>Medicine name
+          <input name="name" required autocomplete="off" placeholder="e.g. Telma 40" maxlength="60">
+        </label>
+        <label>Strength / note <span class="opt">(optional)</span>
+          <input name="strength" autocomplete="off" placeholder="e.g. 40 mg, for BP" maxlength="60">
+        </label>
+      </div>
+      <label>For whom
+        <input name="person" list="personList" required autocomplete="off" placeholder="e.g. Papa, Maa, Me" maxlength="30">
+        <datalist id="personList"></datalist>
+      </label>
+
+      <fieldset>
+        <legend>How much each time</legend>
+        <div class="grid2">
+          <label>Amount per dose
+            <input name="dose" type="text" inputmode="decimal" value="1" placeholder="1">
+            <span class="field-hint">Half tablet? Type ½, 0.5 or 1/2.</span>
+          </label>
+          <label>Kind
+            <select name="form">
+              <option value="tablet">tablet</option>
+              <option value="capsule">capsule</option>
+              <option value="ml">ml (syrup)</option>
+              <option value="drop">drops</option>
+              <option value="puff">puffs (inhaler)</option>
+              <option value="unit">units (insulin)</option>
+              <option value="sachet">sachet</option>
+              <option value="apply">application (cream)</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When</legend>
+        <div class="presets" id="timePresets">
+          <button type="button" class="chip" data-time="08:00">Morning 8:00</button>
+          <button type="button" class="chip" data-time="13:30">Lunch 1:30</button>
+          <button type="button" class="chip" data-time="18:00">Evening 6:00</button>
+          <button type="button" class="chip" data-time="21:30">Night 9:30</button>
+        </div>
+        <div id="timeRows" class="time-rows"></div>
+        <button type="button" class="link-btn" id="addTime">+ Add another time</button>
+        <label>Food
+          <select name="food">
+            <option value="after">After food</option>
+            <option value="before">Before food (empty stomach)</option>
+            <option value="with">With food</option>
+            <option value="any">Doesn't matter</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which days</legend>
+        <div class="seg" role="radiogroup" aria-label="Which days">
+          <label><input type="radio" name="sched" value="daily" checked> Every day</label>
+          <label><input type="radio" name="sched" value="weekdays"> Some weekdays</label>
+          <label><input type="radio" name="sched" value="interval"> Every few days</label>
+        </div>
+        <div id="weekdayPick" class="weekdays" hidden>
+          <label><input type="checkbox" name="wd" value="1"> Mon</label>
+          <label><input type="checkbox" name="wd" value="2"> Tue</label>
+          <label><input type="checkbox" name="wd" value="3"> Wed</label>
+          <label><input type="checkbox" name="wd" value="4"> Thu</label>
+          <label><input type="checkbox" name="wd" value="5"> Fri</label>
+          <label><input type="checkbox" name="wd" value="6"> Sat</label>
+          <label><input type="checkbox" name="wd" value="0"> Sun</label>
+        </div>
+        <label id="intervalPick" class="inline" hidden>Once every
+          <input name="every" type="number" min="2" max="60" value="2" class="small"> days
+        </label>
+        <div class="grid2">
+          <label>Starting
+            <input name="start" type="date" required>
+          </label>
+          <label>Course ends <span class="opt">(leave empty if ongoing)</span>
+            <input name="end" type="date">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stock <span class="opt">(optional — for refill alerts)</span></legend>
+        <div class="grid2">
+          <label><span id="stockLabel">Tablets you have right now</span>
+            <input name="stock" type="text" inputmode="decimal" placeholder="e.g. 24">
+            <span class="field-hint">Count loose ones too. Leave empty to skip stock tracking.</span>
+          </label>
+          <label><span id="packLabel">Tablets in one strip</span>
+            <input name="pack" type="text" inputmode="numeric" placeholder="e.g. 10 or 15">
+          </label>
+        </div>
+        <label class="inline">Warn me when
+          <input name="lowDays" type="number" min="1" max="60" value="5" class="small"> days are left
+        </label>
+      </fieldset>
+
+      <label>Notes <span class="opt">(optional)</span>
+        <input name="notes" maxlength="120" placeholder="e.g. Dr. Rao, review in March">
+      </label>
+
+      <div class="summary" id="medSummary" aria-live="polite"></div>
+    </div>
+    <footer class="dlg-foot">
+      <button type="button" class="btn danger" id="medDelete" hidden>Delete</button>
+      <button type="button" class="btn" id="medPause" hidden>Stop medicine</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="medSave">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- ADD STOCK -->
+<dialog id="stockDialog" aria-labelledby="stockDialogTitle">
+  <form id="stockForm" method="dialog" novalidate>
+    <header class="dlg-head">
+      <h2 id="stockDialogTitle">Add stock</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </header>
+    <div class="dlg-body">
+      <p id="stockFor" class="hint"></p>
+      <div class="grid2">
+        <label>Strips / bottles bought
+          <input name="packs" type="number" min="0" step="1" value="1" inputmode="numeric">
+        </label>
+        <label>Plus loose <span id="looseUnit">tablets</span>
+          <input name="loose" type="text" inputmode="decimal" value="0">
+        </label>
+      </div>
+      <label class="inline check"><input type="checkbox" name="setExact"> Instead, set the exact count I have now</label>
+      <label id="exactWrap" hidden>Exact count now
+        <input name="exact" type="text" inputmode="decimal">
+      </label>
+      <div class="summary" id="stockSummary" aria-live="polite"></div>
+    </div>
+    <footer class="dlg-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Update stock</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- MENU -->
+<dialog id="menuDialog" aria-labelledby="menuTitle">
+  <div class="dlg-wrap">
+    <header class="dlg-head">
+      <h2 id="menuTitle">Backup, reminders &amp; people</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </header>
+    <div class="dlg-body">
+      <h3>Phone reminders</h3>
+      <p class="hint">Download a calendar file with an alarm at every dose time. Open it on your phone and add it to Google Calendar or Apple Calendar. It works even when this page is closed. Download it again after you change a schedule.</p>
+      <div class="row">
+        <button class="btn primary" id="btnIcs">Download reminders (.ics)</button>
+      </div>
+      <p class="hint" id="icsNote"></p>
+
+      <h3>People</h3>
+      <div id="peopleEdit"></div>
+
+      <h3>Backup</h3>
+      <p class="hint">Everything is saved only in this browser on this device. Export a backup to move phones or share with a sibling.</p>
+      <div class="row">
+        <button class="btn" id="btnExport">Export backup (JSON)</button>
+        <button class="btn" id="btnCsv">Dose history (CSV)</button>
+        <label class="btn file-btn">Import backup<input type="file" id="importFile" accept="application/json,.json"></label>
+      </div>
+      <h3>Start over</h3>
+      <div class="row">
+        <button class="btn" id="btnSample">Load sample family</button>
+        <button class="btn danger" id="btnReset">Delete all data</button>
+      </div>
+      <p class="fine">Dosebook is a memory aid, not medical advice. Always follow your doctor's prescription and the medicine label.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
