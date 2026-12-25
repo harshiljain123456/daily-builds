@@ -90,3 +90,23 @@ web-app, ai-tool, chrome-extension and micro-saas, so the cycle restarts with `w
 **Pick: Dosebook (web-app).** It is used every day, several times a day. Pill-reminder apps need signups, show ads or are built for one
 person. None of them handles a family's mix of strips (10/15), half tablets, "after food" timing and refills from the chemist in one place.
 The days-left maths and the WhatsApp refill list are the differentiators.
+
+## 2026-12-26
+
+Research: web search (Product Hunt weekly roundup 2026-12-10, "AI agents move from chat to action"; Dec 9 daily leaderboard; BYOK browser
+key wallets like Byoky and Keyquill showing that bring-your-own-key browser AI is now a normal pattern). Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: AI launches are generic assistants that need accounts. Meanwhile everyone still forwards confusing bank, insurance, tax and electricity
+letters to a "knowledgeable" relative and asks "what does this mean, and do I have to do anything?". Fake KYC/disconnection SMS scams are an
+everyday Indian problem. The last four nights were web-app, ai-tool, chrome-extension, micro-saas and web-app, so tonight is `ai-tool`, for a new audience:
+ordinary adults dealing with paperwork (salaried people, renters, small shop owners, first-time taxpayers).
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Plainly**: paste or photograph any letter/bill/notice/SMS → plain-language summary, deadlines with days left, amounts, to-do list, jargon explained, scam check, reply draft; offline rule-based decoder without a key | 5 | 5 | 5 | 5 | 4 | **24** |
+| Fridge-to-meal planner with Indian pantry staples (BYO key) | 3 | 5 | 4 | 4 | 3 | 19 |
+| Meeting notes → action items & follow-up email (BYO key) | 4 | 5 | 5 | 4 | 2 | 20 |
+| Complaint letter writer (consumer forum / bank ombudsman / airline) with escalation timeline | 3 | 5 | 4 | 4 | 4 | 20 |
+
+**Pick: Plainly (ai-tool).** Everyone gets these letters every month. The offline mode is useful on its own: it finds dates (DD/MM aware),
+"within 15 days" deadlines, ₹ amounts, reference numbers and ~80 jargon terms, and it flags scams. With a key, Claude reads photos and PDFs too.
+Letters are saved with deadlines and can be added to the calendar as .ics files.

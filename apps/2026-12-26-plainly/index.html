@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plainly: understand any letter, bill or notice</title>
+<meta name="description" content="Paste or photograph a confusing letter, bill, notice or SMS. Plainly shows what it means, what you owe, the deadlines, what to do next and whether it looks like a scam. Private, works offline.">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="34" height="34">
+    <div>
+      <h1>Plainly</h1>
+      <p class="tag">Letters, bills &amp; notices in plain words</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-decode" aria-controls="view-decode" aria-selected="true">Decode</button>
+    <button role="tab" id="tab-letters" aria-controls="view-letters" aria-selected="false">My letters <span class="count" id="letterCount" hidden></span></button>
+    <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false">AI &amp; settings</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- DECODE -->
+  <section id="view-decode" role="tabpanel" aria-labelledby="tab-decode" class="view">
+    <div class="grid">
+      <form class="card paper" id="decodeForm" autocomplete="off">
+        <div class="card-head">
+          <h2>What did you get?</h2>
+          <span class="mode-pill" id="modePill">Offline mode</span>
+        </div>
+        <label for="letterText" class="lbl">Paste the text of the letter, bill, email or SMS</label>
+        <textarea id="letterText" rows="11" placeholder="e.g. Dear Customer, your electricity bill of Rs. 2,340 for consumer no. 1100234 is overdue. Please pay on or before 05/01/2027 to avoid disconnection…"></textarea>
+        <div class="row between small muted" id="textStats" aria-live="polite">Nothing pasted yet</div>
+
+        <div class="attach" id="attachBox">
+          <label class="btn ghost" for="fileInput">📎 Attach a photo or PDF</label>
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain" hidden>
+          <span class="small muted" id="fileNote">Photos and PDFs are read by AI (needs your key). Text files work offline.</span>
+          <div class="file-chip" id="fileChip" hidden>
+            <span id="fileName"></span>
+            <button type="button" class="link" id="fileRemove" aria-label="Remove attached file">Remove</button>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label for="receivedDate" class="lbl">Date you got it</label>
+            <input type="date" id="receivedDate">
+            <p class="hint">Used for “within 15 days” style deadlines.</p>
+          </div>
+          <div>
+            <label for="dateOrder" class="lbl">Dates like 03/04/2027 mean</label>
+            <select id="dateOrder">
+              <option value="dmy">3 April 2027 (day/month, India &amp; UK)</option>
+              <option value="mdy">March 4, 2027 (month/day, US)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row wrap gap">
+          <button type="submit" class="btn primary" id="decodeBtn">Decode it</button>
+          <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+        </div>
+        <div class="samples">
+          <span class="small muted">No letter handy? Try one:</span>
+          <button type="button" class="chip" data-sample="power">Electricity notice</button>
+          <button type="button" class="chip" data-sample="insurance">Insurance renewal</button>
+          <button type="button" class="chip" data-sample="scam">Suspicious SMS</button>
+          <button type="button" class="chip" data-sample="tax">Income-tax intimation</button>
+        </div>
+        <p class="privacy small">🔒 Your text stays on this device. Nothing is uploaded unless you use AI with your own key, and then it goes only to Anthropic.</p>
+      </form>
+
+      <div id="results" class="results" aria-live="polite">
+        <div class="empty card" id="emptyState">
+          <div class="empty-art" aria-hidden="true">
+            <span class="sheet"></span><span class="mark m1"></span><span class="mark m2"></span><span class="mark m3"></span>
+          </div>
+          <h2>Paste something confusing</h2>
+          <p>Plainly finds the <b>dates</b>, the <b>money</b> and the <b>jargon</b>, tells you <b>what to do next</b> and warns you if it <b>looks like a scam</b>.</p>
+          <ul class="legend">
+            <li><mark class="hl-date">deadline</mark> dates &amp; days left</li>
+            <li><mark class="hl-money">₹ amount</mark> what you owe</li>
+            <li><mark class="hl-term">jargon</mark> explained</li>
+            <li><mark class="hl-flag">red flag</mark> scam or urgent signs</li>
+          </ul>
+        </div>
+        <div id="output" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTERS -->
+  <section id="view-letters" role="tabpanel" aria-labelledby="tab-letters" class="view" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>My letters</h2>
+        <div class="row gap wrap">
+          <button class="btn small ghost" id="icsAllBtn" type="button">📅 All deadlines to calendar</button>
+          <button class="btn small ghost" id="exportBtn" type="button">Export</button>
+          <label class="btn small ghost" for="importInput">Import</label>
+          <input type="file" id="importInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div id="upcoming"></div>
+      <div id="letterList"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" class="view" hidden>
+    <div class="grid">
+      <form class="card" id="keyForm" autocomplete="off">
+        <h2>Use AI (optional)</h2>
+        <p>Without a key, Plainly still decodes text on your device with rules: dates, amounts, jargon, scam signs and a to-do list.
+        With your own <b>Anthropic API key</b>, Claude also writes a plain-language summary, reads <b>photos and PDFs</b>, explains in Hindi or Hinglish, and drafts a reply.</p>
+        <label for="apiKey" class="lbl">Anthropic API key</label>
+        <div class="row gap">
+          <input type="password" id="apiKey" placeholder="sk-ant-…" spellcheck="false" autocomplete="off">
+          <button type="button" class="btn ghost" id="toggleKey" aria-pressed="false">Show</button>
+        </div>
+        <p class="hint" id="keyStatus" aria-live="polite">No key saved: offline mode.</p>
+        <label for="model" class="lbl">Model</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Claude Haiku: fast and cheap (about ₹0.5 per letter)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet: more careful with long or legal letters</option>
+        </select>
+        <div class="row gap wrap">
+          <button type="submit" class="btn primary">Save key</button>
+          <button type="button" class="btn ghost danger" id="forgetKey">Forget key</button>
+        </div>
+        <details class="faq">
+          <summary>Where is my key stored? Is this safe?</summary>
+          <p>Only in this browser's localStorage on this device. It is sent straight from your browser to <code>api.anthropic.com</code>, never to us (there is no “us”: this is a static page with no server). Anyone who uses this browser profile can read it, so use “Forget key” on shared computers. Create a key with a low spend limit at console.anthropic.com.</p>
+        </details>
+      </form>
+      <form class="card" id="prefsForm">
+        <h2>Explanation style</h2>
+        <label for="lang" class="lbl">Explain in</label>
+        <select id="lang">
+          <option value="simple English">Simple English</option>
+          <option value="very simple English, as if to a 12-year-old">Very simple English</option>
+          <option value="Hindi (Devanagari script)">हिन्दी (Hindi)</option>
+          <option value="Hinglish (Hindi in Roman script mixed with English)">Hinglish</option>
+          <option value="Tamil">தமிழ் (Tamil)</option>
+          <option value="Marathi">मराठी (Marathi)</option>
+          <option value="Bengali">বাংলা (Bengali)</option>
+        </select>
+        <p class="hint">Applies to AI explanations. The offline decoder is in English.</p>
+        <label class="check"><input type="checkbox" id="wantReply" checked> Draft a reply when the letter asks for one</label>
+        <h2 class="mt">Your data</h2>
+        <p class="small muted">Saved letters live only in this browser. Export a backup from <b>My letters</b>.</p>
+        <button type="button" class="btn ghost danger" id="wipeBtn">Delete all saved letters</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot small muted">
+  Plainly explains, it doesn't give legal or financial advice. For anything serious, confirm with the sender using a number from their official website, not from the message.
+  · <a href="../../">More daily builds</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

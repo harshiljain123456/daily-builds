@@ -1,15 +1,62 @@
 [
-  {"date": "2026-12-25", "slug": "dosebook", "name": "Dosebook", "type": "web-app", "tagline": "One daily checklist for the whole family's medicines: tick doses, see the exact day each strip runs out, and send the chemist a refill list. Offline, no signup.", "audience": "People managing medicines for parents, kids or themselves: caregivers, adult children of elderly parents, anyone on long-term tablets or a short course (India-first: strips, half tablets, WhatsApp)", "path": "apps/2026-12-25-dosebook/", "inspiration": "Product Hunt Dec 2026 health launches are AI/wearable-heavy and need accounts; Show HN/Indie Hackers local-first PWAs; the everyday family pain of tracking a parent's BP/sugar/thyroid tablets and running out of strips"},
-  {"date": "2026-12-24", "slug": "feeroll", "name": "Feeroll", "type": "micro-saas", "tagline": "The fee register for tutors: see who has paid this month, send polite WhatsApp + UPI reminders, mark attendance and give receipts — offline, no signup.", "audience": "Home tutors, coaching-class owners and music/dance/yoga teachers (India-first, ₹ + UPI) tracking monthly fees in notebooks or WhatsApp", "path": "apps/2026-12-24-feeroll/", "inspiration": "Micro-SaaS lists pricing tutor-management tools at $15–39/month (people pay for this), local-first single-HTML small-business tools on Show HN/Indie Hackers (TaliiVue, BUS Core), and the everyday pain of Indian tutors chasing fees over WhatsApp"},
-  {"date": "2026-12-23", "slug": "hourbridge", "name": "Hourbridge", "type": "chrome-extension", "tagline": "Select “3pm PST” on any page and see it in your time — plus world clocks and a who’s-awake meeting planner. Private, offline.", "audience": "Remote workers, freelancers and teams in India (or anywhere) working with clients and colleagues in other time zones", "path": "apps/2026-12-23-hourbridge/", "inspiration": "Show HN Dec 2026 browser-extension launches (HN Power Tools) and Product Hunt's evergreen productivity-extension category; everyday pain of Indian remote workers mis-converting US/UK meeting times across day boundaries and DST"},
-  {"date":"2026-12-22","slug":"shortlist","name":"Shortlist","type":"ai-tool",
-   "tagline":"See how your resume matches any job post — missing must-have skills, fixes and tailored drafts, privately on your device.",
-   "audience":"Job seekers, freshers and career switchers tailoring resumes for many applications (India-first, works anywhere)",
-   "path":"apps/2026-12-22-shortlist/",
-   "inspiration":"Product Hunt Dec 2026 trend of AI agents that do the work (not just chat); paid resume scanners and ATS checkers need uploads/signup; everyday pain of tailoring a resume for every Naukri/LinkedIn application"},
-  {"date":"2026-12-21","slug":"hisaab","name":"Hisaab","type":"web-app",
-   "tagline":"Split group expenses and settle with the fewest UPI payments — offline, no signup.",
-   "audience":"Friends on trips, flatmates and anyone splitting bills (UPI-first, works in any currency)",
-   "path":"apps/2026-12-21-hisaab/",
-   "inspiration":"Show HN / Product Hunt trend of local-first, privacy-first money apps (Finsight, Budgetist, Fungible); everyday Indian pain of settling trip and flat costs over UPI after manual maths in WhatsApp"}
+  {
+    "date": "2026-12-26",
+    "slug": "plainly",
+    "name": "Plainly",
+    "type": "ai-tool",
+    "tagline": "Paste or photograph any confusing letter, bill, notice or SMS: see what it means, what you owe, the deadlines, what to do and whether it's a scam. Works offline; bring your own Claude key for photos, PDFs and Hindi.",
+    "audience": "Everyday adults dealing with paperwork (salaried people, renters, policyholders, small shop owners, first-time taxpayers) and anyone worried about fake KYC/disconnection SMS; India-first",
+    "path": "apps/2026-12-26-plainly/",
+    "inspiration": "Product Hunt Dec 2026 'AI agents move from chat to action' trend and BYOK browser key wallets (Byoky, Keyquill); the everyday habit of forwarding bank/insurance/tax letters to a relative asking 'what does this mean?', and India's KYC/electricity SMS scam wave"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "dosebook",
+    "name": "Dosebook",
+    "type": "web-app",
+    "tagline": "One daily checklist for the whole family's medicines: tick doses, see the exact day each strip runs out, and send the chemist a refill list. Offline, no signup.",
+    "audience": "People managing medicines for parents, kids or themselves: caregivers, adult children of elderly parents, anyone on long-term tablets or a short course (India-first: strips, half tablets, WhatsApp)",
+    "path": "apps/2026-12-25-dosebook/",
+    "inspiration": "Product Hunt Dec 2026 health launches are AI/wearable-heavy and need accounts; Show HN/Indie Hackers local-first PWAs; the everyday family pain of tracking a parent's BP/sugar/thyroid tablets and running out of strips"
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "feeroll",
+    "name": "Feeroll",
+    "type": "micro-saas",
+    "tagline": "The fee register for tutors: see who has paid this month, send polite WhatsApp + UPI reminders, mark attendance and give receipts — offline, no signup.",
+    "audience": "Home tutors, coaching-class owners and music/dance/yoga teachers (India-first, ₹ + UPI) tracking monthly fees in notebooks or WhatsApp",
+    "path": "apps/2026-12-24-feeroll/",
+    "inspiration": "Micro-SaaS lists pricing tutor-management tools at $15–39/month (people pay for this), local-first single-HTML small-business tools on Show HN/Indie Hackers (TaliiVue, BUS Core), and the everyday pain of Indian tutors chasing fees over WhatsApp"
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "hourbridge",
+    "name": "Hourbridge",
+    "type": "chrome-extension",
+    "tagline": "Select “3pm PST” on any page and see it in your time — plus world clocks and a who’s-awake meeting planner. Private, offline.",
+    "audience": "Remote workers, freelancers and teams in India (or anywhere) working with clients and colleagues in other time zones",
+    "path": "apps/2026-12-23-hourbridge/",
+    "inspiration": "Show HN Dec 2026 browser-extension launches (HN Power Tools) and Product Hunt's evergreen productivity-extension category; everyday pain of Indian remote workers mis-converting US/UK meeting times across day boundaries and DST"
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "shortlist",
+    "name": "Shortlist",
+    "type": "ai-tool",
+    "tagline": "See how your resume matches any job post — missing must-have skills, fixes and tailored drafts, privately on your device.",
+    "audience": "Job seekers, freshers and career switchers tailoring resumes for many applications (India-first, works anywhere)",
+    "path": "apps/2026-12-22-shortlist/",
+    "inspiration": "Product Hunt Dec 2026 trend of AI agents that do the work (not just chat); paid resume scanners and ATS checkers need uploads/signup; everyday pain of tailoring a resume for every Naukri/LinkedIn application"
+  },
+  {
+    "date": "2026-12-21",
+    "slug": "hisaab",
+    "name": "Hisaab",
+    "type": "web-app",
+    "tagline": "Split group expenses and settle with the fewest UPI payments — offline, no signup.",
+    "audience": "Friends on trips, flatmates and anyone splitting bills (UPI-first, works in any currency)",
+    "path": "apps/2026-12-21-hisaab/",
+    "inspiration": "Show HN / Product Hunt trend of local-first, privacy-first money apps (Finsight, Budgetist, Fungible); everyday Indian pain of settling trip and flat costs over UPI after manual maths in WhatsApp"
+  }
 ]
