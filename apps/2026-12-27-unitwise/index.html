@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Unitwise: the real price per kg, litre or piece on any shopping site</title>
+  <meta name="description" content="A free Chrome extension that shows the true price per kg, litre or piece on any shopping site. It spots the best-value pack and compares sizes across shops. No signup, works offline, sends nothing anywhere.">
+  <meta property="og:title" content="Unitwise: is the big pack really cheaper?">
+  <meta property="og:description" content="See ₹ per kg, per litre or per piece on any shop page. Free, private Chrome extension.">
+  <meta property="og:image" content="screenshots/badges.png">
+  <meta name="theme-color" content="#1d7a46">
+  <link rel="icon" href="extension/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip" href="#try">Skip to the live demo</a>
+  <header class="nav">
+    <a class="logo" href="./"><img src="extension/icons/icon-48.png" alt="" width="30" height="30">Unitwise</a>
+    <nav aria-label="Page">
+      <a href="#try">Try it</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Free Chrome extension · no signup · works offline</p>
+        <h1>₹62 for 1 kg, or ₹245 for 5 kg?<br><span class="hl">Unitwise does the maths</span> on every shop page.</h1>
+        <p class="lead">Grocery apps, pharmacies and marketplaces show the pack price, and the per-kg price is tiny, hidden or missing. Unitwise puts the <b>price per kg, litre or piece</b> next to every product, colours the best value green, and keeps a compare list across shops.</p>
+        <div class="cta">
+          <a class="btn primary" href="extension.zip" download>Download for Chrome (<span id="zipSize">36 KB</span>)</a>
+          <a class="btn" href="#try">Try it on a sample shelf</a>
+        </div>
+        <p class="small">Works in Chrome, Edge, Brave and Arc on any shopping site. Install takes about a minute: <a href="#install">see the steps</a>.</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="screenshots/badges.png" alt="A grocery listing page with green and red Unitwise badges next to each price, such as ₹49/kg and ₹62/kg, and a panel listing the best value products" width="900" height="560">
+      </figure>
+    </section>
+
+    <section class="pains" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Why you’d want this</h2>
+      <div class="grid3">
+        <article><h3>Bigger isn’t always cheaper</h3><p>“Family packs” and “combo offers” are often dearer per kg than the regular pack. Shops count on you not doing the division while you scroll.</p></article>
+        <article><h3>Packs are designed to confuse</h3><p>“12 × 70 g”, “2 kg + 500 g free”, “pack of 3”, “30 tablets, 500 mg”, 400 ml against 1 L. Unitwise reads all of these, and tells you when it had to guess.</p></article>
+        <article><h3>Shops show it differently, or not at all</h3><p>One app shows ₹/100 g, another ₹/kg, most show nothing. Unitwise uses one unit everywhere, so a pack on one site and a pack on another finally compare.</p></article>
+      </div>
+    </section>
+
+    <section id="try" class="try" aria-labelledby="tryTitle">
+      <h2 id="tryTitle">Try it right here</h2>
+      <p class="try-lead">This shelf works like a real shop page. Press <b>Badge this shelf</b> to see what the extension adds to any listing. You can also <b>select one product’s text</b> with your mouse or finger and press <b>Check selection</b>.</p>
+      <div class="try-bar">
+        <button type="button" class="btn primary" id="badgeShelf">Badge this shelf</button>
+        <button type="button" class="btn" id="checkSel">Check selection</button>
+        <span class="small" id="tryHint" aria-live="polite"></span>
+      </div>
+      <div class="shelf" id="shelf" aria-label="Sample products">
+        <article class="prod"><div class="ph ph1" aria-hidden="true"></div><h3>Chakki fresh whole wheat atta</h3><p class="sz">1 kg</p><p class="pr"><b>₹62</b> <s>₹70</s></p></article>
+        <article class="prod"><div class="ph ph1" aria-hidden="true"></div><h3>Chakki fresh whole wheat atta</h3><p class="sz">5 kg</p><p class="pr"><b>₹245</b> <s>MRP ₹290</s></p></article>
+        <article class="prod"><div class="ph ph1" aria-hidden="true"></div><h3>Whole wheat atta, combo offer</h3><p class="sz">5 kg × 2</p><p class="pr"><b>₹530</b> <s>₹580</s></p><p class="offer">Combo deal</p></article>
+        <article class="prod"><div class="ph ph2" aria-hidden="true"></div><h3>Instant masala noodles</h3><p class="sz">12 x 70 g (840 g)</p><p class="pr"><b>₹168</b></p></article>
+        <article class="prod"><div class="ph ph2" aria-hidden="true"></div><h3>Instant masala noodles</h3><p class="sz">4 x 70 g</p><p class="pr"><b>₹54</b> <s>₹56</s></p></article>
+        <article class="prod"><div class="ph ph3" aria-hidden="true"></div><h3>Detergent powder, front-load</h3><p class="sz">2 kg + 500 g free</p><p class="pr"><b>₹399</b></p></article>
+        <article class="prod"><div class="ph ph3" aria-hidden="true"></div><h3>Detergent powder, front-load</h3><p class="sz">1 kg</p><p class="pr"><b>₹185</b></p></article>
+        <article class="prod"><div class="ph ph4" aria-hidden="true"></div><h3>Cold-pressed groundnut oil</h3><p class="sz">1 L</p><p class="pr"><b>₹289</b></p></article>
+        <article class="prod"><div class="ph ph4" aria-hidden="true"></div><h3>Cold-pressed groundnut oil</h3><p class="sz">500 ml</p><p class="pr"><b>₹139</b></p></article>
+        <article class="prod"><div class="ph ph5" aria-hidden="true"></div><h3>Baby diapers, medium</h3><p class="sz">72 count</p><p class="pr"><b>₹1,199</b> <s>₹1,499</s></p></article>
+        <article class="prod"><div class="ph ph5" aria-hidden="true"></div><h3>Baby diapers, medium</h3><p class="sz">Pack of 2 · 40 pcs each</p><p class="pr"><b>₹1,099</b></p></article>
+        <article class="prod"><div class="ph ph6" aria-hidden="true"></div><h3>Paracetamol 500 mg</h3><p class="sz">Strip of 15 tablets</p><p class="pr"><b>₹30</b></p></article>
+      </div>
+
+      <div class="try-split">
+        <div>
+          <h3>The toolbar panel, running in this page</h3>
+          <p>Click the Unitwise button in Chrome’s toolbar to get this panel. Type any price and size, for example <button type="button" class="ex" data-q="₹245 for 5 kg">₹245 for 5 kg</button> <button type="button" class="ex" data-q="2 x 500 ml Rs 90">2 x 500 ml Rs 90</button> <button type="button" class="ex" data-q="Dish wash gel 750 ml ₹169 MRP ₹199">750 ml ₹169 MRP ₹199</button> <button type="button" class="ex" data-q="Green tea 100 tea bags ₹450">100 tea bags ₹450</button>. Then add packs to the compare list. Things you add from the shelf above appear here too.</p>
+          <p class="small">The list stays on your device. In the extension it lives in Chrome’s local storage; on this page it lives in your browser’s storage.</p>
+        </div>
+        <iframe id="popupFrame" src="extension/popup.html?embed" title="Unitwise panel demo" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="shots" aria-labelledby="shotsTitle">
+      <h2 id="shotsTitle">What it looks like</h2>
+      <div class="grid3">
+        <figure><img src="screenshots/chip.png" alt="A selected product on a web page with the Unitwise card showing ₹49.00 per kg, the pack price and a note that the MRP was ignored" width="640" height="420" loading="lazy"><figcaption><b>Select → right-click → “Price per unit”.</b> Works on any site, even ones without product grids.</figcaption></figure>
+        <figure><img src="screenshots/badges.png" alt="Badges on a product grid" width="900" height="560" loading="lazy"><figcaption><b>Badge a whole page.</b> Green is the best value, red costs 50%+ more per unit. Tap the panel to jump to a product.</figcaption></figure>
+        <figure><img src="screenshots/popup.png" alt="The Unitwise toolbar panel with a compare list ranking three atta packs by price per kg" width="400" height="720" loading="lazy"><figcaption><b>Compare across shops.</b> Ranked by price per kg, litre or piece, with the saving spelled out.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="installTitle">
+      <h2 id="installTitle">Install in about a minute</h2>
+      <ol class="steps">
+        <li><b>Download</b> <a href="extension.zip" download>extension.zip</a>, then unzip it. You’ll get a folder called <code>extension</code>.</li>
+        <li>In Chrome, open <code>chrome://extensions</code>. Type it into the address bar. In Edge, use <code>edge://extensions</code>.</li>
+        <li>Turn on <b>Developer mode</b> (the switch in the top-right corner).</li>
+        <li>Click <b>Load unpacked</b> and choose the unzipped <code>extension</code> folder.</li>
+        <li>Click the puzzle-piece icon in the toolbar and <b>pin Unitwise</b> so it is always one click away.</li>
+        <li>Open any shop page, then click Unitwise → <b>Badge unit prices on this page</b>. Or select a product and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>.</li>
+      </ol>
+      <p class="small">“Developer mode” is Chrome’s standard way to install an extension from a file. It doesn’t change anything else about your browser. You can remove Unitwise any time from the same page.</p>
+    </section>
+
+    <section id="faq" class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Questions</h2>
+      <details><summary>Does it read my shopping or send data anywhere?</summary><p>No. Unitwise has no server and makes no network requests. It only reads a page when you ask it to, by clicking the button, using the right-click menu or pressing the shortcut. That uses Chrome’s <code>activeTab</code> permission. It can’t see any other tabs or sites. Your compare list stays in Chrome’s local storage on this computer.</p></details>
+      <details><summary>Which shops does it work on?</summary><p>Any page that shows a price and a pack size in text, such as grocery and quick-commerce sites, pharmacies, marketplaces, wholesale and international shops. It understands ₹ / Rs / INR, $, €, £ and AED, and g, kg, mg, ml, L, oz, lb, fl oz, pieces, tablets, sachets, rolls, tea bags and more. If a site hides the size in an image, select the text you can see and use <b>Fix numbers</b>.</p></details>
+      <details><summary>How does it pick the price when there are several?</summary><p>It ignores MRP, “was” prices, struck-through prices, discount amounts (“Save ₹40”), EMI amounts (“₹200/month”) and the shop’s own unit price. It then uses the lowest remaining price, which is the price you pay. It always tells you what it ignored.</p></details>
+      <details><summary>What about “pack of 2” and “+ 500 g free”?</summary><p>Free extras are added (2 kg + 500 g free = 2.5 kg). “12 × 70 g” is 840 g. For “pack of 2” next to a size, Unitwise assumes the size is per pack and says so in a yellow note, so you can fix it in a second if the size was already the total.</p></details>
+      <details><summary>Tablets say 500 mg and 15 tablets. Which counts?</summary><p>For medicines, mg is the strength, not what you buy. So Unitwise prices per tablet (or capsule, sachet…). For things like tea, where a pack shows both a count and a weight, it shows both: “₹4.50 per bag, or ₹2,250 per kg”.</p></details>
+      <details><summary>Is it free? Will there be ads?</summary><p>It’s free, with no ads, tracking or account. The code is plain JavaScript in the zip, so you can read every line.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Unitwise is a Daily Builds project. <a href="../../">See all daily builds</a>.</p>
+  </footer>
+
+  <script src="extension/parse.js"></script>
+  <script src="extension/store.js"></script>
+  <script src="extension/chip.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Unitwise</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="logo"><img src="icons/icon-32.png" alt="" width="22" height="22"><span>Unitwise</span></div>
+    <button type="button" class="ghost" id="settingsBtn" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+
+  <section id="settings" class="card settings" hidden aria-label="Settings">
+    <fieldset>
+      <legend>Show weight prices per</legend>
+      <label><input type="radio" name="mass" value="kg"> kg</label>
+      <label><input type="radio" name="mass" value="100g"> 100 g</label>
+    </fieldset>
+    <fieldset>
+      <legend>Show liquid prices per</legend>
+      <label><input type="radio" name="volume" value="L"> litre</label>
+      <label><input type="radio" name="volume" value="100ml"> 100 ml</label>
+    </fieldset>
+    <p class="hint">Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> checks the selected text, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> opens this panel. Change them at <code>chrome://extensions/shortcuts</code>.</p>
+  </section>
+
+  <section class="card page" id="pageTools" aria-label="This page">
+    <button type="button" class="primary wide" id="scanBtn">Badge unit prices on this page</button>
+    <button type="button" class="wide" id="selBtn">Check the text I selected</button>
+    <p class="hint" id="pageHint">Works on any shop: groceries, medicines, detergents, nappies, pet food. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="card" aria-labelledby="quickTitle">
+    <h2 id="quickTitle">Quick check</h2>
+    <label class="lbl" for="paste">Paste or type a price and size</label>
+    <input id="paste" type="text" autocomplete="off" placeholder="e.g. ₹245 for 5 kg  ·  2 x 500 ml Rs 90">
+    <div class="fields">
+      <label class="lbl span2" for="fName">Name <span class="opt">(optional)</span></label>
+      <input id="fName" class="span2" type="text" maxlength="120" placeholder="e.g. Brand A atta">
+      <label class="lbl" for="fPrice">Total price <span class="opt">for all packs</span></label>
+      <label class="lbl" for="fAmt">Size of one pack</label>
+      <div class="money"><span id="curSym">₹</span><input id="fPrice" type="text" inputmode="decimal" placeholder="245"></div>
+      <div class="size">
+        <input id="fAmt" type="text" inputmode="decimal" placeholder="5" aria-label="Size of one pack">
+        <select id="fUnit" aria-label="Unit">
+          <option value="g">g</option><option value="kg" selected>kg</option><option value="ml">ml</option><option value="l">L</option>
+          <option value="pcs">pieces</option><option value="oz">oz</option><option value="lb">lb</option><option value="fl oz">fl oz</option>
+        </select>
+      </div>
+      <label class="lbl" for="fPacks">How many packs</label>
+      <span></span>
+      <input id="fPacks" type="text" inputmode="numeric" value="1">
+      <button type="button" class="primary" id="addBtn" disabled>Add to compare</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Enter a price and a size to see the price per unit.</p>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="listTitle">
+    <div class="listhead">
+      <h2 id="listTitle">Compare list <span id="count" class="pill">0</span></h2>
+      <button type="button" class="ghost" id="clearBtn" hidden>Clear all</button>
+    </div>
+    <div id="empty" class="empty">
+      <p><b>Nothing to compare yet.</b></p>
+      <p>Add two or more pack sizes or brands, from different shops if you like, and Unitwise ranks them by price per kg, litre or piece.</p>
+      <button type="button" id="sampleBtn">Try with a sample</button>
+    </div>
+    <div id="groups"></div>
+    <div class="io">
+      <button type="button" class="ghost" id="csvBtn">Export CSV</button>
+      <button type="button" class="ghost" id="jsonBtn">Export JSON</button>
+      <button type="button" class="ghost" id="importBtn">Import JSON</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <script src="parse.js"></script>
+  <script src="store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

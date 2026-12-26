@@ -110,3 +110,22 @@ ordinary adults dealing with paperwork (salaried people, renters, small shop own
 **Pick: Plainly (ai-tool).** Everyone gets these letters every month. The offline mode is useful on its own: it finds dates (DD/MM aware),
 "within 15 days" deadlines, ₹ amounts, reference numbers and ~80 jargon terms, and it flags scams. With a key, Claude reads photos and PDFs too.
 Letters are saved with deadlines and can be added to the calendar as .ics files.
+
+## 2026-12-27
+
+Research: web search (Product Hunt's Chrome-extensions topic and the Dec 22, 2026 daily selection, which featured a shopping-honesty extension
+that surfaces honest reviews on merchant sites). Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: shopping-trust extensions keep launching, but they need accounts or servers. Meanwhile, Indian grocery and quick-commerce apps
+show pack prices, with ₹/kg tiny or missing, and "combo/family packs" are often dearer per kg. The last four nights were chrome-extension, micro-saas, web-app and ai-tool,
+so tonight is `chrome-extension`, for a new audience: everyday online shoppers. Yesterday's was adults dealing with paperwork.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Unitwise**: price per kg/L/piece on any shop page (selection card + whole-page badges ranked among similar products), multipack/MRP/free-extra aware parser, cross-shop compare list | 5 | 5 | 5 | 5 | 4 | **24** |
+| Form-filler for repetitive Indian forms (address, PAN-free profile, college applications) | 3 | 5 | 4 | 4 | 3 | 19 |
+| Reading-focus extension: strip clutter, show reading time + "resume where you left" per article | 3 | 5 | 5 | 3 | 2 | 18 |
+| Tab-budget extension: caps open tabs, parks extras into a searchable list | 3 | 5 | 5 | 3 | 2 | 18 |
+
+**Pick: Unitwise (chrome-extension).** Used every time someone shops online, which for most households means weekly. Existing unit-price
+helpers are site-specific, abandoned or US-only, and none understands MRP vs selling price, "2 kg + 500 g free" or medicine strips.
+It needs no network and only `activeTab`, so it is private by design.

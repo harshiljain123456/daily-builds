@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-27",
+    "slug": "unitwise",
+    "name": "Unitwise",
+    "type": "chrome-extension",
+    "tagline": "Is the big pack really cheaper? See the real price per kg, litre or piece on any shopping site, best value in green, and compare packs across shops. Private, offline.",
+    "audience": "Everyday online shoppers buying groceries and household essentials (India-first: grocery/quick-commerce apps, MRP vs selling price, ₹), budget-minded families, students and new parents",
+    "path": "apps/2026-12-27-unitwise/",
+    "inspiration": "Product Hunt Dec 2026 shopping-honesty extensions (e.g. a Dec 22 launch surfacing honest reviews on merchant sites) and the evergreen Chrome-extensions category; the everyday Indian pain of grocery apps hiding ₹/kg while 'combo' and 'family' packs are often dearer per kg"
+  },
+  {
     "date": "2026-12-26",
     "slug": "plainly",
     "name": "Plainly",
