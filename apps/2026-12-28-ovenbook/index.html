@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ovenbook — orders, costing & fair prices for home bakers</title>
+<meta name="description" content="Work out what to charge for every cake, keep a WhatsApp order book with advances and balances, and get one shopping list for upcoming orders. Offline, no signup.">
+<meta name="theme-color" content="#3b2418">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#ob-logo"/></svg>
+    <div>
+      <h1 id="bizName">Ovenbook</h1>
+      <p class="sub" id="bizSub">Orders · costing · fair prices</p>
+    </div>
+  </div>
+  <a class="toplink" href="launch.html">About</a>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-tab="orders" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></button>
+  <button type="button" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-2 9H6z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M4 6 3 3"/></svg><span>Shopping</span></button>
+  <button type="button" data-tab="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M6 13c0-4 2.5-7 6-7s6 3 6 7"/><path d="M12 3v3"/></svg><span>Price it</span></button>
+  <button type="button" data-tab="pantry"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M8 7V4h8v3M9 12h6"/></svg><span>Pantry</span></button>
+  <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Money</span></button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section id="view-orders" class="view" aria-labelledby="h-orders"></section>
+  <section id="view-shop" class="view" aria-labelledby="h-shop" hidden></section>
+  <section id="view-recipes" class="view" aria-labelledby="h-recipes" hidden></section>
+  <section id="view-pantry" class="view" aria-labelledby="h-pantry" hidden></section>
+  <section id="view-more" class="view" aria-labelledby="h-more" hidden></section>
+</main>
+
+<!-- Order dialog -->
+<dialog id="dlgOrder" aria-labelledby="dlgOrderTitle">
+  <form id="orderForm" method="dialog" novalidate>
+    <header class="dlg-h"><h2 id="dlgOrderTitle">New order</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-b">
+      <div class="row2">
+        <label>Customer name<input id="oCustomer" required maxlength="60" autocomplete="off" placeholder="e.g. Priya Sharma"></label>
+        <label>WhatsApp number <span class="opt">10-digit mobile, or with country code</span><input id="oPhone" inputmode="tel" maxlength="20" autocomplete="off" placeholder="98765 43210"></label>
+      </div>
+      <p class="hint" id="oPhoneHint" aria-live="polite"></p>
+      <div class="row2">
+        <label>Needed on<input id="oDate" type="date" required></label>
+        <label>Time <span class="opt">optional</span><input id="oTime" type="time"></label>
+      </div>
+      <fieldset class="lines">
+        <legend>What they ordered</legend>
+        <div id="oLines"></div>
+        <button type="button" class="btn ghost sm" id="oAddLine">+ Add another item</button>
+      </fieldset>
+      <div class="row3">
+        <label>Delivery charge ₹<input id="oDelivery" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+        <label>Discount ₹ <span class="opt">rupees, not %</span><input id="oDiscount" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+        <label>Advance received ₹<input id="oPaid" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+      </div>
+      <div class="totals" id="oTotals" aria-live="polite"></div>
+      <div class="row2">
+        <label>Status
+          <select id="oStatus">
+            <option value="enquiry">Enquiry — not confirmed yet</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="ready">Ready / packed</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </label>
+        <label>Advance paid by
+          <select id="oPayMode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Card</option></select>
+        </label>
+      </div>
+      <label>Notes <span class="opt">message on cake, eggless, flavour, address…</span><textarea id="oNotes" rows="2" maxlength="500" placeholder="“Happy 5th Birthday Aarav” · eggless · pickup"></textarea></label>
+      <p class="err" id="oErr" role="alert"></p>
+    </div>
+    <footer class="dlg-f">
+      <button type="button" class="btn danger ghost" id="oDelete" hidden>Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="oSave">Save order</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Recipe dialog -->
+<dialog id="dlgRecipe" aria-labelledby="dlgRecipeTitle" class="wide">
+  <form id="recipeForm" method="dialog" novalidate>
+    <header class="dlg-h"><h2 id="dlgRecipeTitle">New item</h2><span class="mini" id="rMini" aria-hidden="true"></span><span class="grow"></span><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-b recipe-grid">
+      <div>
+        <label>Item name<input id="rName" required maxlength="60" placeholder="e.g. Chocolate truffle cake (1 kg)"></label>
+        <div class="row2">
+          <label>One batch makes<input id="rYield" type="number" inputmode="decimal" min="0.01" step="any" value="1" required></label>
+          <label>…of these <span class="opt">what you sell</span><input id="rYieldUnit" maxlength="20" value="cake" placeholder="cake / pieces / jar"></label>
+        </div>
+        <fieldset class="lines">
+          <legend>Ingredients for one batch</legend>
+          <div id="rLines"></div>
+          <button type="button" class="btn ghost sm" id="rAddLine">+ Add ingredient</button>
+          <p class="hint">Ingredients come from your <b>Pantry</b> (pack size + price). Missing one? <button type="button" class="linkbtn" id="rNewIng">Add it to the pantry</button>.</p>
+        </fieldset>
+        <fieldset class="lines">
+          <legend>Other costs</legend>
+          <div class="row3">
+            <label>Box, board, topper ₹ <span class="opt">per <span class="yu">cake</span></span><input id="rPack" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+            <label>Gas / electricity ₹ <span class="opt">per batch</span><input id="rOver" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+            <label>Your time <span class="opt">minutes per batch</span><input id="rMins" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+          </div>
+          <p class="hint" id="rLabourHint"></p>
+        </fieldset>
+        <div class="row2">
+          <label>Profit you want <span class="opt">% of the selling price</span><input id="rProfit" type="number" inputmode="decimal" min="0" max="90" step="any"></label>
+          <label>What you charge now ₹ <span class="opt">per <span class="yu">cake</span>, optional</span><input id="rMyPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="leave blank"></label>
+        </div>
+        <p class="hint" id="rProfitHint" aria-live="polite"></p>
+      </div>
+      <aside class="pricecard" id="rResult" aria-live="polite"></aside>
+      <p class="err" id="rErr" role="alert"></p>
+    </div>
+    <footer class="dlg-f">
+      <button type="button" class="btn danger ghost" id="rDelete" hidden>Delete</button>
+      <button type="button" class="btn ghost" id="rDuplicate" hidden>Duplicate</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save item</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Ingredient dialog -->
+<dialog id="dlgIng" aria-labelledby="dlgIngTitle">
+  <form id="ingForm" method="dialog" novalidate>
+    <header class="dlg-h"><h2 id="dlgIngTitle">Add to pantry</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="dlg-b">
+      <label>Ingredient or packing item<input id="iName" required maxlength="50" placeholder="e.g. Maida, Butter, Eggs, Cake box"></label>
+      <p class="hint">Type it exactly as you buy it: the pack size and what you paid for that pack.</p>
+      <div class="row3">
+        <label>Pack size<input id="iQty" type="number" inputmode="decimal" min="0.001" step="any" required placeholder="500"></label>
+        <label>Unit
+          <select id="iUnit">
+            <option value="g">grams (g)</option><option value="kg">kilograms (kg)</option>
+            <option value="ml">millilitres (ml)</option><option value="L">litres (L)</option>
+            <option value="pc">pieces</option><option value="dozen">dozen</option>
+          </select>
+        </label>
+        <label>Price paid ₹ <span class="opt">for the pack</span><input id="iPrice" type="number" inputmode="decimal" min="0" step="any" required placeholder="285"></label>
+      </div>
+      <p class="status" id="iHint" aria-live="polite"></p>
+      <p class="err" id="iErr" role="alert"></p>
+    </div>
+    <footer class="dlg-f">
+      <button type="button" class="btn danger ghost" id="iDelete" hidden>Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Share / WhatsApp dialog -->
+<dialog id="dlgShare" aria-labelledby="dlgShareTitle">
+  <div class="dlg-h"><h2 id="dlgShareTitle">Send to customer</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="dlg-b" id="shareBody"></div>
+  <div class="dlg-f" id="shareFoot"></div>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="dlgConfirm" aria-labelledby="dlgConfirmTitle">
+  <div class="dlg-h"><h2 id="dlgConfirmTitle">Are you sure?</h2></div>
+  <div class="dlg-b"><p id="confirmText"></p></div>
+  <div class="dlg-f"><span class="grow"></span><button type="button" class="btn ghost" data-close>Keep it</button><button type="button" class="btn danger" id="confirmYes">Yes, delete</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ob-logo" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="112" fill="#3b2418"/>
+    <rect x="96" y="150" width="320" height="250" rx="34" fill="#fbf1e2"/>
+    <rect x="136" y="218" width="240" height="140" rx="18" fill="#3b2418"/>
+    <path d="M176 300c20-26 40-26 60 0s40 26 60 0 40-26 60 0" stroke="#f4b860" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="150" cy="186" r="12" fill="#d94a6a"/><circle cx="190" cy="186" r="12" fill="#3b2418"/>
+    <path d="M300 186h80" stroke="#3b2418" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

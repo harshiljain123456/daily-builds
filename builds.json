@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-28",
+    "slug": "ovenbook",
+    "name": "Ovenbook",
+    "type": "micro-saas",
+    "tagline": "Know what to charge, never lose an order: fair-price calculator for every cake (ingredients, box, gas, your time, profit), an order book with advances and balances, WhatsApp + UPI messages and one shopping list. Offline, no signup.",
+    "audience": "Home bakers, cake artists, cloud kitchens and home food sellers (tiffins, chocolates, pickles, mithai) taking orders on Instagram/WhatsApp; India-first (₹, UPI)",
+    "path": "apps/2026-12-28-ovenbook/",
+    "inspiration": "TrustMRR micro-SaaS data (business tools reach $1k MRR more often than consumer ones) and paid 'home baker business kits' (costing sheet + order tracker) selling to Indian home bakers; cake-costing apps are iOS-only and ignore WhatsApp, UPI and advances"
+  },
+  {
     "date": "2026-12-27",
     "slug": "unitwise",
     "name": "Unitwise",

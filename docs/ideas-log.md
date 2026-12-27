@@ -129,3 +129,23 @@ so tonight is `chrome-extension`, for a new audience: everyday online shoppers. 
 **Pick: Unitwise (chrome-extension).** Used every time someone shops online, which for most households means weekly. Existing unit-price
 helpers are site-specific, abandoned or US-only, and none understands MRP vs selling price, "2 kg + 500 g free" or medicine strips.
 It needs no network and only `activeTab`, so it is private by design.
+
+## 2026-12-28
+
+Research: web search (TrustMRR micro-SaaS analysis, which finds business tools reach $1,000 MRR more often than consumer ones; Product Hunt
+invoicing/quote launches, a saturated space; home-baker costing tools). Paid "home baker business kits" (costing sheet + order tracker + P&L) sell
+in India via creator storefronts, and iOS cake-costing apps exist. But none is a free web/PWA that works with ₹, WhatsApp orders, advance payments,
+UPI and a combined shopping list. Direct fetches of HN/betalist are still blocked by the sandbox.
+The last four nights were micro-saas, web-app, ai-tool and chrome-extension, so tonight is `micro-saas`, for a new audience: home bakers and home food sellers.
+Yesterday's was online shoppers.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Ovenbook**: recipe costing → fair price (ingredients, packaging, gas, your time, profit; breakdown that adds up), order book with advances/balance, WhatsApp confirmation + UPI QR, shopping list for upcoming orders, monthly profit | 5 | 5 | 5 | 5 | 4 | **24** |
+| Small-landlord rent book (rent due, deposit, agreement expiry, rent receipts) | 4 | 5 | 5 | 4 | 3 | 21 |
+| Salon/parlour appointment book with WhatsApp reminders | 4 | 5 | 4 | 4 | 3 | 20 |
+| Quote/estimate maker for contractors (painters, carpenters) | 3 | 5 | 5 | 4 | 2 | 19 |
+
+**Pick: Ovenbook (micro-saas).** Home bakers, cloud kitchens and tiffin sellers ask "what should I charge?" for every new item, and they take orders
+on WhatsApp with advances they can't keep track of. The costing maths (cost per gram/ml/piece from pack price, profit as % of price, shown both ways),
+plus a shopping list built from upcoming orders, is the differentiator. There is a clear free/pro story.

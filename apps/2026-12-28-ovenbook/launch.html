@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovenbook — know what to charge. Never lose an order.</title>
+<meta name="description" content="The order book and price calculator for home bakers and home food businesses. Price every cake fairly, track advances and balances, send WhatsApp confirmations with UPI, and get one shopping list. Free, offline, no signup.">
+<meta name="theme-color" content="#3b2418">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { padding-bottom: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  nav.lp { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  nav.lp a.brandlink { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; }
+  nav.lp img { width: 36px; height: 36px; border-radius: 10px; }
+  .hero { display: grid; gap: 30px; padding: 30px 0 50px; align-items: center; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 1fr; padding: 50px 0 70px; } }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 16px; }
+  .hero h1 em { font-style: italic; color: var(--berry); }
+  .hero p.big { font-size: 1.15rem; color: var(--muted); margin: 0 0 22px; max-width: 46ch; }
+  .demo { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); transform: rotate(1deg); }
+  .demo .pricecard { margin-top: 10px; }
+  .demo .ticket { transform: rotate(-2deg); margin: -6px 8px 0; }
+  section.band { padding: 50px 0; border-top: 1px solid var(--line); }
+  section.band h2 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 10px; letter-spacing: -.01em; }
+  section.band > .wrap > p.lede { font-size: 1.05rem; }
+  .feat { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 20px; }
+  .feat .card h3 { margin-bottom: 6px; }
+  .pains { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 18px; }
+  .pains div { background: var(--paper); border-left: 4px solid var(--berry); border-radius: 12px; padding: 12px 14px; font-style: italic; }
+  .tiers { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 20px; }
+  .tier { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .tier.hl { border: 2px solid var(--berry); }
+  .tier .p { font-family: var(--serif); font-size: 2rem; }
+  .tier .p small { font-size: .95rem; color: var(--muted); font-family: var(--sans); }
+  .tier ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .tier .tag { justify-self: start; font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--berry); color: var(--berry-ink); text-transform: uppercase; letter-spacing: .05em; }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  footer.lp { padding: 30px 0 50px; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="lp"><a class="brandlink" href="index.html"><img src="icons/icon.svg" alt="">Ovenbook</a><a class="btn sm" href="index.html">Open the app</a></nav>
+  <header class="hero">
+    <div>
+      <h1>Know what to charge.<br><em>Never lose an order.</em></h1>
+      <p class="big">Ovenbook is the order book and price calculator for home bakers, cloud kitchens and home food sellers. Work out a fair price for every cake, keep track of advances and balances, and send WhatsApp confirmations with your UPI ID. Free, offline, no signup.</p>
+      <div class="cta"><a class="btn primary" href="index.html">Start free, no signup</a><a class="btn" href="index.html#recipes">Price a cake now</a></div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <article class="ticket st-confirmed"><div class="t-main"><div class="t-top"><span class="t-name">Ananya Iyer</span><span class="t-time">Tomorrow, 11 am</span></div>
+        <ul class="t-items"><li><span>1 × Eggless rasmalai cake (1 kg)</span><span>₹1,100</span></li><li><span>1 × Vanilla cupcakes (box of 6)</span><span>₹360</span></li></ul>
+        <div class="t-money"><span class="pill">Confirmed</span><span>Total <b>₹1,460</b></span><span class="bal">Balance ₹460</span></div></div></article>
+      <div class="pricecard"><h3>Charge at least</h3><div><span class="bigprice">₹1,270</span> <span class="per">per cake</span></div>
+        <table><tbody><tr><td>Ingredients</td><td>₹349.80</td></tr><tr><td>Packaging + gas</td><td>₹85.00</td></tr><tr><td>Your time (3 h)</td><td>₹450.00</td></tr><tr><td>Profit (30%, rounded up)</td><td>₹385.20</td></tr><tr class="sum"><td>Price</td><td>₹1,270.00</td></tr></tbody></table>
+        <div class="cmp low">You charge ₹1,100, so you earn less than you think.</div></div>
+    </div>
+  </header>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Sound familiar?</h2>
+  <p class="lede">Home food businesses run on WhatsApp chats, notebooks and guesswork. That's how good bakers end up working for free.</p>
+  <div class="pains">
+    <div>“I charge ₹800 because the bakery down the road does. I've never actually worked out my cost.”</div>
+    <div>“Who paid the advance? Was it ₹500 or ₹300? Let me scroll through 400 messages…”</div>
+    <div>“Three orders this weekend. How much butter and cream do I need to buy?”</div>
+    <div>“I forgot to count the box, the gas and the 3 hours I spent decorating.”</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Everything a home bakery needs. Nothing it doesn't.</h2>
+  <div class="feat">
+    <div class="card"><h3>💸 Fair-price calculator</h3><p>Ingredients come from your real pack prices, plus box, gas and your time per hour. You pick a profit %, and the breakdown adds up to the rupee.</p></div>
+    <div class="card"><h3>⚠️ “You're losing money” alerts</h3><p>Enter what you charge today. Ovenbook tells you what you really keep, or how much you lose on each cake.</p></div>
+    <div class="card"><h3>📒 Order book</h3><p>Orders grouped by day, from enquiry to confirmed, ready and delivered, with the cake message and eggless notes.</p></div>
+    <div class="card"><h3>₹ Advances & balances</h3><p>Advances, delivery charge and discount are all tracked, so you always know who still owes what. One tap marks an order paid.</p></div>
+    <div class="card"><h3>💬 WhatsApp in one tap</h3><p>Ready-made confirmation, “your order is ready”, payment reminder and thank-you messages, with your UPI ID and a pay QR at pickup.</p></div>
+    <div class="card"><h3>🛒 One shopping list</h3><p>Ovenbook adds up every gram from the recipes of the next few days' orders and tells you how many packs to buy. Share it on WhatsApp.</p></div>
+    <div class="card"><h3>📈 Monthly money</h3><p>Sales, collected, still to collect, estimated profit and best sellers for any month.</p></div>
+    <div class="card"><h3>🔒 Private & offline</h3><p>No account, no server. Data stays on your phone. Install it like an app; JSON backup and CSV export included.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="lede">The full tool is free, forever, on one device. Pro (coming next) is for bakeries that are growing.</p>
+  <div class="tiers">
+    <div class="tier"><span class="p">₹0 <small>/ forever</small></span><b>Free</b>
+      <ul><li>Unlimited orders, items and ingredients</li><li>Price calculator + loss alerts</li><li>WhatsApp messages + UPI QR</li><li>Shopping list, monthly report</li><li>Backup & CSV export</li></ul>
+      <a class="btn primary" href="index.html">Start now</a></div>
+    <div class="tier hl"><span class="tag">Planned</span><span class="p">₹199 <small>/ month · $4</small></span><b>Pro</b>
+      <ul><li>Sync between phone, tablet and laptop (end-to-end encrypted)</li><li>Branded PDF invoices & GST-ready bills</li><li>Menu link customers can order from</li><li>Ingredient stock & low-stock alerts</li><li>Yearly ₹1,799 / $39</li></ul></div>
+    <div class="tier"><span class="p">₹499 <small>/ month · $9</small></span><b>Studio</b>
+      <ul><li>Everything in Pro</li><li>2–5 team members (helpers, delivery)</li><li>Multiple kitchens / brands</li><li>Festival planner (Diwali hampers, Christmas plum cake rush)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is it really free? What's the catch?</summary><p>The tool you see is free and works fully offline. Paid plans will only add things that need a server, like sync and order links. There are no ads and no tracking.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Only in your browser on this device (localStorage). Nothing is uploaded. Use “Download backup” to keep a copy or move to a new phone.</p></details>
+  <details><summary>How is the price worked out?</summary><p>Cost = ingredients (from your pack prices) + packaging + gas/electricity + your time at your hourly rate. The price is set so that your chosen profit is that % of the selling price: 30% profit on a ₹1,000 cake leaves you ₹300. That's the same as a 43% markup on cost, and the app shows both.</p></details>
+  <details><summary>I measure in cups and teaspoons. Does that work?</summary><p>Yes, for liquids priced by volume (milk, oil, essence). Flour, sugar and other things you buy by weight should be entered in grams: 1 cup of maida is about 125 g and 1 cup of sugar about 200 g.</p></details>
+  <details><summary>Can I use it for things other than cakes?</summary><p>Yes. Tiffins, pickles, chocolates, mithai, candles or soap all work: anything made in batches from ingredients you buy.</p></details>
+  <details><summary>Does it work on my phone without internet?</summary><p>Yes. Open it once, tap “Add to Home screen”, and it works offline like an app.</p></details>
+</div></section>
+
+<footer class="lp"><div class="wrap">Ovenbook is a free, local-first tool from <a href="../../">Daily Builds</a>. Made for India's home bakers, and it works anywhere ₹ (or any currency) changes hands.</div></footer>
+</body>
+</html>
