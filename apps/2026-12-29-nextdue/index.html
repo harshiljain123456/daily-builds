@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nextdue: every renewal, service and warranty date in one place</title>
+<meta name="description" content="Vehicle insurance, PUC, AC and RO service, warranties, passport and rent agreement dates in one list. See what's due, budget for the year ahead, and add reminders to your calendar. Offline, no signup.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the list</a>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="34" height="34">
+    <div>
+      <h1>Nextdue</h1>
+      <p class="sub">Renewals, services &amp; warranties</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">More ▾</button>
+    <button class="btn primary" id="addBtn">+ Add</button>
+  </div>
+  <div class="menu" id="menu" role="menu" hidden>
+    <button role="menuitem" data-act="ics">📅 Add all to my calendar (.ics)</button>
+    <button role="menuitem" data-act="share">💬 Share what's due (WhatsApp / copy)</button>
+    <button role="menuitem" data-act="csv">⬇️ Download spreadsheet (CSV)</button>
+    <button role="menuitem" data-act="export">⬇️ Backup (JSON)</button>
+    <button role="menuitem" data-act="import">⬆️ Restore from backup</button>
+    <button role="menuitem" data-act="demo">✨ Load example items</button>
+    <button role="menuitem" data-act="wipe" class="danger">🗑 Delete everything</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<main id="main">
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-list" aria-selected="true" aria-controls="view-list">Due list</button>
+    <button role="tab" id="tab-year" aria-selected="false" aria-controls="view-year">Year ahead ₹</button>
+  </nav>
+
+  <section id="view-list" role="tabpanel" aria-labelledby="tab-list">
+    <div class="filters">
+      <label class="search"><span class="sr">Search</span><input type="search" id="q" placeholder="Search: insurance, AC, MH12…" autocomplete="off"></label>
+      <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-year" role="tabpanel" aria-labelledby="tab-year" hidden>
+    <div class="card pad">
+      <h2>What the next 12 months will cost</h2>
+      <p class="muted small">Every renewal and service with a cost, placed in the month it falls due. Repeating items count once per time they come round. Items without a cost aren't counted; add one to include them.</p>
+      <div id="yearChart" class="yearchart"></div>
+      <div id="yearList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Your list stays on this device (browser storage). No account, nothing uploaded. Use <b>More → Backup</b> to keep a copy.</p>
+  <p><a href="../../">More daily builds</a></p>
+</footer>
+
+<!-- Add / edit dialog -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" method="dialog" novalidate>
+    <div class="dlg-head">
+      <h2 id="dlgTitle">Add a date to watch</h2>
+      <button type="button" class="x" data-close aria-label="Close">✕</button>
+    </div>
+
+    <div class="templates" id="templates">
+      <p class="label">Quick start: pick one, or fill in your own below</p>
+      <div class="tpl-groups" id="tplGroups"></div>
+    </div>
+
+    <label class="field">
+      <span>What is it?</span>
+      <input id="fName" required maxlength="80" placeholder="e.g. Car insurance (Swift)">
+      <small class="err" id="eName" hidden>Give it a name you'll recognise.</small>
+    </label>
+
+    <label class="field">
+      <span>Category</span>
+      <select id="fCat"></select>
+    </label>
+
+    <fieldset class="field kind">
+      <legend>How does the date work?</legend>
+      <label class="seg"><input type="radio" name="kind" value="expiry" checked> <span><b>Expires once</b><small>insurance, PUC, warranty, passport. You renew it.</small></span></label>
+      <label class="seg"><input type="radio" name="kind" value="repeat"> <span><b>Repeats regularly</b><small>AC service, RO filter, pest control. Done every few months.</small></span></label>
+    </fieldset>
+
+    <div id="expiryBox">
+      <fieldset class="field">
+        <legend>Expiry date</legend>
+        <label class="inline"><input type="radio" name="emode" value="date" checked> I know the expiry date</label>
+        <label class="inline"><input type="radio" name="emode" value="calc"> Work it out from the purchase / start date</label>
+      </fieldset>
+      <label class="field" id="eDateWrap">
+        <span>Expires / valid until</span>
+        <input type="date" id="fDue">
+      </label>
+      <div class="row2" id="eCalcWrap" hidden>
+        <label class="field"><span>Bought / started on</span><input type="date" id="fStartE"></label>
+        <div class="field">
+          <span id="lenLblE">Valid for</span>
+          <div class="pair">
+            <input type="number" id="fLenE" min="1" max="600" step="1" inputmode="numeric" aria-labelledby="lenLblE" value="1">
+            <select id="fUnitE" aria-label="Unit"><option value="months">months</option><option value="years" selected>years</option><option value="days">days</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="repeatBox" hidden>
+      <fieldset class="field">
+        <legend>What do you know?</legend>
+        <label class="inline"><input type="radio" name="rmode" value="last" checked> When it was last done</label>
+        <label class="inline"><input type="radio" name="rmode" value="next"> When it's next due</label>
+      </fieldset>
+      <div class="row2">
+        <label class="field"><span id="rDateLbl">Last done on</span><input type="date" id="fStartR"></label>
+        <div class="field">
+          <span id="lenLblR">Do it every</span>
+          <div class="pair">
+            <input type="number" id="fLenR" min="1" max="600" step="1" inputmode="numeric" aria-labelledby="lenLblR" value="6">
+            <select id="fUnitR" aria-label="Unit"><option value="months" selected>months</option><option value="years">years</option><option value="days">days</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="status" id="dateStatus" role="status"></p>
+
+    <div class="row2">
+      <label class="field">
+        <span>Remind me (days before)</span>
+        <input type="number" id="fLead" min="0" max="365" step="1" inputmode="numeric" value="15">
+        <small class="hint">0 = on the day. Shows as "due soon" from then.</small>
+      </label>
+      <label class="field">
+        <span>Usual cost in ₹ (optional)</span>
+        <input type="number" id="fCost" min="0" step="1" inputmode="decimal" placeholder="e.g. 8500">
+        <small class="hint">Whole rupees, not lakhs. Used for the Year ahead budget.</small>
+      </label>
+    </div>
+
+    <details class="more">
+      <summary>Policy number, contact, notes</summary>
+      <label class="field"><span>Policy / certificate / vehicle number</span><input id="fRef" maxlength="80" placeholder="e.g. MH12 AB 1234 or policy no."></label>
+      <label class="field"><span>Who to call (shop, agent, technician)</span><input id="fWho" maxlength="100" placeholder="e.g. Ramesh AC service, 98xxxxxx10"></label>
+      <label class="field"><span>Notes</span><textarea id="fNotes" rows="2" maxlength="500" placeholder="e.g. Invoice in the blue file. Claim-free bonus 35%."></textarea></label>
+    </details>
+
+    <div id="historyBox" hidden>
+      <h3 class="label">History</h3>
+      <ul id="historyList" class="history"></ul>
+    </div>
+
+    <div class="dlg-foot">
+      <button type="button" class="btn danger-ghost" id="delBtn" hidden>Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Done / renewed dialog -->
+<dialog id="doneDlg" aria-labelledby="doneTitle">
+  <form id="doneForm" method="dialog" novalidate>
+    <div class="dlg-head">
+      <h2 id="doneTitle">Mark as done</h2>
+      <button type="button" class="x" data-close aria-label="Close">✕</button>
+    </div>
+    <p class="muted" id="doneIntro"></p>
+    <label class="field" id="dDoneWrap"><span id="dDoneLbl">Done on</span><input type="date" id="dDate"></label>
+    <label class="field" id="dNewWrap" hidden><span>New expiry date</span><input type="date" id="dNew"></label>
+    <label class="field"><span>Amount paid in ₹ (optional)</span><input type="number" id="dCost" min="0" step="1" inputmode="decimal"></label>
+    <p class="status" id="doneStatus" role="status"></p>
+    <div class="dlg-foot">
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

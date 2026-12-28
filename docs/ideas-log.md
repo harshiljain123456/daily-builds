@@ -149,3 +149,20 @@ Yesterday's was online shoppers.
 **Pick: Ovenbook (micro-saas).** Home bakers, cloud kitchens and tiffin sellers ask "what should I charge?" for every new item, and they take orders
 on WhatsApp with advances they can't keep track of. The costing maths (cost per gram/ml/piece from pack price, profit as % of price, shown both ways),
 plus a shopping list built from upcoming orders, is the differentiator. There is a clear free/pro story.
+
+## 2026-12-29
+
+Research: a web search of Product Hunt New Year launches found the habit/resolution trackers that crowd every late December (Resolutions, HaBucket, many "habit tracker" launches),
+a saturated space. Direct fetches of HN/betalist are still blocked by the sandbox. Signal: early January is when people "get their life in order", but what actually costs
+households money is the dates they forget, like a lapsed PUC (fine), insurance after expiry (no-claim bonus lost, inspection needed), warranties that end just before a fault,
+and AC/RO services skipped. These live on paper and in memory, and generic to-do apps don't understand "every 6 months from last done" or "1 year from purchase".
+The last four nights were micro-saas, chrome-extension, ai-tool and web-app, so tonight is `web-app`, for a new audience: households and vehicle owners. Yesterday's was home bakers.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Nextdue**: household renewals/services/warranties: expires-once vs repeats, purchase-date + validity maths, mark done/renewed with history, 12-month ₹ renewal budget, .ics reminders, WhatsApp share | 5 | 5 | 5 | 5 | 4 | **24** |
+| New-year habit tracker | 4 | 5 | 5 | 4 | 1 | 19 |
+| Small-landlord rent book (rent due, deposit, agreement expiry, receipts) | 4 | 5 | 5 | 3 | 3 | 20 |
+| Annual subscriptions audit (what you pay for, cancel-by dates) | 4 | 5 | 5 | 4 | 3 | 21 |
+
+**Pick: Nextdue (web-app).** Every household has these dates, and missing one costs real money. The "what will renewals cost this year" view turns it from a reminder list into a budget.

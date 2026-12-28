@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-29",
+    "slug": "nextdue",
+    "name": "Nextdue",
+    "type": "web-app",
+    "tagline": "Every renewal, service and warranty date in one list (vehicle insurance, PUC, AC and RO service, passport, rent agreement): see what's overdue, budget the year ahead in ₹ and add reminders to your calendar. Offline, no signup.",
+    "audience": "Households and young families, car/bike owners, flat owners and renters: whoever handles the home's paperwork; India-first (PUC, RO, 11-month rent agreements, ₹)",
+    "path": "apps/2026-12-29-nextdue/",
+    "inspiration": "Product Hunt New Year launches are crowded habit/resolution trackers; the evergreen household pain of lapsed PUC/insurance fines, missed warranty claims and forgotten AC/RO services has no focused, offline, India-aware tool"
+  },
+  {
     "date": "2026-12-28",
     "slug": "ovenbook",
     "name": "Ovenbook",
