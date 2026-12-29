@@ -166,3 +166,23 @@ The last four nights were micro-saas, chrome-extension, ai-tool and web-app, so 
 | Annual subscriptions audit (what you pay for, cancel-by dates) | 4 | 5 | 5 | 4 | 3 | 21 |
 
 **Pick: Nextdue (web-app).** Every household has these dates, and missing one costs real money. The "what will renewals cost this year" view turns it from a reminder list into a budget.
+
+## 2026-12-30
+
+Research: a web search of Product Hunt study-tool launches found a crowded field of "notes → flashcards/quiz" AI apps (Infinite Study AI, Masterly, StudyMAX, Learnee).
+All of them need an account and most sell a subscription. None knows when your exam is, and none works offline. Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: late December to February is revision season in India (CBSE/state board pre-boards and boards in Feb–Mar, JEE Main in Jan, semester exams).
+Students revise from notes and textbook pages, but they re-read instead of testing themselves, and spaced-repetition apps (Anki-style) feel too hard to set up.
+The last four nights were web-app, micro-saas, chrome-extension and ai-tool, so tonight is `ai-tool`, for a new audience: school, college and competitive-exam students.
+Yesterday's was households.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Recallpad**: notes or a textbook photo → flashcards and MCQs (Claude BYOK; an offline rule-based card maker handles "Term: definition", "X is called Y", dates and numbers, and lists), with exam-date-aware spaced repetition, a daily target to finish before the exam, a sample deck, and CSV/JSON import and export | 5 | 5 | 5 | 5 | 4 | **24** |
+| Meeting notes → action items and follow-up email (AI) | 3 | 5 | 5 | 3 | 2 | 18 |
+| Fridge photo → 3 dinner ideas with what to buy (AI) | 3 | 5 | 5 | 4 | 2 | 19 |
+| WhatsApp customer-reply drafter for small shops (AI) | 4 | 5 | 4 | 4 | 3 | 20 |
+
+**Pick: Recallpad (ai-tool).** Students use it every day during exam season. The offline card maker makes it useful without a key.
+The exam date drives the scheduler: no review is ever set after the exam, and it shows "N cards/day to be ready".
+These are the gaps in the subscription study apps.

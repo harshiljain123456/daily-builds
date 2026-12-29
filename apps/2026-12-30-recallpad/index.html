@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recallpad: notes to flashcards, revised before your exam</title>
+<meta name="description" content="Turn your notes or a textbook photo into flashcards and MCQs, then revise a few minutes a day with spaced repetition planned around your exam date. Works offline, no signup. Bring your own Claude key for AI cards.">
+<meta name="theme-color" content="#f6f1e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="36" height="36">
+    <div>
+      <h1>Recallpad</h1>
+      <p class="tag">Test yourself, don’t just re-read</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-today" aria-controls="view-today" aria-selected="true">Today</button>
+    <button role="tab" id="tab-make" aria-controls="view-make" aria-selected="false">Make cards</button>
+    <button role="tab" id="tab-decks" aria-controls="view-decks" aria-selected="false">Decks</button>
+    <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false"><span class="wide">AI &amp; </span>Settings</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- TODAY -->
+  <section id="view-today" role="tabpanel" aria-labelledby="tab-today" class="view">
+    <div id="todayEmpty" class="card empty" hidden>
+      <h2>Start with your notes</h2>
+      <p>Paste a chapter’s notes or type a few questions. Recallpad turns them into flashcards, then each day it shows only the cards you’re about to forget. Five to fifteen minutes is enough.</p>
+      <div class="row wrap">
+        <button class="btn primary" data-go="make">Make my first cards</button>
+        <button class="btn" id="loadSample">Try a sample deck</button>
+      </div>
+      <ol class="how">
+        <li><b>Make cards</b> from notes (works offline) or a textbook photo (with your Claude key).</li>
+        <li><b>Set your exam date</b> on the deck, and Recallpad plans the reviews so you’ve seen everything in time.</li>
+        <li><b>Review daily.</b> Tap “Show answer”, then say honestly how it went.</li>
+      </ol>
+    </div>
+
+    <div id="todayMain" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Today’s revision</h2>
+          <span class="muted small" id="todayDate"></span>
+        </div>
+        <p id="todayLine" class="lead"></p>
+        <div class="row wrap">
+          <button class="btn primary big" id="startAll">Start revising</button>
+          <button class="btn" id="extraNew" hidden>Learn 10 more new cards</button>
+        </div>
+        <div id="deckQueue" class="deck-queue"></div>
+      </div>
+      <div class="card">
+        <h3>Next 7 days</h3>
+        <p class="muted small">Cards coming back for review each day (new cards not included).</p>
+        <div class="forecast" id="forecast" role="img"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW (overlay view) -->
+  <section id="view-review" class="view" hidden aria-label="Review">
+    <div class="review-top">
+      <button class="btn ghost" id="endReview" aria-label="Stop revising and go back">← Stop</button>
+      <div class="progress" aria-hidden="true"><span id="progBar"></span></div>
+      <span class="small muted" id="progText"></span>
+    </div>
+    <div id="reviewCard" class="flash" aria-live="polite">
+      <div class="flash-meta"><span id="rvDeck"></span><span id="rvCtx"></span><span id="rvState" class="pill"></span></div>
+      <div class="flash-q" id="rvQ"></div>
+      <div class="mcq" id="rvOptions" hidden></div>
+      <div class="flash-a" id="rvA" hidden></div>
+      <div class="explain" id="rvExplain" hidden></div>
+    </div>
+    <div class="review-actions">
+      <button class="btn primary big" id="showAns">Show answer <kbd>Space</kbd></button>
+      <div class="rate" id="rateRow" hidden role="group" aria-label="How well did you remember?">
+        <button class="rate-btn r1" data-rate="1"><b>Forgot</b><small id="iv1"></small></button>
+        <button class="rate-btn r2" data-rate="2"><b>Hard</b><small id="iv2"></small></button>
+        <button class="rate-btn r3" data-rate="3"><b>Got it</b><small id="iv3"></small></button>
+        <button class="rate-btn r4" data-rate="4"><b>Easy</b><small id="iv4"></small></button>
+      </div>
+      <p class="small muted center" id="rateHint" hidden>Be honest: “Forgot” brings the card back in a few minutes. Keys <kbd>1</kbd>–<kbd>4</kbd>.</p>
+      <div class="row center wrap tools">
+        <button class="btn ghost small" id="undoBtn" disabled>Undo <kbd>U</kbd></button>
+        <button class="btn ghost small" id="explainBtn" hidden>Explain this</button>
+        <button class="btn ghost small" id="editCur">Edit card</button>
+      </div>
+    </div>
+    <div id="reviewDone" class="card done" hidden>
+      <h2>Done for now 🎉</h2>
+      <p id="doneLine"></p>
+      <div class="row wrap center">
+        <button class="btn primary" id="doneBack">Back to Today</button>
+        <button class="btn" id="doneMore" hidden>Learn 10 more new cards</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKE -->
+  <section id="view-make" role="tabpanel" aria-labelledby="tab-make" class="view" hidden>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Make cards</h2>
+          <span class="mode-pill" id="modePill">Offline mode</span>
+        </div>
+        <label class="field">
+          <span>Add to deck</span>
+          <select id="mkDeck"></select>
+        </label>
+        <div id="newDeckBox" class="newdeck" hidden>
+          <label class="field"><span>New deck name <em>(subject or chapter)</em></span>
+            <input id="ndName" maxlength="80" placeholder="e.g. Class 10 Science – Ch 6 Life Processes"></label>
+          <label class="field"><span>Exam date <em>(optional; the day you sit the exam)</em></span>
+            <input id="ndExam" type="date"></label>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="How to make cards">
+          <button role="tab" aria-selected="true" data-src="notes">From notes</button>
+          <button role="tab" aria-selected="false" data-src="photo">From a photo</button>
+          <button role="tab" aria-selected="false" data-src="manual">Type my own</button>
+        </div>
+
+        <div data-pane="notes">
+          <label class="field"><span>Paste your notes <em>(any format: points, paragraphs, “Term: meaning”)</em></span>
+            <textarea id="notes" rows="10" placeholder="Photosynthesis: the process by which green plants make food using sunlight.&#10;Stomata – tiny pores on leaves for gas exchange.&#10;The Battle of Plassey was fought in 1757."></textarea></label>
+          <div class="row between small muted"><span id="notesCount">0 words</span><button class="link" id="sampleNotes">Use sample notes</button></div>
+        </div>
+
+        <div data-pane="photo" hidden>
+          <label class="drop" id="drop">
+            <input type="file" id="photo" accept="image/*" capture="environment">
+            <span id="dropText"><b>Take or choose a photo</b> of a textbook page or handwritten notes</span>
+          </label>
+          <img id="photoPrev" alt="Selected page" hidden>
+          <p class="small muted" id="photoNote">Reading photos needs your Claude key (AI &amp; settings). It’s sent only to Anthropic.</p>
+        </div>
+
+        <div data-pane="manual" hidden>
+          <label class="field"><span>One card per line: <code>question | answer</code> <em>(a Tab works too, so you can paste from a spreadsheet)</em></span>
+            <textarea id="manual" rows="8" placeholder="Capital of Australia? | Canberra&#10;Formula for speed | distance ÷ time&#10;Who wrote Gitanjali? | Rabindranath Tagore"></textarea></label>
+          <p class="small" id="manualStatus" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="ai-opts" id="aiOpts">
+          <legend>AI options</legend>
+          <div class="row wrap">
+            <label class="field inline"><span>How many</span>
+              <select id="aiCount"><option>10</option><option selected>15</option><option>25</option><option>40</option></select></label>
+            <label class="field inline"><span>Level</span>
+              <select id="aiLevel"><option value="school">School (Class 6–12)</option><option value="college">College / university</option><option value="competitive">Competitive exam (JEE, NEET, UPSC…)</option></select></label>
+            <label class="field inline"><span>Language</span>
+              <select id="aiLang"><option value="same">Same as notes</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Hinglish">Hinglish</option></select></label>
+          </div>
+          <label class="check"><input type="checkbox" id="aiMcq" checked> Include multiple-choice questions</label>
+        </fieldset>
+
+        <div class="row wrap">
+          <button class="btn primary" id="makeOffline">Make cards (offline)</button>
+          <button class="btn ai" id="makeAI">✨ Make cards with AI</button>
+          <button class="btn primary" id="addManual" hidden>Add these cards</button>
+        </div>
+        <p class="status" id="makeStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card" id="previewCard">
+        <div class="card-head">
+          <h2>Preview</h2>
+          <span class="small muted" id="pvCount"></span>
+        </div>
+        <div id="pvEmpty" class="empty-inline">
+          <p>Your cards appear here. Tick the ones to keep and fix any wording before adding them.</p>
+          <p class="small muted">The offline maker understands lines like “Term: meaning”, “Term – meaning”, sentences like “X is called Y”, dates and numbers, and lists under a heading.</p>
+        </div>
+        <ul class="pv-list" id="pvList"></ul>
+        <div class="row wrap" id="pvActions" hidden>
+          <button class="btn primary" id="pvAdd">Add selected cards</button>
+          <button class="btn ghost" id="pvAll">Select all</button>
+          <button class="btn ghost" id="pvClear">Discard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECKS -->
+  <section id="view-decks" role="tabpanel" aria-labelledby="tab-decks" class="view" hidden>
+    <div id="decksList">
+      <div class="row between">
+        <h2>Your decks</h2>
+        <button class="btn" id="newDeckBtn">+ New deck</button>
+      </div>
+      <div id="decksEmpty" class="card empty" hidden>
+        <p>No decks yet. A deck is one subject or chapter, e.g. “History – Ch 3” or “Organic chemistry”.</p>
+        <button class="btn primary" data-go="make">Make cards</button>
+      </div>
+      <div id="decks" class="decks"></div>
+    </div>
+
+    <div id="deckDetail" hidden>
+      <button class="btn ghost" id="deckBack">← All decks</button>
+      <div class="card">
+        <div class="grid2">
+          <label class="field"><span>Deck name</span><input id="ddName" maxlength="80"></label>
+          <label class="field"><span>Exam date <em>(optional)</em></span><input id="ddExam" type="date"></label>
+        </div>
+        <p class="small" id="ddPlan"></p>
+        <div class="row wrap">
+          <button class="btn primary" id="ddReview">Revise this deck</button>
+          <button class="btn" id="ddAdd">Add cards</button>
+          <button class="btn" id="ddCsv">Export CSV</button>
+          <button class="btn danger" id="ddDelete">Delete deck</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between wrap">
+          <h3 id="ddCountH">Cards</h3>
+          <input type="search" id="ddSearch" placeholder="Search cards" aria-label="Search cards in this deck">
+        </div>
+        <ul class="card-list" id="ddCards"></ul>
+        <p id="ddNone" class="muted" hidden>No cards match.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" role="tabpanel" aria-labelledby="tab-settings" class="view" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2>Claude AI (optional)</h2>
+        <p>Recallpad works without AI. With your own <b>Anthropic API key</b> it can also read photos of pages, write better questions and MCQs, and explain any card.</p>
+        <ul class="small">
+          <li>Your key is stored <b>only in this browser</b> (localStorage) and sent only to <code>api.anthropic.com</code>. There is no Recallpad server.</li>
+          <li>Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. Making 15 cards from a page with Haiku costs well under ₹1.</li>
+          <li>Don’t use this on a shared or school computer, or remove the key when you’re done.</li>
+        </ul>
+        <label class="field"><span>API key</span>
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+        <label class="field"><span>Model</span>
+          <select id="model">
+            <option value="claude-haiku-5-5">Claude Haiku 5.5: fast and cheapest (recommended)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5: better at tricky subjects</option>
+          </select></label>
+        <div class="row wrap">
+          <button class="btn primary" id="saveKey">Save key</button>
+          <button class="btn" id="testKey">Test key</button>
+          <button class="btn danger" id="delKey">Remove key</button>
+        </div>
+        <p class="status" id="keyStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h2>Revision settings</h2>
+        <label class="field"><span>New cards per day, per deck <em>(a minimum; raised automatically when an exam is close)</em></span>
+          <input id="newPerDay" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
+        <p class="small" id="npdStatus" aria-live="polite"></p>
+        <label class="field"><span>Theme</span>
+          <select id="theme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+
+        <h3>Your data</h3>
+        <p class="small muted">Everything stays on this device. Back up now and then, especially before clearing your browser.</p>
+        <div class="row wrap">
+          <button class="btn" id="exportJson">Download backup (JSON)</button>
+          <label class="btn file">Restore backup<input type="file" id="importJson" accept=".json,application/json"></label>
+          <label class="btn file">Import CSV into a deck<input type="file" id="importCsv" accept=".csv,.tsv,.txt,text/csv"></label>
+        </div>
+        <p class="small muted">CSV: first column is the question, second the answer. Quizlet/Anki text exports (tab-separated) work too.</p>
+        <p class="status" id="dataStatus" role="status" aria-live="polite"></p>
+        <button class="btn danger" id="wipe">Delete everything</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Edit card dialog -->
+<dialog id="editDlg" aria-labelledby="edTitle">
+  <form method="dialog" id="editForm">
+    <h2 id="edTitle">Edit card</h2>
+    <label class="field"><span>Question / front</span><textarea id="edQ" rows="3" required></textarea></label>
+    <label class="field"><span>Answer / back</span><textarea id="edA" rows="3" required></textarea></label>
+    <div id="edMcq" hidden>
+      <p class="small muted">Multiple choice: one option per line. Put the correct one first; options are shuffled when shown.</p>
+      <label class="field"><span>Options</span><textarea id="edOpts" rows="4"></textarea></label>
+    </div>
+    <div class="row between wrap">
+      <button type="button" class="btn danger" id="edDelete">Delete card</button>
+      <div class="row">
+        <button type="button" class="btn ghost" id="edCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="edSave">Save</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- CSV deck picker -->
+<dialog id="csvDlg" aria-labelledby="csvTitle">
+  <form method="dialog" id="csvForm">
+    <h2 id="csvTitle">Import CSV</h2>
+    <p id="csvInfo"></p>
+    <label class="field"><span>Into deck</span><select id="csvDeck"></select></label>
+    <label class="field" id="csvNewWrap"><span>New deck name</span><input id="csvNew" maxlength="80"></label>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="csvCancel">Cancel</button>
+      <button type="submit" class="btn primary">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer class="foot">
+  <p>Recallpad is private and works offline. Your cards never leave this device unless you use AI with your own key. <a href="../../">More daily builds</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

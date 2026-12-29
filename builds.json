@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-30",
+    "slug": "recallpad",
+    "name": "Recallpad",
+    "type": "ai-tool",
+    "tagline": "Paste notes or snap a textbook page to get flashcards and MCQs, then revise 10 minutes a day with spaced repetition planned around your exam date. Offline card maker built in; bring your own Claude key for photos, MCQs, Hindi and 'explain this'.",
+    "audience": "Students in exam season: Class 10/12 board and pre-board students, college semester exams, JEE/NEET/UPSC/CA aspirants; India-first (Hindi/Hinglish, board-exam calendar)",
+    "path": "apps/2026-12-30-recallpad/",
+    "inspiration": "Product Hunt is crowded with subscription 'notes → flashcards' AI study apps (Infinite Study AI, Masterly, StudyMAX) that need accounts and ignore your exam date; Dec–Feb is board/JEE revision season in India and students re-read instead of self-testing"
+  },
+  {
     "date": "2026-12-29",
     "slug": "nextdue",
     "name": "Nextdue",
