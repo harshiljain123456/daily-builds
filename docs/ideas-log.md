@@ -186,3 +186,18 @@ Yesterday's was households.
 **Pick: Recallpad (ai-tool).** Students use it every day during exam season. The offline card maker makes it useful without a key.
 The exam date drives the scheduler: no review is ever set after the exam, and it shows "N cards/day to be ready".
 These are the gaps in the subscription study apps.
+
+## 2026-12-31
+
+Research: a web search of Product Hunt's Chrome-extensions topic found late-2026 launches dominated by AI new-tab workspaces (BaseTab AI), in-line AI writing assistants (ClarifierAI) and time trackers/site blockers, which are saturated. Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: January–April is peak job-switch season in India (post-appraisal moves, campus placements, continuing tech layoffs). Job seekers apply across LinkedIn, Naukri, Indeed and careers pages, then lose track of what they applied to and never follow up. Existing trackers (Huntr/Teal-style) need an account, push paid plans and are US-centric (no LPA, no Naukri).
+The last four nights were chrome-extension, micro-saas, web-app and ai-tool, so tonight is `chrome-extension`, for a new audience: job seekers. Yesterday's was students.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Applylog**: one-click save of any job posting (schema.org JobPosting + title heuristics), status pipeline with dated history, follow-up reminders + drafted note, interview .ics, "no reply in 21 days", LPA/₹-month salary checks, badge count, CSV/JSON, web/PWA version | 5 | 5 | 5 | 5 | 4 | **24** |
+| Reading-time/"read later" queue with highlights | 3 | 5 | 4 | 3 | 2 | 17 |
+| Form autofill for repetitive job application fields | 4 | 5 | 3 | 4 | 3 | 19 |
+| Meeting-link timezone converter on any page | 3 | 5 | 5 | 3 | 2 | 18 |
+
+**Pick: Applylog (chrome-extension).** During a search, job seekers use it daily. It reads structured data that job pages already publish, so saving is one click with only `activeTab`. The follow-up nudges and the "no reply" closure are things spreadsheets never do.

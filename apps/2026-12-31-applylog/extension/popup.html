@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applylog</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo"><img src="icons/icon-32.png" alt="" width="24" height="24">Applylog</span>
+    <button type="button" class="btn small" id="openBoard">Open tracker<span id="dueBadge" class="due" hidden></span></button>
+  </header>
+
+  <p class="state" id="state" role="status">Reading this page…</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="title">Job title</label>
+      <input id="title" name="title" required autocomplete="off" placeholder="e.g. Frontend Engineer">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" name="company" autocomplete="off" placeholder="e.g. Paywise">
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" autocomplete="off" placeholder="City or Remote">
+      </div>
+    </div>
+
+    <fieldset class="chips" id="statusChips"><legend>Where are you with it?</legend></fieldset>
+
+    <div class="field">
+      <span id="salLbl">Salary / CTC offered</span>
+      <div class="salary">
+        <input id="salaryAmount" name="salaryAmount" inputmode="decimal" aria-labelledby="salLbl" aria-describedby="salHint" placeholder="e.g. 12">
+        <select id="salaryUnit" name="salaryUnit" aria-label="Salary unit"></select>
+      </div>
+      <small class="hint" id="salHint" aria-live="polite"></small>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="followUp">Follow up on</label>
+        <input type="date" id="followUp" name="followUp">
+      </div>
+      <div class="field">
+        <label for="applyBy">Apply by</label>
+        <input type="date" id="applyBy" name="applyBy">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="2" placeholder="Referral, recruiter name, what they asked for…"></textarea>
+      <small class="hint">Tip: select text on the page (say, the requirements) before opening Applylog and it lands here.</small>
+    </div>
+
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="actions">
+      <button type="submit" class="btn primary" id="saveBtn">Save job</button>
+      <button type="button" class="btn ghost danger" id="removeBtn" hidden>Remove</button>
+    </div>
+  </form>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

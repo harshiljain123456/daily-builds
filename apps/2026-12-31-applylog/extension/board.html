@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23408e">
+  <meta name="description" content="Your job search in one place: every application, its status, follow-ups and interviews. Private, offline, no signup.">
+  <title>Applylog: your job search tracker</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <a class="skip" href="#list">Skip to your jobs</a>
+  <header class="bar">
+    <a class="logo" href="board.html"><img src="icons/icon-48.png" alt="" width="30" height="30">Applylog</a>
+    <div class="bar-actions">
+      <label class="search"><span class="sr">Search jobs</span><input type="search" id="q" placeholder="Search title, company, notes…" autocomplete="off"></label>
+      <button type="button" class="btn primary" id="addBtn">+ Add job</button>
+      <details class="menu">
+        <summary class="btn" aria-label="More options">⋯<span class="wide-only">&nbsp;Backup</span></summary>
+        <div class="menu-pop" role="menu">
+          <button type="button" role="menuitem" id="exportCsv">Export spreadsheet (CSV)</button>
+          <button type="button" role="menuitem" id="exportJson">Export full backup (JSON)</button>
+          <button type="button" role="menuitem" id="importBtn">Import CSV or JSON…</button>
+          <button type="button" role="menuitem" id="sampleBtn">Load sample jobs</button>
+          <button type="button" role="menuitem" id="wipeBtn" class="danger">Delete everything…</button>
+        </div>
+      </details>
+      <input type="file" id="importFile" accept=".csv,.json,text/csv,application/json" hidden>
+    </div>
+  </header>
+
+  <p class="webnote" id="webNote" hidden>You’re using the <b>web version</b>: jobs are saved in this browser only. The Chrome extension adds one-click <b>Save</b> on job pages. Move jobs between them with Backup → Export / Import.</p>
+
+  <main>
+    <section id="empty" class="empty" hidden aria-labelledby="emptyTitle">
+      <img src="icons/icon.svg" alt="" width="72" height="72">
+      <h1 id="emptyTitle">Your job search, in one calm list</h1>
+      <p>Open any job posting (LinkedIn, Naukri, Indeed, a company careers page), click the Applylog button in your toolbar and press <b>Save</b>. Title, company, location and salary fill in by themselves.</p>
+      <p>Then mark it <b>Applied</b> and Applylog reminds you to follow up a week later, flags interviews and tells you which ones have gone quiet.</p>
+      <div class="empty-cta">
+        <button type="button" class="btn primary" id="emptyAdd">Add your first job</button>
+        <button type="button" class="btn" id="emptySample">See it with sample jobs</button>
+      </div>
+    </section>
+
+    <div id="content" hidden>
+      <section class="stats" aria-label="Your search so far">
+        <div class="stat"><b id="stTotal">0</b><span>jobs tracked</span></div>
+        <div class="stat"><b id="stWeek">0</b><span>applied in the last 7 days</span></div>
+        <div class="stat"><b id="stHeard">0%</b><span id="stHeardTxt">heard back</span></div>
+        <div class="stat"><b id="stInt">0</b><span>reached interviews</span></div>
+        <div class="stat"><b id="stOffer">0</b><span>offers</span></div>
+      </section>
+
+      <section class="agenda" id="agendaBox" aria-labelledby="agTitle">
+        <h2 id="agTitle">Needs you</h2>
+        <ul id="agenda" class="ag-list"></ul>
+        <p class="ag-empty" id="agEmpty" hidden>Nothing due. No follow-ups, interviews or deadlines in the next few days.</p>
+      </section>
+
+      <nav class="tabs" id="tabs" aria-label="Filter by status"></nav>
+      <p class="tab-sum" id="tabSum" aria-live="polite"></p>
+      <ul id="list" class="list"></ul>
+      <p class="no-match" id="noMatch" hidden></p>
+    </div>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <form id="jobForm" method="dialog" novalidate>
+      <header class="dlg-head">
+        <h2 id="dlgTitle">Add a job</h2>
+        <button type="button" class="btn ghost small" id="dlgClose" aria-label="Close">✕</button>
+      </header>
+      <div class="dlg-body">
+        <div class="field"><label for="fTitle">Job title</label><input id="fTitle" autocomplete="off" placeholder="e.g. Data Analyst"></div>
+        <div class="row2">
+          <div class="field"><label for="fCompany">Company</label><input id="fCompany" autocomplete="off" placeholder="e.g. Greenleaf Health"></div>
+          <div class="field"><label for="fLocation">Location</label><input id="fLocation" autocomplete="off" placeholder="City, Hybrid or Remote"></div>
+        </div>
+        <fieldset class="chips" id="fStatus"><legend>Status</legend></fieldset>
+        <div class="field">
+          <span id="fSalLbl">Salary / CTC offered</span>
+          <div class="salary">
+            <input id="fSalary" inputmode="decimal" aria-labelledby="fSalLbl" aria-describedby="fSalHint" placeholder="e.g. 12">
+            <select id="fUnit" aria-label="Salary unit"></select>
+          </div>
+          <small class="hint" id="fSalHint" aria-live="polite"></small>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="fFollow">Follow up on</label><input type="date" id="fFollow"></div>
+          <div class="field"><label for="fInterview">Interview (date &amp; time)</label><input type="datetime-local" id="fInterview"></div>
+          <div class="field"><label for="fApplyBy">Apply by</label><input type="date" id="fApplyBy"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="fUrl">Job link</label><input type="url" id="fUrl" inputmode="url" placeholder="https://…" aria-describedby="fUrlHint"><small class="hint" id="fUrlHint" aria-live="polite"></small></div>
+          <div class="field"><label for="fContact">Recruiter / contact</label><input id="fContact" autocomplete="off" placeholder="Name, email or phone"></div>
+        </div>
+        <div class="field"><label for="fNotes">Notes</label><textarea id="fNotes" rows="4" placeholder="Referral, rounds, questions asked, what to prepare…"></textarea></div>
+        <div class="timeline" id="fHistory" hidden></div>
+        <p class="err" id="fErr" role="alert" hidden></p>
+      </div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn ghost danger" id="fDelete" hidden>Delete</button>
+        <span class="grow"></span>
+        <button type="button" class="btn" id="fCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="fSave">Save job</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="noteDlg" aria-labelledby="noteTitle">
+    <div class="dlg-head"><h2 id="noteTitle">Follow-up message</h2><button type="button" class="btn ghost small" id="noteClose" aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <p class="hint">A short, polite note. Edit it, then copy it into email or LinkedIn. Sending it moves your next follow-up a week ahead.</p>
+      <label class="sr" for="noteText">Message</label>
+      <textarea id="noteText" rows="9"></textarea>
+    </div>
+    <div class="dlg-foot">
+      <span class="grow"></span>
+      <button type="button" class="btn" id="noteCopy">Copy message</button>
+      <button type="button" class="btn primary" id="noteSent">I sent it</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Applylog: a free, private job application tracker for Chrome</title>
+  <meta name="description" content="Save any job posting in one click, track every application from Saved to Offer, and get nudged to follow up. A free Chrome extension with no signup. Your data stays on your computer.">
+  <meta property="og:title" content="Applylog: never lose track of a job application">
+  <meta property="og:description" content="One-click save from LinkedIn, Naukri, Indeed or any careers page. Follow-up reminders, interviews, no-reply alerts. Free and private.">
+  <meta property="og:image" content="screenshots/board.png">
+  <meta name="theme-color" content="#23408e">
+  <link rel="icon" href="extension/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="extension/ui.css">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install steps</a>
+  <header class="nav">
+    <a class="logo" href="./"><img src="extension/icons/icon-48.png" alt="" width="30" height="30">Applylog</a>
+    <nav aria-label="Page">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Free Chrome extension · no signup · your data stays with you</p>
+        <h1>Forty applications in,<br><span class="hl">which ones wrote back?</span></h1>
+        <p class="lead">Applylog keeps your whole job search in one calm list. Press <b>Save</b> on any job posting and the title, company, location and salary fill in by themselves. Mark it <b>Applied</b> and you get a nudge to follow up a week later. Interviews, deadlines and roles that have gone quiet show up under <b>Needs you</b>.</p>
+        <div class="cta">
+          <a class="btn primary" href="extension.zip" download><span>Download for Chrome (<span id="zipSize">40 KB</span>)</span></a>
+          <a class="btn" href="extension/board.html">Try the tracker in your browser</a>
+        </div>
+        <p class="small">Works in Chrome, Edge, Brave and Arc. Install takes about a minute: <a href="#install">see the steps</a>. On a phone? <a href="extension/board.html">Use the web version</a> and add it to your home screen.</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="screenshots/board.png" alt="The Applylog tracker: stats (7 jobs, 50% heard back), a Needs you box listing a follow-up due today and an interview tomorrow at 3:30 pm, and job cards with status menus" width="1280" height="860">
+      </figure>
+    </section>
+
+    <section class="pains" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Why job hunting feels messier than it should</h2>
+      <div class="grid3">
+        <article><h3>Applications vanish</h3><p>You apply on LinkedIn, Naukri, a careers page and a referral form. Two weeks later a recruiter calls and you can’t remember the role, the CTC you quoted or who referred you.</p></article>
+        <article><h3>Nobody follows up</h3><p>A short, polite follow-up a week after applying gets noticed. Almost nobody sends one, because nobody remembers to. Applylog reminds you and drafts the message.</p></article>
+        <article><h3>Spreadsheets get abandoned</h3><p>Typing every job into a sheet works for about four days. Applylog fills the row for you from the page itself, so it actually stays up to date.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How it works</h2>
+      <div class="steps">
+        <figure>
+          <img src="screenshots/popup.png" alt="The Applylog popup over a job page: 'Job details found', with title Frontend Engineer, company Paywise, location Bengaluru, status chips and salary 24 LPA" width="760" height="1200" loading="lazy">
+          <figcaption><b>1. Save from any job page.</b> Click the toolbar button (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>). Applylog reads the job details sites publish for Google, so title, company, location, salary and the closing date usually appear by themselves. You check them and press Save.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/mobile.png" alt="The tracker on a phone: a Needs you list and job cards with an In progress filter" width="390" height="844" loading="lazy">
+          <figcaption><b>2. Move it along.</b> Saved → Applied → Interviewing → Offer, or Rejected / No reply. Every change is dated, so you can see when you applied and how long it’s been. The toolbar badge counts what needs you today.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/note.png" alt="A follow-up message window with a polite note mentioning the role, company and the date you applied, with Copy and I sent it buttons" width="760" height="620" loading="lazy">
+          <figcaption><b>3. Follow up, then let go.</b> When a follow-up is due, Applylog writes a short note using the role, company and the date you applied. Silent for three weeks? Mark it <i>No reply</i> and move on with a clear head.</figcaption>
+        </figure>
+      </div>
+      <ul class="feats">
+        <li><b>Salary without confusion.</b> Pick ₹ LPA, ₹ per month, $ per year or per hour. It shows the other way round as you type (“₹12 lakh a year ≈ ₹1,00,000 a month”) and warns when the number and the unit don’t match.</li>
+        <li><b>Interviews in your calendar.</b> One tap downloads a calendar invite with a 1-hour reminder.</li>
+        <li><b>Honest numbers.</b> Jobs tracked, applications in the last 7 days, how many heard back, interviews and offers. The status tabs always add up to the total.</li>
+        <li><b>Your data, your file.</b> Export a spreadsheet (CSV) or a full backup (JSON). Import a CSV from your old tracker sheet too: it understands columns like Role, Company, Stage and Link.</li>
+      </ul>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="instTitle">
+      <h2 id="instTitle">Install in about a minute</h2>
+      <ol class="inst">
+        <li><a href="extension.zip" download>Download <b>extension.zip</b></a> and unzip it. You get a folder called <code>extension</code>.</li>
+        <li>Open <code>chrome://extensions</code> in a new tab. (In Edge it’s <code>edge://extensions</code>; in Brave, <code>brave://extensions</code>.)</li>
+        <li>Turn on <b>Developer mode</b> (the switch at the top right).</li>
+        <li>Click <b>Load unpacked</b> and choose the unzipped <code>extension</code> folder.</li>
+        <li>Click the puzzle-piece icon in the toolbar and <b>pin Applylog</b>. Your tracker opens in a new tab the first time.</li>
+      </ol>
+      <p class="small">Chrome may show a “developer mode extensions” notice at startup. That’s normal for extensions installed this way. Keep the folder where it is: Chrome loads the extension from it.</p>
+    </section>
+
+    <section class="privacy" aria-labelledby="privTitle">
+      <h2 id="privTitle">Private by design</h2>
+      <p>Applylog has no server and no account. Your jobs are stored by Chrome on your computer and are never sent anywhere. It only reads a page when you click its button on that page (Chrome’s <i>activeTab</i> permission). It can’t see your browsing otherwise, and it never changes the page.</p>
+    </section>
+
+    <section id="faq" class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Questions</h2>
+      <details><summary>Which job sites does it work with?</summary><p>Any page. Most job boards and careers pages (LinkedIn, Naukri, Indeed, Glassdoor, Wellfound, Instahyre, Greenhouse, Lever, Workday and many company sites) publish structured job data, and Applylog reads that first. When a page has none, it guesses from the page title and tells you to check. You can always type or fix the details yourself.</p></details>
+      <details><summary>Do the extension and the web version share data?</summary><p>No, each keeps its own list in its own browser. To move jobs across (say, from your laptop to your phone), use <b>Backup → Export full backup</b> on one and <b>Import</b> on the other. Importing the same backup twice updates jobs rather than duplicating them.</p></details>
+      <details><summary>What counts as “heard back”?</summary><p>Any job you applied to that reached Interviewing, Offer or Rejected. A rejection is still an answer. “No reply” means you closed it yourself after hearing nothing.</p></details>
+      <details><summary>When does it nudge me?</summary><p>When you mark a job Applied, a follow-up date is set a week out (change it or clear it). After 21 days with no change and no follow-up planned, the job shows “No reply in N days”. Interviews show up to two weeks ahead, and saved jobs show 3 days before their apply-by date.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. No account, no ads and no tracking. The code is plain JavaScript you can read in the <code>extension</code> folder.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Applylog is part of <a href="../../">Daily Builds</a>: one useful tool every day.</p>
+  </footer>
+  <script>
+    fetch('extension.zip', { method: 'HEAD' }).then(r => { const n = +r.headers.get('content-length'); if (n) document.getElementById('zipSize').textContent = Math.max(1, Math.round(n / 1024)) + ' KB'; }).catch(() => {});
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>

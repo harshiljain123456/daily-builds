@@ -1,0 +1,12 @@
+body { width: 380px; max-width: 100%; padding: 14px 16px 16px; background: var(--paper); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.due { background: var(--accent); color: #1c1407; border-radius: 999px; font-size: 11.5px; padding: 0 .5em; min-width: 1.6em; text-align: center; }
+.state { margin: 0 0 12px; padding: 8px 10px; border-radius: 10px; background: var(--soft); font-size: 13.5px; color: var(--muted); }
+.state b { color: var(--ink); }
+.state.found { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ink); }
+.state.known { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); }
+.actions { display: flex; justify-content: space-between; gap: 8px; position: sticky; bottom: 0; background: var(--paper); padding: 10px 0 2px; margin-top: -4px; box-shadow: 0 -10px 12px -8px var(--paper); }
+.field { margin-bottom: 10px; }
+.actions .primary { flex: 1; justify-content: center; }
+.err { color: var(--bad); font-weight: 600; font-size: 13.5px; margin: 0 0 10px; }
+.toast { bottom: 10px; }

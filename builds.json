@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-31",
+    "slug": "applylog",
+    "name": "Applylog",
+    "type": "chrome-extension",
+    "tagline": "Save any job posting in one click (title, company, salary and closing date fill in by themselves), track every application from Saved to Offer, and get nudged to follow up. Private, offline, no signup.",
+    "audience": "Job seekers applying across LinkedIn, Naukri, Indeed and careers pages: freshers in placement season, people switching jobs after appraisals, laid-off professionals; India-first (LPA vs ₹/month, Naukri/Instahyre)",
+    "path": "apps/2026-12-31-applylog/",
+    "inspiration": "Product Hunt's Chrome-extension category in late 2026 is crowded with AI new-tab and writing add-ons, while job-search trackers (Huntr/Teal-style) need accounts and are US-centric; January–April is peak job-switch season in India and people track applications in abandoned spreadsheets"
+  },
+  {
     "date": "2026-12-30",
     "slug": "recallpad",
     "name": "Recallpad",
