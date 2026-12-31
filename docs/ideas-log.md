@@ -201,3 +201,22 @@ The last four nights were chrome-extension, micro-saas, web-app and ai-tool, so 
 | Meeting-link timezone converter on any page | 3 | 5 | 5 | 3 | 2 | 18 |
 
 **Pick: Applylog (chrome-extension).** During a search, job seekers use it daily. It reads structured data that job pages already publish, so saving is one click with only `activeTab`. The follow-up nudges and the "no reply" closure are things spreadsheets never do.
+
+## 2027-01-01
+
+Research: a web search for Indian rent and PG management apps found RentOk, PG Manager, TrackMyPG (₹299/month), UrbanRento and Bhada.
+All of them are account-based, most are subscriptions, and most target PG operators with many beds. Direct fetches of HN/betalist are still blocked by the sandbox.
+Signal: January to March is when salaried tenants must submit HRA rent receipts to their employer for tax proofs, so landlords get "please send receipts for Apr–Dec" messages.
+A small landlord with 1–6 rooms or flats tracks rent, sub-meter electricity readings and deposits in a notebook, does the meter maths by hand, and forgets when the 11-month agreement ends.
+The last four nights were chrome-extension, ai-tool, web-app and micro-saas, so tonight is `micro-saas`, for a new audience: small landlords and PG owners.
+Yesterday's was job seekers.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Kirayabook**: small-landlord rent book with monthly bills (rent + sub-meter electricity from readings × ₹/unit + water/maintenance, a breakdown that adds up), part payments with a running balance, a WhatsApp reminder with a UPI link and QR, printable rent receipts (HRA-ready, financial-year range, PAN rule), deposit and 11-month agreement-expiry alerts, CSV/JSON | 5 | 5 | 5 | 5 | 4 | **24** |
+| Salon/parlour appointment book with WhatsApp reminders | 4 | 5 | 4 | 4 | 3 | 20 |
+| Quote/estimate maker for contractors (painters, carpenters, electricians) | 3 | 5 | 5 | 4 | 3 | 20 |
+| Society maintenance collection tracker (RWA treasurer) | 4 | 5 | 4 | 3 | 3 | 19 |
+
+**Pick: Kirayabook (micro-saas).** It is used every month, it is timed for HRA-receipt season, and the electricity sub-meter maths is the step landlords do by hand and argue about.
+It has a clear pro tier (tenant links, auto-reminders, sync).

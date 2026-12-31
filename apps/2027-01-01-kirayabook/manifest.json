@@ -1,0 +1,17 @@
+{
+  "name": "Kirayabook — rent book for small landlords",
+  "short_name": "Kirayabook",
+  "description": "Monthly rent bills with sub-meter electricity maths, part payments, WhatsApp reminders with UPI, HRA-ready rent receipts and agreement-expiry alerts. Offline, no signup.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#1f2a4d",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

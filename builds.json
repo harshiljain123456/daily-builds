@@ -1,5 +1,15 @@
 [
   {
+    "date": "2027-01-01",
+    "slug": "kirayabook",
+    "name": "Kirayabook",
+    "type": "micro-saas",
+    "tagline": "The rent register for small landlords: type the meter reading and get the bill (rent + electricity units × rate + water/maintenance), track part payments, send WhatsApp reminders with a UPI QR, and print a whole year of HRA rent receipts. Offline, no signup.",
+    "audience": "Small landlords with 1–20 rooms, flats, PG beds or shops (often retired parents or homemakers in Indian cities) and the adult children who manage rent for them; India-first (sub-meters, 11-month agreements, HRA receipts, PAN, UPI)",
+    "path": "apps/2027-01-01-kirayabook/",
+    "inspiration": "Indian rent/PG apps (RentOk, PG Manager, TrackMyPG at ₹299/mo, Bhada) are account-based subscriptions aimed at large PG operators; January–March is HRA-receipt season, and small landlords still do sub-meter maths and receipts by hand in a diary"
+  },
+  {
     "date": "2026-12-31",
     "slug": "applylog",
     "name": "Applylog",

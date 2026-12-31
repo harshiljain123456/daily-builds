@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kirayabook — rent book for small landlords</title>
+<meta name="description" content="Monthly rent bills with sub-meter electricity maths, part payments and running balance, WhatsApp reminders with UPI, HRA-ready rent receipts, deposits and agreement-expiry alerts. Free, offline, no signup.">
+<meta name="theme-color" content="#1f2a4d">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="icons/icon.svg" alt="" width="44" height="44">
+    <div>
+      <h1>Kirayabook</h1>
+      <p class="sub">Rent, bijli &amp; receipts for small landlords</p>
+    </div>
+  </div>
+  <a class="toplink" href="launch.html">About</a>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-tab="month" aria-current="page"><span aria-hidden="true">₹</span>This month</button>
+  <button type="button" data-tab="tenants"><span aria-hidden="true">⌂</span>Tenants</button>
+  <button type="button" data-tab="receipts"><span aria-hidden="true">✎</span>Receipts</button>
+  <button type="button" data-tab="settings"><span aria-hidden="true">⚙</span>Settings</button>
+</nav>
+
+<main id="main">
+  <!-- MONTH -->
+  <section id="tab-month" class="tab">
+    <div class="monthbar">
+      <button type="button" class="icon" id="prevMonth" aria-label="Previous month">‹</button>
+      <h2 id="monthTitle" aria-live="polite">—</h2>
+      <button type="button" class="icon" id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div id="monthEmpty" class="empty" hidden>
+      <div class="empty-art" aria-hidden="true">🏠</div>
+      <h3>Your rent register is empty</h3>
+      <p>Add your first tenant (a room, flat or shop) and Kirayabook works out each month's bill, including electricity from the meter reading,
+        tracks who has paid, and prints rent receipts.</p>
+      <div class="row center">
+        <button type="button" class="btn" data-action="add-tenant">+ Add a tenant</button>
+        <button type="button" class="btn ghost" data-action="sample">Try with sample data</button>
+      </div>
+    </div>
+    <div id="monthBody">
+      <div class="totals" id="totals"></div>
+      <div id="alerts" class="alerts"></div>
+      <div class="row between wrapgap">
+        <h3 class="h3">Tenants this month</h3>
+        <button type="button" class="btn sm ghost" id="billAllBtn" hidden></button>
+      </div>
+      <ul id="monthList" class="cards"></ul>
+    </div>
+  </section>
+
+  <!-- TENANTS -->
+  <section id="tab-tenants" class="tab" hidden>
+    <div class="row between wrapgap">
+      <h2 class="h2">Tenants</h2>
+      <button type="button" class="btn" data-action="add-tenant">+ Add tenant</button>
+    </div>
+    <div id="tenantsEmpty" class="empty" hidden>
+      <div class="empty-art" aria-hidden="true">🔑</div>
+      <h3>No tenants yet</h3>
+      <p>Add each room, flat or shop you rent out, with the rent, due day, deposit, agreement dates and how electricity is charged.</p>
+      <button type="button" class="btn" data-action="add-tenant">+ Add a tenant</button>
+    </div>
+    <ul id="tenantList" class="cards"></ul>
+    <details id="pastTenants" class="past" hidden>
+      <summary>Moved out</summary>
+      <ul id="pastList" class="cards"></ul>
+    </details>
+  </section>
+
+  <!-- RECEIPTS -->
+  <section id="tab-receipts" class="tab" hidden>
+    <h2 class="h2">Rent receipts</h2>
+    <p class="muted">Tenants claiming <b>HRA</b> must give their employer rent receipts, usually by January–March for the financial year April–March.
+      Make them all in one go and print or save as PDF.</p>
+    <div id="receiptsEmpty" class="empty" hidden>
+      <div class="empty-art" aria-hidden="true">🧾</div>
+      <h3>Add a tenant first</h3>
+      <p>Receipts are made from a tenant's rent and payments.</p>
+      <button type="button" class="btn" data-action="add-tenant">+ Add a tenant</button>
+    </div>
+    <form id="receiptForm" class="card form" novalidate>
+      <div class="grid2">
+        <label>Tenant
+          <select id="rTenant" required></select>
+        </label>
+        <label>Receipts for
+          <select id="rKind">
+            <option value="rent">Rent only (for HRA claims)</option>
+            <option value="full">Full bill (rent + electricity + other)</option>
+          </select>
+        </label>
+        <label>From month
+          <input type="month" id="rFrom" required>
+        </label>
+        <label>To month
+          <input type="month" id="rTo" required>
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="Quick ranges">
+        <button type="button" class="chip" data-range="fy">This financial year (Apr–Mar)</button>
+        <button type="button" class="chip" data-range="fyprev">Last financial year</button>
+        <button type="button" class="chip" data-range="3">Last 3 months</button>
+        <button type="button" class="chip" data-range="1">This month</button>
+      </div>
+      <label class="check"><input type="checkbox" id="rUnrecorded" checked>
+        <span>Include months not recorded in Kirayabook, using the tenant's monthly rent. Tick this if you started using the app mid-year and they paid you outside it.</span></label>
+      <p id="rStatus" class="status" role="status"></p>
+      <div class="row">
+        <button type="submit" class="btn">Preview receipts</button>
+      </div>
+    </form>
+    <div id="receiptPreview" hidden>
+      <div class="row between wrapgap noprint">
+        <h3 class="h3" id="rpTitle">Preview</h3>
+        <div class="row">
+          <button type="button" class="btn" id="printBtn">Print / Save PDF</button>
+          <button type="button" class="btn ghost" id="shareReceiptBtn">Share summary</button>
+        </div>
+      </div>
+      <div id="receiptSheets" class="sheets"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab" hidden>
+    <h2 class="h2">Settings</h2>
+    <form id="settingsForm" class="card form" novalidate>
+      <h3 class="h3">You (the landlord)</h3>
+      <p class="muted small">Printed on receipts and used in WhatsApp messages. Stored only on this device.</p>
+      <div class="grid2">
+        <label>Your name <input id="sName" autocomplete="name" placeholder="e.g. Sunita Sharma"></label>
+        <label>Phone <input id="sPhone" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></label>
+        <label class="span2">Default property address <input id="sAddress" placeholder="House no., street, area, city, PIN"></label>
+        <label>UPI ID <span class="hint">so tenants can pay you in one tap</span>
+          <input id="sUpi" placeholder="name@okbank" autocapitalize="off" spellcheck="false"></label>
+        <label>PAN <span class="hint">needed on receipts if a tenant's rent is over ₹1 lakh a year</span>
+          <input id="sPan" placeholder="ABCDE1234F" maxlength="10" autocapitalize="characters" spellcheck="false"></label>
+      </div>
+      <p id="sStatus" class="status" role="status"></p>
+      <button type="submit" class="btn">Save</button>
+    </form>
+
+    <div class="card">
+      <h3 class="h3">Backup &amp; export</h3>
+      <p class="muted small">Everything lives in this browser only. Download a backup now and then. Clearing browser data deletes it.</p>
+      <div class="row wrapgap">
+        <button type="button" class="btn ghost" id="exportJson">Download backup (JSON)</button>
+        <label class="btn ghost filebtn">Restore backup<input type="file" id="importJson" accept="application/json,.json" class="sr"></label>
+        <button type="button" class="btn ghost" id="exportCsv">Ledger as CSV (Excel)</button>
+      </div>
+      <p id="bStatus" class="status" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="h3">Start over</h3>
+      <div class="row wrapgap">
+        <button type="button" class="btn ghost" data-action="sample">Load sample data</button>
+        <button type="button" class="btn danger" id="wipeBtn">Erase everything</button>
+      </div>
+    </div>
+    <p class="muted small center">Kirayabook works offline. Add it to your home screen from the browser menu.</p>
+  </section>
+</main>
+
+<!-- TENANT DIALOG -->
+<dialog id="tenantDlg" aria-labelledby="tenantDlgTitle">
+  <form id="tenantForm" method="dialog" class="form" novalidate>
+    <header class="dlghead">
+      <h2 id="tenantDlgTitle">Add tenant</h2>
+      <button type="button" class="icon" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dlgbody">
+      <div class="grid2">
+        <label>Tenant name <input id="tName" required placeholder="e.g. Rahul Verma" autocomplete="off"></label>
+        <label>Room / flat / shop <input id="tUnit" required placeholder="e.g. Room 2, 1st floor" autocomplete="off"></label>
+        <label>WhatsApp number <span class="hint">10-digit Indian mobile, or with country code</span>
+          <input id="tPhone" inputmode="tel" placeholder="98xxxxxxxx" autocomplete="off"></label>
+        <label>Property address <span class="hint">leave blank to use the one in Settings</span>
+          <input id="tAddress" placeholder="Same as Settings" autocomplete="off"></label>
+      </div>
+      <fieldset>
+        <legend>Rent</legend>
+        <div class="grid3">
+          <label>Monthly rent (₹) <input id="tRent" type="number" inputmode="decimal" min="0" step="1" required placeholder="12000"></label>
+          <label>Due by (day of month) <input id="tDue" type="number" inputmode="numeric" min="1" max="28" step="1" value="5"></label>
+          <label>Security deposit held (₹) <input id="tDeposit" type="number" inputmode="decimal" min="0" step="1" placeholder="24000"></label>
+        </div>
+        <p id="tRentStatus" class="status" role="status"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Rent agreement</legend>
+        <div class="grid2">
+          <label>Start date (moved in) <input id="tStart" type="date" required></label>
+          <label>Agreement ends <span class="hint">usually 11 months</span> <input id="tEnd" type="date"></label>
+        </div>
+        <button type="button" class="chip" id="tEnd11">Set end to 11 months after start</button>
+      </fieldset>
+      <fieldset>
+        <legend>Electricity</legend>
+        <div class="seg" role="radiogroup" aria-label="How electricity is charged">
+          <label><input type="radio" name="tElec" value="meter" checked><span>Sub-meter (units × rate)</span></label>
+          <label><input type="radio" name="tElec" value="fixed"><span>Fixed amount</span></label>
+          <label><input type="radio" name="tElec" value="none"><span>Included / tenant pays board</span></label>
+        </div>
+        <div class="grid2" id="tElecMeter">
+          <label>Rate per unit (₹/kWh) <input id="tRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="8"></label>
+          <label>Meter reading at start <span class="hint">the number on the meter when they moved in</span>
+            <input id="tStartReading" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 10450"></label>
+        </div>
+        <div class="grid2" id="tElecFixed" hidden>
+          <label>Electricity per month (₹) <input id="tElecFixedAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="500"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Other monthly charges <span class="hint">optional</span></legend>
+        <div class="grid2">
+          <label>Water (₹/month) <input id="tWater" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></label>
+          <label>Maintenance (₹/month) <input id="tMaint" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></label>
+        </div>
+      </fieldset>
+      <label>Notes <textarea id="tNotes" rows="2" placeholder="Aadhaar collected, police verification done, 2 keys given…"></textarea></label>
+      <p id="tStatus" class="status" role="status"></p>
+    </div>
+    <footer class="dlgfoot">
+      <button type="button" class="btn danger ghost" id="tDelete" hidden>Delete</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="tSave">Save tenant</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- BILL DIALOG -->
+<dialog id="billDlg" aria-labelledby="billDlgTitle">
+  <form id="billForm" method="dialog" class="form" novalidate>
+    <header class="dlghead">
+      <h2 id="billDlgTitle">Bill</h2>
+      <button type="button" class="icon" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dlgbody">
+      <p id="bWho" class="muted"></p>
+      <label>Rent for the month (₹) <input id="bRent" type="number" inputmode="decimal" min="0" step="1"></label>
+      <fieldset id="bMeterSet">
+        <legend>Electricity: sub-meter</legend>
+        <div class="grid3">
+          <label>Last reading <input id="bPrev" type="number" inputmode="decimal" min="0" step="0.1"></label>
+          <label>Today's reading <input id="bCurr" type="number" inputmode="decimal" min="0" step="0.1" placeholder="read the meter"></label>
+          <label>₹ per unit <input id="bRate" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        </div>
+        <p id="bMeterStatus" class="status" role="status"></p>
+      </fieldset>
+      <label id="bFixedWrap">Electricity (₹, fixed) <input id="bElecFixed" type="number" inputmode="decimal" min="0" step="1"></label>
+      <div class="grid2">
+        <label>Water (₹) <input id="bWater" type="number" inputmode="decimal" min="0" step="1"></label>
+        <label>Maintenance (₹) <input id="bMaint" type="number" inputmode="decimal" min="0" step="1"></label>
+        <label>Other charge: what for? <input id="bOtherLabel" placeholder="e.g. Plumber, gas cylinder" autocomplete="off"></label>
+        <label>Other amount (₹) <span class="hint">use minus for a discount</span> <input id="bOther" type="number" inputmode="decimal" step="1"></label>
+      </div>
+      <div class="breakdown" id="bBreakdown" aria-live="polite"></div>
+    </div>
+    <footer class="dlgfoot">
+      <button type="button" class="btn danger ghost" id="bDelete" hidden>Delete bill</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="bSave">Save bill</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- PAYMENT DIALOG -->
+<dialog id="payDlg" aria-labelledby="payDlgTitle">
+  <form id="payForm" method="dialog" class="form" novalidate>
+    <header class="dlghead">
+      <h2 id="payDlgTitle">Record payment</h2>
+      <button type="button" class="icon" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dlgbody">
+      <p id="pWho" class="muted"></p>
+      <div class="grid2">
+        <label>Amount received (₹) <input id="pAmount" type="number" inputmode="decimal" min="1" step="1" required></label>
+        <label>Date received <input id="pDate" type="date" required></label>
+        <label>How was it paid?
+          <select id="pMode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Cheque</option></select>
+        </label>
+        <label>Note <span class="hint">optional: UTR no., cheque no.</span> <input id="pNote" autocomplete="off"></label>
+      </div>
+      <p id="pStatus" class="status" role="status"></p>
+    </div>
+    <footer class="dlgfoot">
+      <button type="button" class="btn danger ghost" id="pDelete" hidden>Delete payment</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn" id="pSave">Save payment</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- VIEW BILL / SHARE DIALOG -->
+<dialog id="viewDlg" aria-labelledby="viewDlgTitle">
+  <div class="form">
+    <header class="dlghead">
+      <h2 id="viewDlgTitle">Bill</h2>
+      <button type="button" class="icon" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dlgbody" id="viewBody"></div>
+    <footer class="dlgfoot" id="viewFoot"></footer>
+  </div>
+</dialog>
+
+<!-- TENANT LEDGER DIALOG -->
+<dialog id="ledgerDlg" aria-labelledby="ledgerDlgTitle" class="wide">
+  <div class="form">
+    <header class="dlghead">
+      <h2 id="ledgerDlgTitle">Tenant</h2>
+      <button type="button" class="icon" data-close aria-label="Close">×</button>
+    </header>
+    <div class="dlgbody" id="ledgerBody"></div>
+    <footer class="dlgfoot" id="ledgerFoot"></footer>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

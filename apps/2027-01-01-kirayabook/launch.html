@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirayabook: the rent register small landlords actually use</title>
+<meta name="description" content="Rent bills with electricity sub-meter maths, part payments, WhatsApp reminders with UPI, HRA-ready rent receipts and agreement alerts, for landlords with 1–20 rooms, flats or shops. Free, offline, no signup.">
+<meta name="theme-color" content="#1f2a4d">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { padding-bottom: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  nav.lp { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  nav.lp a.brandlink { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; }
+  nav.lp img { width: 36px; height: 36px; border-radius: 10px; }
+  .hero { display: grid; gap: 30px; padding: 24px 0 50px; align-items: center; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 1fr; padding: 50px 0 70px; } }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 16px; }
+  .hero h1 em { font-style: normal; color: var(--saffron); }
+  .hero p.big { font-size: 1.15rem; color: var(--muted); margin: 0 0 22px; max-width: 46ch; }
+  .demo { transform: rotate(1.2deg); }
+  .demo .tcard { margin-bottom: 10px; }
+  section.band { padding: 50px 0; border-top: 1px solid var(--line); }
+  section.band h2 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 10px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 20px; }
+  .grid .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .grid .card p { margin: 0; color: var(--muted); }
+  .pains { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 18px; }
+  .pains div { background: var(--paper); border-left: 4px solid var(--margin); border-radius: 12px; padding: 12px 14px; font-style: italic; }
+  .tiers { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 20px; }
+  .tier { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .tier.hl { border: 2px solid var(--saffron); }
+  .tier .p { font-family: var(--serif); font-size: 2rem; }
+  .tier .p small { font-size: .95rem; color: var(--muted); font-family: var(--sans); }
+  .tier ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .tag { justify-self: start; font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--saffron); color: #fff; text-transform: uppercase; letter-spacing: .05em; }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  footer.lp { padding: 30px 0 50px; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="lp"><a class="brandlink" href="index.html"><img src="icons/icon.svg" alt="">Kirayabook</a><a class="btn sm" href="index.html">Open the app</a></nav>
+  <header class="hero">
+    <div>
+      <h1>Rent, bijli and receipts. <em>Sorted every month.</em></h1>
+      <p class="big">The rent register for landlords with a few rooms, flats or shops. Type the meter reading, and the bill, the WhatsApp reminder and the UPI QR are ready.
+        Part payments, deposits, agreement dates and HRA receipts, all in one place.</p>
+      <div class="cta"><a class="btn" href="index.html">Start free, no signup</a><a class="btn ghost" href="#pricing">Pricing</a></div>
+      <p class="muted small">Works offline · data stays on your phone · ₹0 for up to 20 tenants</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="tcard"><div class="head"><div class="who"><p class="unit">Flat 2B</p><p class="name">Priya Nair</p></div><div class="amt"><span class="money">₹17,445</span><span class="stamp partial">Part paid</span></div></div>
+        <p class="meta">Rent ₹15,000 · Bijli ₹1,695 (226 units) · Maint. ₹750<br>Paid ₹10,000, <b>₹7,445 left</b></p></div>
+      <div class="breakdown card"><table>
+        <tr><td>Rent</td><td>₹9,000</td></tr>
+        <tr><td>Electricity<br><span class="muted small">11,051 → 11,201 = 150 units × ₹8</span></td><td>₹1,200</td></tr>
+        <tr><td>Water</td><td>₹200</td></tr>
+        <tr class="total"><td>This month's bill</td><td>₹10,400</td></tr></table></div>
+    </div>
+  </header>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Sound familiar?</h2>
+  <div class="pains">
+    <div>"Last month's reading was… 11,0-something? Let me go downstairs again."</div>
+    <div>"He paid ₹5,000 on the 3rd and ₹4,000 on the 12th. Or was it the other way round?"</div>
+    <div>"Uncle, office needs rent receipts from April. Can you sign 9 of them by Friday?"</div>
+    <div>"The agreement ended two months ago and nobody noticed."</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>⚡ Meter maths, done right</h3><p>Last reading is filled in. Type today's, and units × rate appear instantly. A reading lower than last month's is caught before it goes out.</p></div>
+    <div class="card"><h3>🧾 HRA receipts in one go</h3><p>A whole financial year of rent receipts, with the amount in words, your PAN and the revenue-stamp box when needed. Print or save as PDF.</p></div>
+    <div class="card"><h3>💬 WhatsApp + UPI</h3><p>One tap sends the bill breakdown with a pay link; a QR code shows on screen. No more "how much is it this month?"</p></div>
+    <div class="card"><h3>➗ Part payments that add up</h3><p>Every rupee is applied to the oldest bill first. Earlier dues and advances carry forward, and the ledger shows the running balance.</p></div>
+    <div class="card"><h3>⏰ Agreement &amp; deposit alerts</h3><p>See 60 days ahead when an 11-month agreement is ending. The move-out sum shows deposit − dues = refund.</p></div>
+    <div class="card"><h3>🔒 Private by design</h3><p>No account and no server. Everything stays in your browser, with JSON backup and CSV export for your CA.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="muted">The register is free forever. Pro is planned for landlords who want the app to do the chasing.</p>
+  <div class="tiers">
+    <div class="tier"><span class="tag" style="background:var(--ok)">Today</span><h3>Free</h3><div class="p">₹0 <small>/ $0 forever</small></div>
+      <ul><li>Up to 20 tenants</li><li>Bills with meter maths</li><li>WhatsApp + UPI QR</li><li>HRA receipts (PDF)</li><li>Backup &amp; CSV export</li></ul></div>
+    <div class="tier hl"><span class="tag">Coming soon</span><h3>Pro</h3><div class="p">₹149 <small>/ month · $3</small></div>
+      <ul><li>Auto WhatsApp reminders on the due day</li><li>Tenant link: they see their bill and receipts</li><li>Sync across your phone + family's</li><li>Annual rent-income summary for ITR</li><li>₹1,299/yr ($29)</li></ul></div>
+    <div class="tier"><span class="tag" style="background:var(--indigo)">Coming soon</span><h3>PG &amp; Hostel</h3><div class="p">₹399 <small>/ month · $8</small></div>
+      <ul><li>Unlimited beds &amp; buildings</li><li>Staff/caretaker access</li><li>Bed-wise meter splitting</li><li>Branded receipts &amp; GST invoices for shops</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do my tenants need to install anything?</summary><p>No. They get a normal WhatsApp message with the breakdown and a UPI link that opens GPay, PhonePe, Paytm or any UPI app.</p></details>
+  <details><summary>Are these receipts valid for HRA?</summary><p>They include what employers usually ask for: tenant and landlord names, the premises address, the period, the amount in figures and words, the payment mode, and your signature. Your PAN is added when you enter it (needed if rent is over ₹1 lakh a year). Cash receipts over ₹5,000 get a box for a ₹1 revenue stamp. Rules vary by employer, so check with yours.</p></details>
+  <details><summary>Where is my data stored? What if I change phones?</summary><p>Only in this browser on this device. Use Settings → Download backup, then Restore on the new phone. Nothing is sent to any server.</p></details>
+  <details><summary>I started using it mid-year. Can I still make April–March receipts?</summary><p>Yes. Tick "Include months not recorded" and those months use the monthly rent from the tenant's profile.</p></details>
+  <details><summary>Does it work for shops and offices?</summary><p>Yes. Set electricity to "Included / tenant pays board" and add maintenance as a monthly charge.</p></details>
+</div></section>
+
+<footer class="lp"><div class="wrap">Kirayabook is a free, open, offline tool from Daily Builds. <a href="index.html">Open the app →</a></div></footer>
+</body>
+</html>
