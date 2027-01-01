@@ -220,3 +220,21 @@ Yesterday's was job seekers.
 
 **Pick: Kirayabook (micro-saas).** It is used every month, it is timed for HRA-receipt season, and the electricity sub-meter maths is the step landlords do by hand and argue about.
 It has a clear pro tier (tenant links, auto-reminders, sync).
+
+## 2027-01-02
+
+Research: a web search of Show HN personal-finance launches (Trackm, Budgetist, Treasury, Canopy Wealth) found mostly full budgeting and expense apps. Several need bank linking (Plaid) or an account, and none is India-aware.
+A search of Product Hunt habit-tracker launches found a saturated field: a dozen near-identical habit trackers since December 2025, so a New Year habit tracker would be crowded.
+Signal: the first week of January is when people set money resolutions ("save for the Goa trip", "build an emergency fund", "stop the annual insurance premium being a shock").
+These are target-by-a-date goals. Budget apps track past spending but don't answer "how much do I put aside each month, and can I afford all my goals at once?". People keep separate RDs or mental "jars" and lose track.
+The last four nights were web-app, ai-tool, chrome-extension and micro-saas, so tonight is `web-app`, for a new audience: young salaried earners and couples making New Year savings plans. Yesterday's was small landlords.
+
+| Candidate | Use | Zero-signup | One-night | Audience | Diff | Total |
+|---|---|---|---|---|---|---|
+| **Goaljar**: savings jars with a target and a date, a steady monthly instalment (this month: planned / put in / to go), "was ₹X/month, now ₹Y" drift status, a monthly budget check that fills jars in priority order and shows realistic finish dates when you can't fund everything (the totals add up), a payday checklist, a deposit/withdrawal log, yearly-repeat jars (insurance, school fees), an amount parser ("1.5 lakh", "50k"), CSV/JSON | 5 | 5 | 5 | 5 | 4 | **24** |
+| New-year habit tracker | 4 | 5 | 5 | 4 | 1 | 19 |
+| Weekly Indian meal planner + grocery list | 4 | 5 | 4 | 4 | 3 | 20 |
+| Old vs new tax regime + investment-proof planner | 4 | 5 | 3 | 4 | 3 | 19 (slab facts for FY 2026-27 uncertain) |
+| Subscriptions audit (cancel-by dates, yearly total) | 4 | 5 | 5 | 4 | 2 | 20 (overlaps Nextdue) |
+
+**Pick: Goaljar (web-app).** It is timed for New Year money resolutions, used on every payday, and answers the question budget apps skip: "can I afford all my goals by their dates, and if not, when will each be ready?"

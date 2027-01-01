@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goaljar: savings jars with a date, and the monthly amount that gets you there</title>
+<meta name="description" content="Save for a trip, a phone, an emergency fund or next year's insurance premium. Each jar has a target and a date, and Goaljar tells you exactly how much to put in each month and whether your budget covers every goal. Offline, no signup.">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to your jars</a>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="36" height="36">
+    <div>
+      <h1>Goaljar</h1>
+      <p class="sub">Savings goals with a date</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">More ▾</button>
+    <button class="btn primary" id="addBtn">+ New jar</button>
+  </div>
+  <div class="menu" id="menu" role="menu" hidden>
+    <button role="menuitem" data-act="share">💬 Share progress (WhatsApp / copy)</button>
+    <button role="menuitem" data-act="csvJars">⬇️ Jars summary (CSV)</button>
+    <button role="menuitem" data-act="csvTx">⬇️ Money log (CSV)</button>
+    <button role="menuitem" data-act="export">⬇️ Backup everything (JSON)</button>
+    <button role="menuitem" data-act="import">⬆️ Restore from backup</button>
+    <button role="menuitem" data-act="settings">⚙️ Currency</button>
+    <button role="menuitem" data-act="demo">✨ Load example jars</button>
+    <button role="menuitem" data-act="wipe" class="danger">🗑 Delete everything</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<main id="main">
+  <!-- Month summary + budget -->
+  <section class="month card" id="monthCard" aria-labelledby="monthTitle" hidden>
+    <div class="month-head">
+      <h2 id="monthTitle">This month</h2>
+      <p class="muted small" id="monthHint">What to put in the jars this month so each one is full on time.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="budget">
+      <label for="budgetInput">How much can you set aside for goals <strong>each month</strong>? <span class="muted">(optional)</span></label>
+      <div class="money-field">
+        <span class="cur" data-cur></span>
+        <input id="budgetInput" inputmode="decimal" autocomplete="off" placeholder="e.g. 20000 or 20k" aria-describedby="budgetEcho">
+      </div>
+      <p class="echo" id="budgetEcho" aria-live="polite"></p>
+      <p class="verdict" id="budgetVerdict" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Views" id="tabs" hidden>
+    <button role="tab" id="tab-jars" aria-controls="panel-jars" aria-selected="true">Jars</button>
+    <button role="tab" id="tab-payday" aria-controls="panel-payday" aria-selected="false" tabindex="-1">Payday</button>
+    <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+  </div>
+
+  <!-- Empty state -->
+  <section class="empty card" id="empty" hidden>
+    <svg class="empty-art" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M38 22h44v10c0 4 14 10 14 30v36c0 8-6 12-14 12H38c-8 0-14-4-14-12V62c0-20 14-26 14-30z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M26 80h68v18c0 8-6 12-14 12H40c-8 0-14-4-14-12z" fill="var(--accent)" opacity=".85"/>
+      <rect x="34" y="14" width="52" height="10" rx="4" fill="currentColor"/>
+      <circle cx="60" cy="58" r="9" fill="none" stroke="currentColor" stroke-width="3"/><text x="60" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">₹</text>
+    </svg>
+    <h2>Give every goal its own jar</h2>
+    <p>Pick something you're saving for, say how much and by when. Goaljar works out the monthly amount, tells you if you're falling behind, and checks whether your budget covers every goal at once.</p>
+    <p class="muted small">Start with one of these or make your own:</p>
+    <div class="templates" id="templates"></div>
+    <div class="empty-actions">
+      <button class="btn primary" data-act="new">+ New jar</button>
+      <button class="btn ghost" data-act="demo">✨ Try with example jars</button>
+    </div>
+    <p class="muted small">Everything stays on this device. No signup, works offline.</p>
+  </section>
+
+  <section id="panel-jars" role="tabpanel" aria-labelledby="tab-jars" hidden>
+    <div class="jars" id="jarList"></div>
+    <details class="done-wrap" id="doneWrap" hidden>
+      <summary>Filled &amp; done <span id="doneCount"></span></summary>
+      <div class="jars" id="doneList"></div>
+    </details>
+  </section>
+
+  <section id="panel-payday" role="tabpanel" aria-labelledby="tab-payday" hidden>
+    <div class="card">
+      <h2 class="h3">Payday checklist, <span id="paydayMonth"></span></h2>
+      <p class="muted small">Move the money into your savings account, RD or fund, then tick it off here. Ticking records a deposit of the amount shown, dated today.</p>
+      <ul class="checklist" id="checklist"></ul>
+      <div class="row-end"><button class="btn primary" id="fillAllBtn">✓ I've put it all in</button></div>
+    </div>
+    <div class="card" id="splitCard">
+      <h2 class="h3">How your budget covers this month</h2>
+      <p class="muted small" id="splitHint">Jars are filled from the top of your list down. Reorder jars with ▲ ▼ on the Jars tab to change priority.</p>
+      <div class="table-wrap"><table class="split" id="splitTable"></table></div>
+    </div>
+  </section>
+
+  <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <div class="card">
+      <div class="hist-head">
+        <h2 class="h3">Money log</h2>
+        <label class="small">Show <select id="histFilter"><option value="">all jars</option></select></label>
+      </div>
+      <ul class="history" id="historyList"></ul>
+      <p class="muted small" id="historyEmpty" hidden>No money in or out yet. Use “+ Add money” on a jar, or tick jars off on the Payday tab.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Goaljar keeps your data only in this browser. Back it up from <em>More → Backup</em>. Amounts are planning numbers: they don't include interest.</p>
+</footer>
+
+<!-- Jar form -->
+<dialog id="jarDialog" aria-labelledby="jarDialogTitle">
+  <form method="dialog" id="jarForm" novalidate>
+    <h2 id="jarDialogTitle">New jar</h2>
+    <fieldset class="emoji-pick">
+      <legend>Icon</legend>
+      <div id="emojiRow" role="radiogroup" aria-label="Jar icon"></div>
+    </fieldset>
+    <label for="fName">What are you saving for?</label>
+    <input id="fName" required maxlength="60" placeholder="e.g. Goa trip with college friends" autocomplete="off">
+    <p class="err" id="fNameErr" hidden></p>
+
+    <label for="fTarget">How much do you need in total?</label>
+    <div class="money-field"><span class="cur" data-cur></span><input id="fTarget" inputmode="decimal" autocomplete="off" placeholder="e.g. 60000, 60k or 1.5 lakh" aria-describedby="fTargetEcho"></div>
+    <p class="echo" id="fTargetEcho" aria-live="polite"></p>
+    <details class="helper">
+      <summary>Not sure? Emergency-fund helper</summary>
+      <div class="helper-body">
+        <label for="hExp">Your monthly expenses (rent, EMIs, groceries, bills)</label>
+        <div class="money-field"><span class="cur" data-cur></span><input id="hExp" inputmode="decimal" autocomplete="off" placeholder="e.g. 35000"></div>
+        <label for="hMonths">Months to cover</label>
+        <select id="hMonths"><option value="3">3 months (stable job, no dependants)</option><option value="6" selected>6 months (most people)</option><option value="9">9 months (single income or dependants)</option><option value="12">12 months (freelancer / business)</option></select>
+        <p class="echo" id="hEcho" aria-live="polite"></p>
+        <button type="button" class="btn ghost small-btn" id="hUse" disabled>Use this amount</button>
+      </div>
+    </details>
+
+    <fieldset class="when">
+      <legend>When do you need the money?</legend>
+      <div class="two">
+        <label><span class="sr">Month</span><select id="fMonth" aria-label="Month needed"></select></label>
+        <label><span class="sr">Year</span><select id="fYear" aria-label="Year needed"></select></label>
+      </div>
+    </fieldset>
+    <p class="echo" id="fWhenEcho" aria-live="polite"></p>
+
+    <label for="fOpening">Already saved for this <span class="muted">(optional)</span></label>
+    <div class="money-field"><span class="cur" data-cur></span><input id="fOpening" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="fOpeningEcho"></div>
+    <p class="echo" id="fOpeningEcho" aria-live="polite"></p>
+
+    <label for="fKept">Where is the money kept? <span class="muted">(optional)</span></label>
+    <input id="fKept" maxlength="60" placeholder="e.g. HDFC savings, Post office RD, liquid fund" autocomplete="off">
+
+    <label class="check"><input type="checkbox" id="fRepeat"> This comes back every year <span class="muted">(insurance, school fees, Diwali)</span></label>
+
+    <p class="plan-preview" id="planPreview" aria-live="polite" hidden></p>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn danger-ghost" id="jarDelete" hidden>Delete jar</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="jarSave">Create jar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Money dialog -->
+<dialog id="moneyDialog" aria-labelledby="moneyTitle">
+  <form method="dialog" id="moneyForm" novalidate>
+    <h2 id="moneyTitle">Add money</h2>
+    <p class="muted small" id="moneySub"></p>
+    <label for="mAmount">Amount</label>
+    <div class="money-field"><span class="cur" data-cur></span><input id="mAmount" inputmode="decimal" autocomplete="off" aria-describedby="mEcho"></div>
+    <p class="echo" id="mEcho" aria-live="polite"></p>
+    <div class="quick" id="mQuick"></div>
+    <label for="mDate">Date</label>
+    <input type="date" id="mDate">
+    <label for="mNote">Note <span class="muted">(optional)</span></label>
+    <input id="mNote" maxlength="80" autocomplete="off" placeholder="e.g. Diwali bonus">
+    <div class="dlg-actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="mSave">Add</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings -->
+<dialog id="setDialog" aria-labelledby="setTitle">
+  <form method="dialog" id="setForm">
+    <h2 id="setTitle">Currency</h2>
+    <label for="sCur">Show amounts in</label>
+    <select id="sCur">
+      <option value="INR">₹ Indian rupee (1,50,000)</option>
+      <option value="USD">$ US dollar</option>
+      <option value="EUR">€ Euro</option>
+      <option value="GBP">£ British pound</option>
+      <option value="AED">AED UAE dirham</option>
+      <option value="SGD">S$ Singapore dollar</option>
+      <option value="CAD">C$ Canadian dollar</option>
+      <option value="AUD">A$ Australian dollar</option>
+    </select>
+    <p class="muted small">This only changes the symbol and number format. It doesn't convert amounts.</p>
+    <div class="dlg-actions"><span class="spacer"></span><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <form method="dialog">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmText"></p>
+    <div class="dlg-actions"><span class="spacer"></span><button class="btn ghost" value="no">Cancel</button><button class="btn danger" value="yes" id="confirmYes">Yes</button></div>
+  </form>
+</dialog>
+
+<!-- Share -->
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <form method="dialog">
+    <h2 id="shareTitle">Share progress</h2>
+    <textarea id="shareText" rows="10" readonly></textarea>
+    <div class="dlg-actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="copyShare">Copy</button>
+      <a class="btn primary" id="waShare" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn ghost" value="close">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

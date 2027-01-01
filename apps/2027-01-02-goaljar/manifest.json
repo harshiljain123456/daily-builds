@@ -1,0 +1,17 @@
+{
+  "name": "Goaljar: savings jars with a date",
+  "short_name": "Goaljar",
+  "description": "Savings goals with a target and a date: the monthly amount to put in, whether your budget covers every goal, and a payday checklist. Offline, no signup.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5efe4",
+  "theme_color": "#1f6f6b",
+  "categories": ["finance", "productivity", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,5 +1,15 @@
 [
   {
+    "date": "2027-01-02",
+    "slug": "goaljar",
+    "name": "Goaljar",
+    "type": "web-app",
+    "tagline": "Savings jars with a target and a date: see exactly what to put in this month, get warned when you slip behind, check whether your monthly budget covers every goal at once (with honest new dates if it doesn't), and tick jars off on payday. Offline, no signup.",
+    "audience": "Young salaried earners, couples and families making New Year money plans (emergency fund, trips, phones, yearly insurance premiums, school fees, Diwali); India-first (₹ lakh formatting, '1.5 lakh'/'50k' input), works in any currency",
+    "path": "apps/2027-01-02-goaljar/",
+    "inspiration": "Show HN personal-finance launches (Trackm, Budgetist, Treasury, Canopy) are full budget or expense apps that often need bank linking or accounts, and Product Hunt habit trackers are saturated; the first week of January is peak money-resolution time, and nobody answers 'how much per month, and can I afford all my goals by their dates?'"
+  },
+  {
     "date": "2027-01-01",
     "slug": "kirayabook",
     "name": "Kirayabook",
